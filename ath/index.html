@@ -4,746 +4,567 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, follow">
-<title>All Time High | Aktien finden und Regeln prüfen, bevor du Geld riskierst</title>
-<meta name="description" content="All Time High ist eine Windows-App für Aktien: Screener, historisches Screening und Backtester, dazu Strategievorlagen aus der Hall of Fame. Live handeln über dein eigenes Konto geht, ist aber kein Muss.">
-<link rel="icon" type="image/png" href="../favicon-32.png">
+<title>All Time High | Finden. Prüfen. Handeln.</title>
+<meta name="description" content="All Time High ist die Aktien-Software für Windows: Screener, Backtester und Bots in einer App. Strategievorlagen, die eine harte Prüfung bestanden haben, und die du selbst nachrechnest.">
+<link rel="icon" type="image/png" href="../ath-bilder/ath-logo-32.png">
+<link rel="apple-touch-icon" href="../ath-bilder/ath-logo-180.png">
 <link rel="stylesheet" href="../schrift/schrift.css">
 <style>
-:root{
---bg:#0a0f10;--bg2:#0d1314;--ink:#e7eced;--muted:#d6dddf;--dim:#b1bbbd;
---teal:#40C6CC;--gold:#D8AE5E;--gold-hell:#f0cf8e;--green:#33C46F;--rot:#e0556b;
---line:rgba(255,255,255,.08);--card:rgba(255,255,255,.025);--goldline:rgba(216,174,94,.28);
-}
+:root{--bg:#0a0f10;--bg2:#0f1516;--ink:#e9eeef;--muted:#c3cccf;--dim:#97a3a6;--gold:#D8AE5E;--gold-hell:#f0cf8e;--rot:#e0556b;
+--line:rgba(255,255,255,.09);--goldline:rgba(216,174,94,.3);--hell:#f2efe8;--hell-ink:#15191a;--hell-dim:#5d6467;--hell-gold:#a5782a}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Manrope',-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:400;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',-apple-system,'Helvetica Neue',Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-weight:300;letter-spacing:.005em;line-height:1.1}
-b,strong{font-weight:600;color:var(--ink)}
-.hg{color:var(--gold);font-weight:600}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.kicker{font-size:12.5px;letter-spacing:.4em;text-transform:uppercase;margin-bottom:20px;font-weight:600;color:var(--gold)}
-section{padding:110px 0;position:relative}
-.sec-head{max-width:720px;margin-bottom:56px}
-.sec-head.mid{margin-left:auto;margin-right:auto;text-align:center}
-.sec-head h2{font-size:clamp(30px,4.4vw,52px)}
-.sec-head p{color:var(--muted);margin-top:18px;font-size:17.5px}
-p{color:var(--muted)}
-::-webkit-scrollbar{width:10px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:rgba(216,174,94,.35);border-radius:10px}
-html{scrollbar-width:thin;scrollbar-color:rgba(216,174,94,.4) var(--bg)}
-
-/* Knoepfe */
-.btn{display:inline-block;padding:14px 30px;border-radius:40px;font-size:14px;letter-spacing:.05em;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .3s}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;width:100%}
+h1,h2,h3{font-weight:300;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.gold{color:var(--gold)}
+.gross{font-size:clamp(38px,5.4vw,80px)}
+.text{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:580px;margin-top:24px}
+.mitte{text-align:center}.mitte .text{margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:40px;font-size:16px;font-weight:600;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer;border:1px solid transparent}
 .btn-gold{background:var(--gold);color:#1a1205}
-.btn-gold:hover{box-shadow:0 0 30px rgba(216,174,94,.5);transform:translateY(-1px)}
-.btn-ghost{border-color:var(--goldline);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--gold);box-shadow:0 0 22px rgba(216,174,94,.22)}
-
-/* Offene Stellen im Entwurf: deutlich sichtbar, damit nichts Erfundenes live geht */
-.offen{outline:1.5px dashed rgba(240,207,142,.75);outline-offset:4px;border-radius:6px;position:relative}
-.offen-tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#1a1205;background:var(--gold-hell);padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:8px}
-.entwurf{position:fixed;left:18px;bottom:18px;z-index:200;background:rgba(26,18,5,.92);border:1px solid var(--gold);color:var(--gold-hell);font-size:12.5px;font-weight:600;letter-spacing:.06em;padding:9px 16px;border-radius:30px;backdrop-filter:blur(8px)}
-
-/* Navigation */
-nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 28px;border-bottom:1px solid transparent;transition:background .35s,padding .35s,border-color .35s}
-nav.scrolled{background:rgba(10,15,16,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line);padding:13px 28px}
-.logo{display:flex;align-items:center;gap:11px;font-family:'Anton',sans-serif;font-size:16px;letter-spacing:.22em;text-transform:uppercase}
-.logo img{width:28px;height:28px;border-radius:7px}
-.navlinks{display:flex;gap:30px;align-items:center}
-.navlinks a{color:var(--dim);font-size:14px;letter-spacing:.03em;transition:color .25s}
-.navlinks a:hover{color:var(--ink)}
-.navlinks .btn{color:#1a1205;padding:10px 22px}
-@media(max-width:900px){
-.navlinks a:not(.btn){display:none}
-nav,nav.scrolled{padding:12px 16px}
-.logo{font-size:12.5px;letter-spacing:.16em;white-space:nowrap;gap:9px}
-.logo img{width:24px;height:24px}
-.navlinks .btn{padding:9px 16px;font-size:12.5px;white-space:nowrap}
-.entwurf{font-size:11px;padding:7px 12px;left:10px;bottom:10px}
-}
-
-/* ===== Nutzen-Karten ===== */
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.karte{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 26px;transition:border-color .3s,transform .3s}
-.karte:hover{border-color:var(--goldline);transform:translateY(-4px)}
-.karte .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(216,174,94,.09);border:1px solid var(--goldline);margin-bottom:20px}
-.karte .ic svg{width:22px;height:22px}
-.karte .nr{font-size:12.5px;letter-spacing:.3em;color:var(--gold);font-weight:700;margin-bottom:12px}
-.karte h3{font-size:20px;font-weight:500;margin-bottom:10px}
-.karte p{font-size:15.5px}
-
-/* ===== Voraussetzungen ===== */
-.nicht{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14.5px;color:var(--dim)}
-.nicht span{border:1px solid rgba(224,85,107,.35);color:#f1b3bf;border-radius:30px;padding:5px 13px;font-size:13.5px}
-
-/* ===== Preis ===== */
-#preis{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.preise{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;max-width:1000px;margin:0 auto}
-.preise.einzeln{grid-template-columns:1fr;max-width:600px}
-.preis{border:1px solid var(--line);border-radius:20px;padding:40px 36px;background:var(--card);position:relative}
-.preis.haupt{border-color:var(--goldline);background:linear-gradient(165deg,rgba(216,174,94,.12),rgba(255,255,255,.015) 60%);box-shadow:0 0 90px -30px rgba(216,174,94,.45)}
-.preis .badge{position:absolute;top:-13px;left:36px;background:var(--gold);color:#1a1205;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:20px}
-.preis h3{font-size:26px;font-weight:400}
-.preis .betrag{font-size:46px;font-weight:200;margin:16px 0 6px;color:var(--ink)}
-.preis .betrag small{font-size:16px;color:var(--dim);font-weight:400}
-.preis .claim{font-size:15.5px;color:var(--muted);margin-bottom:22px}
-.preis ul{list-style:none;margin-bottom:30px}
-.preis li{position:relative;padding:8px 0 8px 28px;font-size:15px;color:var(--muted);border-bottom:1px solid var(--line)}
-.preis li:before{content:"";position:absolute;left:2px;top:15px;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
-.preis .btn{width:100%;text-align:center}
-.bald{text-align:center;border:1px solid var(--goldline);border-radius:40px;padding:14px 20px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hell);background:rgba(216,174,94,.07)}
-.umschalter{display:inline-flex;margin:20px 0 4px;padding:4px;border:1px solid var(--goldline);border-radius:40px;background:rgba(0,0,0,.25)}
-.umschalter button{white-space:nowrap;font:inherit;font-size:13.5px;font-weight:600;color:var(--dim);background:transparent;border:0;border-radius:40px;padding:9px 18px;cursor:pointer;transition:all .25s}
-.umschalter button em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--gold);margin-left:6px}
-.umschalter button.an{background:var(--gold);color:#1a1205}
-.umschalter button.an em{color:#1a1205;opacity:.7}
-.preis-info{font-size:14px;color:var(--gold-hell);margin-bottom:14px}
-.versteckt{display:none!important}
-.preis .klein{font-size:13px;color:var(--dim);margin-top:14px;text-align:center}
-.preis-vertrauen{text-align:center;margin-top:34px;font-size:15px;color:var(--dim)}
-
-/* ===== Beta + FAQ + Rechtliches ===== */
-.beta{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;border:1px solid var(--goldline);border-radius:18px;padding:30px 32px;background:linear-gradient(160deg,rgba(216,174,94,.08),transparent 70%);max-width:960px;margin:0 auto}
-.beta .tag{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#1a1205;background:var(--gold);padding:6px 14px;border-radius:20px;white-space:nowrap}
-.beta h3{font-size:22px;font-weight:400;margin-bottom:8px}
-.beta p{font-size:15.5px}
-.beta p+p{margin-top:10px}
-.faq{max-width:860px;margin:0 auto}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-size:17.5px;font-weight:500;position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";position:absolute;right:4px;top:18px;font-size:24px;font-weight:300;color:var(--gold);transition:transform .3s}
-.faq details[open] summary:after{transform:rotate(45deg)}
-.faq .ans{padding:0 0 24px;color:var(--muted);font-size:15.5px;max-width:760px}
-.compliance{max-width:960px;margin:0 auto;border:1px solid var(--line);border-radius:18px;padding:36px 34px;background:var(--card)}
-.compliance h3{font-size:22px;font-weight:400;margin-bottom:12px}
-.compliance p{font-size:15px}
-.notgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
-.notgrid div{font-size:14px;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.legal{border-top:1px solid var(--line);background:var(--bg2);padding:38px 0 90px}
-.legal p{color:var(--dim);font-size:13.5px;line-height:1.75;max-width:980px}
-.legal p+p{margin-top:14px}
-.legal a{color:var(--muted)}
-.legal a:hover{color:var(--gold)}
-.schluss{text-align:center;padding:120px 0;background:radial-gradient(ellipse at 50% 100%,rgba(216,174,94,.14),transparent 60%)}
-.schluss h2{font-size:clamp(32px,4.6vw,56px)}
-.schluss p{max-width:620px;margin:20px auto 34px;font-size:17.5px}
-
-/* Grossansicht */
-.gross{position:fixed;inset:0;background:rgba(5,7,8,.95);display:none;align-items:center;justify-content:center;z-index:300;padding:28px;cursor:zoom-out}
-.gross.auf{display:flex}
-.gross img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 0 80px rgba(0,0,0,.8)}
-
-/* Scroll-Reveal (Hausstandard Baustein 2) */
-.reveal{opacity:0;will-change:opacity,transform,filter}
-
-@media(max-width:900px){
-section{padding:76px 0}
-.hero{padding-top:120px}
-.fakten,.grid-4,.grid-3,.grid-2,.zwei,.preise,.notgrid{grid-template-columns:1fr}
-.fakten{grid-template-columns:1fr 1fr}
-.story{grid-template-columns:1fr;gap:0}
-.story-geraet{top:58px;z-index:5;background:var(--bg2);padding:12px 6% 16px;order:-1;margin:0 -28px;box-shadow:0 18px 24px -12px var(--bg2)}
-.story-text .schritt,.story-text .schritt:first-child,.story-text .schritt:last-child{min-height:62vh;padding-top:0;justify-content:center}
-.punkte,.geraet-label{display:none}
-.schema{grid-template-columns:1fr;gap:12px}
-.linie{width:2px;height:34px;margin:0 auto}
-.linie:after{left:0;top:-40%;width:100%;height:40%;background:linear-gradient(180deg,transparent,var(--gold),transparent);animation:fluss2 2.2s linear infinite}
-@keyframes fluss2{to{top:100%}}
-.schwebe{width:52%;left:-4%}
-.beta{grid-template-columns:1fr}
-.vscene{height:auto}
-.vsticky{position:relative;height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column;gap:30px;padding:72px 0}
-.vbg{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px}
-.vshade{display:none}
-.vtext{padding:0 22px}
-.vtext .inner{max-width:none}
-.balken div{padding:0 8px;font-size:11.5px}
-.balken div small{display:none}
-.umschalter button{padding:8px 13px;font-size:12.5px}
-.umschalter button em{font-size:10.5px;margin-left:4px}
-.preis{padding:36px 22px}
-}
-
-/* ===== Neu 25.11.2026: ruhiger Aufbau, sieben Abschnitte ===== */
-section{padding:120px 0}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(216,174,94,.7)}
+.btn-rand{border-color:var(--goldline);color:var(--ink)}
+.btn-rand:hover{border-color:var(--gold)}
+.knoepfe{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:34px}
+.vertrauen{font-size:15.5px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.vertrauen:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+.pflicht{font-size:12px;color:var(--dim);margin-top:20px}
 .entwurf{position:fixed;left:18px;bottom:18px;z-index:200;background:rgba(26,18,5,.92);border:1px solid var(--gold);color:var(--gold-hell);font-size:12.5px;font-weight:600;letter-spacing:.06em;padding:9px 16px;border-radius:30px}
+.szene{position:relative}
+.klebt{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.streifen{position:relative;padding:130px 0}
+/* Erscheinen folgt der Scrollposition (Hausstandard Baustein 2), Startzustand */
+.rein{opacity:0;will-change:opacity,transform,filter}
 
-/* 1. Hero mit Alex (Bildfolge von der Startseite, dreht sich beim Scrollen) */
-.hero-scene{position:relative;height:190vh}
-.hero-sticky{position:sticky;top:0;height:100vh;min-height:620px;overflow:hidden;display:flex;align-items:center}
-#alexCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-.hero-schleier{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,15,16,.96) 0%,rgba(10,15,16,.82) 38%,rgba(10,15,16,.15) 70%,rgba(10,15,16,0) 100%)}
-.hero-text{position:relative;z-index:2;max-width:660px;padding-top:70px}
-.hero-text h1{font-size:clamp(34px,4.3vw,58px);font-weight:300;line-height:1.1}
-.hero-text h1 .gold{color:var(--gold)}
-.hero-text .sub{font-size:clamp(17px,1.6vw,20px);margin:26px 0 34px;max-width:540px}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-vertrauen{margin-top:26px;font-size:14.5px;color:var(--dim)}
-@media(max-width:900px){
-  .hero-schleier{background:linear-gradient(180deg,rgba(10,15,16,0) 0%,rgba(10,15,16,0) 30%,rgba(10,15,16,.9) 50%,rgba(10,15,16,.98) 62%)}
-  .hero-sticky{align-items:flex-end;padding-bottom:40px}
-  .hero-text{padding-top:0}
-  .hero-text h1{font-size:30px}
-  .hero-text .kicker{font-size:11px;letter-spacing:.25em;margin-bottom:12px}
-  .hero-text .sub{font-size:16px;margin:16px 0 22px}
-  .hero-vertrauen{margin-top:16px;font-size:13.5px}
-}
+/* Kopf, bleibt dunkel und deckend, auch über dem hellen Streifen */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 32px;transition:background .35s,padding .35s,border-color .35s;border-bottom:1px solid transparent}
+nav.fest{background:rgba(10,15,16,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line);padding:12px 32px}
+.marke{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:600}
+.marke img{height:36px;width:auto}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{font-size:14.5px;color:var(--muted);transition:color .2s}
+.navlinks a:hover{color:var(--ink)}
+.navlinks .btn{padding:11px 22px;font-size:14.5px;color:#1a1205}
+@media(max-width:900px){.navlinks a:not(.btn){display:none}.marke{font-size:16px}.marke img{height:30px}nav,nav.fest{padding:12px 18px}}
 
-/* 2. Drei Schritte, Bild bewegt sich beim Scrollen mit */
-.schritt{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;margin-bottom:110px}
-.schritt:last-child{margin-bottom:0}
-.schritt.dreh .schritt-text{order:2}
-.schritt .nr{font-size:12.5px;letter-spacing:.35em;color:var(--gold);font-weight:700;margin-bottom:14px}
-.schritt h3{font-size:clamp(26px,3vw,38px);font-weight:300;margin-bottom:16px}
-.schritt p{font-size:16.5px}
-.schritt ul{list-style:none;margin-top:18px}
-.schritt li{padding:7px 0 7px 22px;position:relative;color:var(--muted);font-size:15.5px}
-.schritt li:before{content:"";position:absolute;left:0;top:16px;width:10px;height:1px;background:var(--gold)}
-.fenster{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#05090a;box-shadow:0 30px 80px rgba(0,0,0,.55);aspect-ratio:16/10;position:relative}
-.fenster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;transform-origin:30% 20%;will-change:transform}
-.bild-hinweis{font-size:13px;color:var(--dim);margin:-90px 0 90px auto;max-width:560px;text-align:right}
-@media(max-width:900px){.bild-hinweis{margin:-60px 0 60px;text-align:left}}
-.fenster .clip-hinweis{position:absolute;right:12px;bottom:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#1a1205;background:var(--gold-hell);padding:3px 9px;border-radius:20px}
-@media(max-width:900px){.schritt{grid-template-columns:1fr;gap:30px;margin-bottom:80px}.schritt.dreh .schritt-text{order:0}}
+/* 1. Start: Alex dreht sich, drei Textphasen */
+#start{height:300vh}
+#alexCanvas{position:absolute;inset:0;width:100%;height:100%}
+.alex-schleier{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,16,.97) 0%,rgba(10,15,16,.8) 36%,rgba(10,15,16,.1) 68%,rgba(10,15,16,0) 100%)}
+.phase{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);will-change:opacity,transform}
+.phase .wrap>div{max-width:660px}
+.phase h1,.phase h2{font-size:clamp(46px,6.4vw,98px)}
+.unterzeile{font-size:18px;font-weight:600;color:var(--gold);margin-bottom:16px}
+.fortschritt{position:absolute;left:32px;bottom:34px;display:flex;gap:8px;z-index:3}
+.fortschritt i{width:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+.fortschritt i b{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.scroll-hinweis{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--dim);z-index:3}
+@media(max-width:900px){.alex-schleier{background:linear-gradient(180deg,rgba(10,15,16,0) 0%,rgba(10,15,16,0) 44%,rgba(10,15,16,.94) 58%,rgba(10,15,16,1) 100%)}
+.phase{top:auto;bottom:46px;transform:none}.phase h1,.phase h2{font-size:clamp(32px,8.6vw,46px)}.phase .text{font-size:16px;margin-top:14px}.phase .knoepfe{margin-top:18px}.phase .btn{padding:13px 22px;font-size:15px}.unterzeile{font-size:15px;margin-bottom:10px}.scroll-hinweis{display:none}.fortschritt{left:20px;bottom:18px}}
 
-/* 3. Hall of Fame */
-#hall{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.hof{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.hof-zahlen{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.hof-zahl{border:1px solid var(--line);border-radius:14px;padding:24px 22px;background:var(--card)}
-.hof-zahl b{display:block;font-size:40px;font-weight:200;color:var(--gold);line-height:1.1}
-.hof-zahl span{font-size:14px;color:var(--dim)}
-.hof-pruef{list-style:none;margin-top:22px}
-.hof-pruef li{padding:9px 0 9px 26px;position:relative;font-size:15.5px;color:var(--muted);border-bottom:1px solid var(--line)}
-.hof-pruef li:before{content:"";position:absolute;left:2px;top:17px;width:11px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
-.hof-hinweis{margin-top:20px;font-size:13.5px;color:var(--dim)}
-@media(max-width:900px){.hof{grid-template-columns:1fr;gap:36px}}
+/* 2. Plattform: großer Monitor, zoomt beim Scrollen auf das Wichtige */
+#plattform{height:440vh;background:radial-gradient(ellipse at 50% 70%,rgba(216,174,94,.09),transparent 60%),var(--bg)}
+#plattform .klebt{flex-direction:column;justify-content:center;padding-top:70px}
+.schritt-kopf{position:relative;height:178px;width:100%;max-width:900px;margin:0 auto;text-align:center}
+.schritt-t{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.schritt-t.an{opacity:1;transform:none}
+.schritt-t h2{font-size:clamp(32px,3.6vw,54px)}
+.schritt-t p{font-size:clamp(16px,1.3vw,18.5px);color:var(--muted);max-width:640px;margin:14px auto 0}
+.monitor{width:min(1120px,92vw,calc((100vh - 410px) * 1.6));margin:14px auto 0}
+.schirm{position:relative;aspect-ratio:16/10;border-radius:18px;border:10px solid #1b2122;background:#05090a;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.schirm img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s;will-change:transform}
+.schirm img.an{opacity:1}
+.fuss-m{width:22%;height:34px;margin:0 auto;background:linear-gradient(180deg,#1b2122,#101516);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.sockel{width:34%;height:7px;margin:0 auto;border-radius:6px;background:#1b2122}
+.reiter{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.reiter span{font-size:14px;padding:7px 16px;border-radius:20px;border:1px solid var(--line);color:var(--dim);transition:all .35s}
+.reiter span.an{border-color:var(--gold);color:#1a1205;background:var(--gold)}
+#plattform .pflicht{text-align:center;margin-top:12px}
+@media(max-width:900px){.schritt-kopf{height:200px}.schirm{border-width:6px;border-radius:12px}.fuss-m{height:20px}.monitor{width:92vw}.reiter span{font-size:12.5px;padding:6px 11px}}
 
-/* 4. Stimmen */
-.stimmen{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:980px;margin:0 auto}
-.stimme{border:1px solid var(--line);border-radius:16px;padding:30px 28px;background:var(--card)}
-.stimme q{display:block;font-size:18px;line-height:1.55;color:var(--ink);font-weight:300;quotes:"„" "“"}
-.stimme .wer{margin-top:16px;font-size:13px;letter-spacing:.06em;color:var(--dim)}
-.stimmen-hinweis{text-align:center;margin-top:26px;font-size:13.5px;color:var(--dim)}
-@media(max-width:900px){.stimmen{grid-template-columns:1fr}}
+/* 3. Ziel: Kurven zeichnen sich */
+#ziel{height:220vh}
+#ziel .klebt{text-align:center}
+#ziel h2{font-size:clamp(40px,5.4vw,84px)}
+#ziel .text{margin:18px auto 0;max-width:740px}
+.kurven{width:min(1000px,92vw,calc(40vh * 2.86));margin:28px auto 0}
+.kurven .linie{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.legende{display:flex;justify-content:center;gap:28px;margin-top:14px;font-size:14px;color:var(--dim)}
+.legende span:before{content:"";display:inline-block;width:22px;height:3px;border-radius:2px;margin-right:8px;vertical-align:middle;background:currentColor}
+.legende .g{color:var(--gold)}
+@media(max-width:900px){#ziel h2{font-size:40px}}
 
-/* Prüfer 25.11.: Gold nur für Knöpfe und wenige Marken, keine Leuchthöfe */
-.btn-ghost:hover{box-shadow:none}
-.snr{display:inline-block;min-width:1.4em;color:var(--gold);font-weight:400;margin-right:.35em}
-.hero-vertrauen{color:var(--muted);font-size:15.5px}
-.hero-herkunft{margin-top:10px;font-size:14.5px;color:var(--dim);max-width:520px}
-.preis .betrag,.hof-zahl b{font-weight:300}
-.preis.haupt{background:var(--card)}
-.compliance{border:0;background:none;padding:0}
-.notgrid{grid-template-columns:1fr 1fr;gap:0 36px}
-.notgrid div{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 0}
-@media(max-width:900px){.notgrid{grid-template-columns:1fr}}
-/* Alex 25.11.: goldener ATH-Look statt Kaspareit-Türkis */
-:root{--teal:#D8AE5E}
-#alexCanvas{filter:sepia(.9) saturate(1.35) hue-rotate(-10deg) brightness(.95)}
-.hero-sticky{background:radial-gradient(ellipse at 72% 45%,rgba(216,174,94,.16),transparent 62%)}
-.hero-schleier{background:linear-gradient(90deg,rgba(10,15,16,.96) 0%,rgba(10,15,16,.8) 38%,rgba(22,16,6,.12) 70%,rgba(10,15,16,0) 100%)}
-#schritte,#stimmen{background:radial-gradient(ellipse at 15% 0%,rgba(216,174,94,.07),transparent 55%)}
-#hall{background:linear-gradient(165deg,rgba(216,174,94,.10),rgba(13,19,20,1) 55%);border-color:var(--goldline)}
-.stimme{border-color:var(--goldline)}
-.stimme q:before{content:"“";display:block;font-size:46px;line-height:.6;color:var(--gold);margin-bottom:10px}
-.schritt h3{color:var(--ink)}
-.preis.haupt{background:linear-gradient(165deg,rgba(216,174,94,.12),rgba(255,255,255,.015) 60%)}
-.fenster{border-color:var(--goldline)}
-/* Entwurf 26.11.: Kasten „So startest du“ im Preisabschnitt */
-.start-kasten{max-width:760px;margin:56px auto 0;border:1px solid var(--goldline);border-radius:18px;padding:34px 32px;background:linear-gradient(165deg,rgba(216,174,94,.08),rgba(255,255,255,.015) 60%)}
-.start-kasten h3{font-size:clamp(24px,2.6vw,32px);font-weight:300;margin-bottom:10px}
-.start-kern{font-size:16.5px;margin-bottom:18px}
-.start-schritte{list-style:none;counter-reset:s;margin:0}
-.start-schritte li{counter-increment:s;position:relative;padding:12px 70px 12px 40px;border-bottom:1px solid var(--line);color:var(--muted);font-size:15.5px}
-.start-schritte li:before{content:counter(s);position:absolute;left:0;top:12px;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
-.start-schritte .zeit{position:absolute;right:0;top:13px;font-size:13px;color:var(--gold-hell);white-space:nowrap}
-.start-optional{margin-top:16px;font-size:14.5px;color:var(--dim)}
-.start-optional a{color:var(--gold);text-decoration:underline}
-.start-zeit{margin-top:8px;font-size:13px;color:var(--dim)}
-.video-platz{margin-top:22px;border:1px dashed var(--goldline);border-radius:14px;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:#0d1314;text-align:center;padding:20px}
-.video-platz span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-.video-platz b{font-size:20px;font-weight:300;color:var(--ink)}
-.video-platz small{font-size:13px;color:var(--dim)}
-@media(max-width:900px){.start-kasten{padding:26px 20px}.start-schritte li{padding-right:0}.start-schritte .zeit{position:static;display:block;margin-top:4px}}
-/* 5. Live */
-.live{max-width:760px;margin:0 auto}
-.live h2{font-size:clamp(28px,3.6vw,44px)}
-.live p{font-size:17px;margin-top:18px}
-.live .btn{margin-top:28px}
-/* BLACK-WEEK-START (2026): Aktionsblock All Time High, schaltet sich per Datum selbst ein und aus (Skript BLACK-WEEK unten) */
-.bw-box{margin:14px 0 18px;padding:18px 18px 16px;border:1px solid rgba(216,174,94,.45);border-radius:16px;background:linear-gradient(165deg,rgba(216,174,94,.14),rgba(255,255,255,.015) 70%);box-shadow:0 0 60px -24px rgba(216,174,94,.55);text-align:left}
-.bw-box[hidden]{display:none!important}
-.bw-box[data-phase="vorab"] .bw-nur-aktiv,.bw-box[data-phase="aktiv"] .bw-nur-vorab{display:none!important}
-.bw-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:10px;font-size:13.5px;color:#f0cf8e;font-weight:600}
-.bw-marke{background:var(--gold);color:#1a1205;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 11px;border-radius:20px}
-.bw-text{font-size:14.5px;color:var(--muted);margin:0 0 12px;line-height:1.5}
-.bw-text b{color:#f0cf8e;font-weight:700}
-.bw-preis{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:4px 0 2px}
-.bw-preis b{font-size:44px;font-weight:200;color:var(--ink);line-height:1.1}
-.bw-statt{font-size:16px;color:var(--dim)}
-.bw-statt s{text-decoration-thickness:2px;text-decoration-color:rgba(224,85,107,.9)}
-.bw-preis small{flex-basis:100%;font-size:13.5px;color:var(--dim)}
-.bw-danach{font-size:13.5px;color:var(--muted);margin:2px 0 12px}
-.bw-code{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 8px;padding:8px 8px 8px 14px;border:1px dashed rgba(216,174,94,.6);border-radius:12px;background:rgba(0,0,0,.28)}
-.bw-code-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
-.bw-code-wert{flex:1 1 auto;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:19px;font-weight:700;letter-spacing:.08em;color:#f0cf8e;user-select:all;-webkit-user-select:all;word-break:break-all}
-.bw-kopieren{font:inherit;font-size:13px;font-weight:700;color:#1a1205;background:var(--gold);border:0;border-radius:30px;padding:9px 16px;cursor:pointer;white-space:nowrap;transition:box-shadow .25s}
-.bw-kopieren:hover{box-shadow:0 0 22px rgba(216,174,94,.5)}
-.bw-kopieren:focus-visible{outline:2px solid #f0cf8e;outline-offset:2px}
-.bw-hinweis{font-size:13px;color:var(--dim);margin:0 0 12px;line-height:1.5}
-.bw-uhr-titel{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:4px 0 6px}
-.bw-uhr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
-.bw-uhr div{background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:8px 2px 6px;text-align:center;min-width:0}
-.bw-uhr b{display:block;font-size:clamp(20px,5vw,28px);font-weight:300;color:#f0cf8e;font-variant-numeric:tabular-nums;line-height:1.1}
-.bw-uhr small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);overflow:hidden;text-overflow:ellipsis}
-.bw-bed summary{cursor:pointer;font-size:13px;color:var(--teal);text-decoration:underline}
-.bw-bed p{font-size:12px;line-height:1.55;color:var(--dim);margin:8px 0 0}
-.bw-bed a{color:var(--teal);text-decoration:underline}
-@media(max-width:400px){.bw-box{padding:16px 12px 14px}.bw-uhr{gap:4px}.bw-uhr small{font-size:9.5px;letter-spacing:.02em}}
-.preis.bw-an>.betrag,.preis.bw-an>.preis-info{display:none!important}
-/* BLACK-WEEK-ENDE */
+/* 4. Tafelrunde: drei Vollbilder überblenden beim Scrollen */
+#tafel{height:340vh}
+.tbild{position:absolute;inset:0;opacity:0;will-change:opacity,transform}
+.tbild img{width:100%;height:100%;object-fit:cover}
+.tafel-schleier{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,15,16,.95) 0%,rgba(10,15,16,.75) 34%,rgba(10,15,16,.1) 70%),linear-gradient(180deg,rgba(10,15,16,.6) 0%,transparent 20%,transparent 80%,rgba(10,15,16,.9) 100%)}
+.tphase{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0}
+.tphase .wrap>div{max-width:600px}
+.symbol{width:58px;height:58px;color:var(--gold);margin-bottom:22px}
+.tphase h2{font-size:clamp(40px,5vw,76px)}
+@media(max-width:900px){.tafel-schleier{background:linear-gradient(180deg,rgba(10,15,16,.2) 0%,rgba(10,15,16,.1) 38%,rgba(10,15,16,.95) 62%)}.tphase{top:auto;bottom:60px;transform:none}.tphase h2{font-size:36px}.tbild img{object-position:50% 20%}}
+
+/* 4b. Schachbrett */
+#brett .wrap{max-width:980px}
+.brett{margin-top:56px}
+.brett-kopf{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--dim);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.figur{display:grid;grid-template-columns:54px 130px 1fr 90px;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.figur .zeichen{width:34px;height:34px;color:var(--gold);margin:0 auto}
+.figur .name{font-size:18px;font-weight:600}
+.figur .balken{height:10px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.figur .balken i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold-hell))}
+.figur .dd{font-size:19px;text-align:right;white-space:nowrap}
+.brett-fuss{font-size:12.5px;color:var(--dim);margin-top:12px}
+@media(max-width:900px){.figur{grid-template-columns:30px 80px 1fr 64px;gap:10px}.figur .zeichen{width:26px;height:26px}.figur .name{font-size:15px}.figur .dd{font-size:15px}}
+
+/* 5. Prüfung: heller Streifen, 160 Ideen, Prüfung für Prüfung fallen sie heraus */
+#pruefung{height:420vh;background:var(--hell);color:var(--hell-ink)}
+#pruefung h2{color:var(--hell-ink)}
+#pruefung .text{color:var(--hell-dim)}
+.pruef-raster{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;width:100%}
+.feld-kopf{font-size:15px;color:var(--hell-dim);margin-bottom:12px;display:flex;justify-content:space-between}
+.feld-kopf b{color:var(--hell-gold);font-weight:600;opacity:0;transition:opacity .5s}
+.feld-kopf b.an{opacity:1}
+.punktefeld{display:grid;grid-template-columns:repeat(16,1fr);gap:7px}
+.punktefeld i{aspect-ratio:1;border-radius:50%;background:#2a3133;transition:opacity .5s,transform .5s,background .6s}
+.punktefeld i.raus{opacity:.12;transform:scale(.55)}
+.punktefeld i.gold{background:var(--hell-gold)}
+.tests{margin-top:4px}
+.test{display:grid;grid-template-columns:1fr;padding:13px 0 13px 18px;border-left:2px solid rgba(0,0,0,.1);transition:border-color .4s,opacity .4s;opacity:.45}
+.test.an{border-left-color:var(--hell-gold);opacity:1}
+.test h3{font-size:18.5px;font-weight:600;letter-spacing:-.005em;color:var(--hell-ink)}
+.test p{font-size:15px;color:var(--hell-dim);line-height:1.5;max-height:0;overflow:hidden;transition:max-height .5s}
+.test.an p{max-height:80px;margin-top:4px}
+#pruefung .pflicht{color:var(--hell-dim)}
+@media(max-width:900px){#pruefung .klebt{align-items:flex-start;padding-top:84px}.pruef-raster{grid-template-columns:1fr;gap:18px}#pruefung h2{font-size:30px}#pruefung .text{display:none}.punktefeld{gap:4px}.test{display:none;opacity:1}.test.an{display:grid}}
+
+/* 6. Kaufleiste */
+#jetzt{padding:110px 0;text-align:center;border-bottom:1px solid var(--line)}
+#jetzt .gross{font-size:clamp(40px,6vw,92px)}
+#jetzt .knoepfe{justify-content:center}
+
+/* 7. Vertrauen */
+.vier{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:70px;text-align:left}
+.vier div{border-top:2px solid var(--gold);padding-top:22px}
+.vier h3{font-size:20px;font-weight:600;letter-spacing:-.005em;margin-bottom:8px}
+.vier p{font-size:15.5px;color:var(--muted)}
+@media(max-width:900px){.vier{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.vier{grid-template-columns:1fr}}
+
+/* 8. Alex */
+#alex{background:linear-gradient(180deg,var(--bg),#070a0b);overflow:hidden}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,96px);align-items:center}
+.portrait{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-width:520px;background:#111}
+.portrait img{position:absolute;left:0;right:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 10%;will-change:transform}
+.alex-zahlen{display:flex;gap:44px;margin-top:34px}
+.alex-zahlen b{display:block;font-size:clamp(44px,4.6vw,68px);font-weight:300;line-height:1;letter-spacing:-.03em;color:var(--gold)}
+.alex-zahlen span{display:block;margin-top:8px;font-size:15px;color:var(--muted)}
+@media(max-width:900px){.zwei{grid-template-columns:1fr}.portrait{max-width:none;aspect-ratio:1/1}.alex-zahlen{gap:28px}}
+
+/* 9. Stimmen: Band folgt dem Scrollen */
+#stimmen{overflow:hidden}
+.band{display:flex;gap:22px;width:max-content;margin-top:56px;padding:0 32px;will-change:transform}
+.stimme{width:380px;flex:none;border:1px solid var(--goldline);border-radius:20px;padding:30px 30px 26px;background:rgba(255,255,255,.02)}
+.stimme q{display:block;font-size:21px;font-weight:300;line-height:1.5;quotes:"„" "“"}
+.stimme small{display:block;margin-top:16px;font-size:13px;color:var(--dim)}
+#stimmen .pflicht{text-align:center}
+@media(max-width:900px){.stimme{width:290px}}
+
+/* 10. Preis */
+#preis{background:radial-gradient(ellipse at 50% 0%,rgba(216,174,94,.12),transparent 60%),var(--bg2);border-top:1px solid var(--line)}
+.preise{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:960px;margin:64px auto 0}
+.preis{border:1px solid var(--line);border-radius:24px;padding:40px 36px;background:rgba(255,255,255,.02);position:relative;display:flex;flex-direction:column}
+.preis.haupt{border-color:var(--gold);box-shadow:0 40px 100px -50px rgba(216,174,94,.6)}
+.preis .marke-p{position:absolute;top:-13px;left:36px;background:var(--gold);color:#1a1205;font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px}
+.preis h3{font-size:22px;font-weight:600;letter-spacing:0}
+.betrag{font-size:clamp(48px,5vw,68px);font-weight:300;letter-spacing:-.03em;margin:14px 0 4px}
+.betrag small{font-size:17px;color:var(--dim);letter-spacing:0}
+.preis .info{font-size:15px;color:var(--muted);flex:1}
+.preis .btn{width:100%;margin-top:26px}
+.preis .hinweis{font-size:13px;color:var(--dim);margin-top:12px;text-align:center}
+.leistung{list-style:none;max-width:960px;margin:36px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:6px 40px}
+.leistung li{padding:10px 0 10px 28px;position:relative;font-size:15.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.leistung li:before{content:"";position:absolute;left:4px;top:19px;width:11px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.recht{max-width:760px;margin:34px auto 0;text-align:center;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.recht a{text-decoration:underline}
+.recht p+p{margin-top:8px}
+@media(max-width:800px){.preise,.leistung{grid-template-columns:1fr}}
+
+/* FAQ, Fuß */
+.faq{max-width:860px;margin:50px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{cursor:pointer;font-size:19px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary:after{content:"+";color:var(--gold);font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"−"}
+.faq .ans{font-size:16px;color:var(--muted);margin-top:12px}
+footer{border-top:1px solid var(--line);padding:56px 0 90px;font-size:13px;color:var(--dim)}
+footer p+p{margin-top:12px}
+footer a{text-decoration:underline}
+.produkt-von{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:12px}
+.produkt-von img{height:26px;width:auto}
+.kuendigen{display:inline-block;margin-top:18px;padding:11px 22px;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-size:14.5px;text-decoration:none!important}
+@media(max-width:900px){.wrap{padding:0 20px}.streifen{padding:96px 0}}
+@media(prefers-reduced-motion:reduce){.rein{opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 </head>
 <body>
 
 <nav id="nav">
-  <a class="logo" href="#" aria-label="Nach oben"><img src="../apple-touch-icon.png" alt="">Kaspareit Trading</a>
+  <a class="marke" href="#" aria-label="All Time High, nach oben"><img src="../ath-bilder/ath-logo-kopf.webp" width="114" height="96" alt="">All Time High</a>
   <div class="navlinks">
-    <a href="#schritte">So funktioniert es</a>
-    <a href="#hall">Hall of Fame</a>
-    <a href="technik/">Technik und Live-Handel</a>
-    <a href="#faq">Fragen</a>
+    <a href="#plattform">Plattform</a>
+    <a href="#ziel">Ziel</a>
+    <a href="#tafel">Tafelrunde</a>
+    <a href="#pruefung">Prüfung</a>
+    <a href="technik/">Technik</a>
     <a href="#preis" class="btn btn-gold">Preis ansehen</a>
   </div>
 </nav>
-<!-- BW-TOP-START (Black Week 2026, gebaut von scripts\black-week-banner.py, nicht von Hand ändern) -->
-<style>
-.bwt{position:relative;overflow:hidden;background:#000;color:#f3efe6;padding:104px 20px 30px;text-align:center;border-bottom:1px solid rgba(216,174,94,.35)}
-html.im-rahmen .bwt{padding-top:30px}
-.bwt[hidden]{display:none!important}
-.bwt:before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(ellipse at 50% 0%,rgba(216,174,94,.22),transparent 62%);pointer-events:none}
-.bwt:after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#D8AE5E 30%,#f6dc9c 50%,#D8AE5E 70%,transparent)}
-.bwt-in{position:relative;max-width:880px;margin:0 auto}
-.bwt-marke{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#000;background:linear-gradient(90deg,#D8AE5E,#f6dc9c,#D8AE5E);padding:6px 16px 6px 19px;border-radius:30px;margin-bottom:16px}
-.bwt h2{font-size:clamp(34px,7vw,64px);font-weight:200;line-height:1.05;letter-spacing:-.01em;margin:0 0 12px;color:#fff}
-.bwt h2 em{font-style:normal;background:linear-gradient(90deg,#D8AE5E,#f6dc9c 55%,#D8AE5E);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:300}
-.bwt-sub{font-size:clamp(15px,2.2vw,18px);font-weight:300;color:#d9d4c8;margin:0 auto 20px;max-width:640px;line-height:1.5}
-.bwt-uhr-titel{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a99d84;margin:0 0 8px}
-.bwt-uhr{display:inline-grid;grid-template-columns:repeat(4,minmax(64px,92px));gap:8px;margin:0 0 20px}
-.bwt-uhr div{border:1px solid rgba(216,174,94,.35);border-radius:12px;padding:10px 4px 8px;background:linear-gradient(180deg,rgba(216,174,94,.10),rgba(0,0,0,.4))}
-.bwt-uhr b{display:block;font-size:clamp(26px,6vw,40px);font-weight:200;color:#f6dc9c;font-variant-numeric:tabular-nums;line-height:1.05}
-.bwt-uhr small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#a99d84;margin-top:2px}
-.bwt-code{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:0 0 18px;padding:9px 10px 9px 18px;border:1px dashed rgba(246,220,156,.7);border-radius:14px;background:rgba(216,174,94,.08)}
-.bwt-code span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a99d84}
-.bwt-code code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:22px;font-weight:700;letter-spacing:.1em;color:#f6dc9c;user-select:all;-webkit-user-select:all}
-.bwt-knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 14px}
-.bwt-btn{display:inline-block;font:inherit;font-size:15px;font-weight:600;text-decoration:none;border-radius:40px;padding:13px 26px;cursor:pointer;transition:box-shadow .25s,transform .25s}
-.bwt-gold{color:#000;background:linear-gradient(90deg,#D8AE5E,#f6dc9c,#D8AE5E);border:0}
-.bwt-gold:hover{box-shadow:0 0 28px rgba(216,174,94,.55);transform:translateY(-1px)}
-.bwt-rand{color:#f6dc9c;background:transparent;border:1px solid rgba(216,174,94,.6)}
-.bwt-rand:hover{box-shadow:0 0 22px rgba(216,174,94,.35)}
-.bwt-btn:focus-visible{outline:2px solid #f6dc9c;outline-offset:3px}
-.bwt-web{max-width:640px;margin:4px auto 16px;padding:16px 18px;border:1px solid rgba(216,174,94,.4);border-radius:16px;background:rgba(216,174,94,.06);text-align:center}
-.bwt-web p{margin:0 0 12px;font-size:15px;line-height:1.5;color:#d9d4c8;font-weight:300}
-.bwt-web p strong{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#f6dc9c;font-weight:600;margin-bottom:4px}
-.bwt-web b{color:#fff;font-weight:600}
-.bwt-nur,.bwt-fuss{font-size:12.5px;color:#a99d84;margin:0 auto;max-width:640px;line-height:1.5}
-.bwt-nur{color:#d9d4c8;margin-bottom:4px}
-.bwt-fuss a{color:#f6dc9c}
-.bwt-stoerer{position:absolute;top:-46px;right:0;width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);background:radial-gradient(circle at 35% 30%,#ff5a5f,#d7141a 62%,#9e0b10);color:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.9),0 0 0 4px rgba(255,90,95,.55),0 10px 34px -6px rgba(215,20,26,.75);line-height:1;text-align:center;z-index:1}
-.bwt-stoerer b{font-size:30px;font-weight:800;letter-spacing:-.02em}
-.bwt-stoerer small{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-top:3px;opacity:.95}
-.bwt h2 .bwt-rot{color:#ff3b41;font-weight:400;text-shadow:0 0 26px rgba(255,59,65,.45)}
-@media(max-width:600px){.bwt-stoerer{width:66px;height:66px;top:-34px;right:-4px}.bwt-stoerer b{font-size:21px}.bwt-stoerer small{font-size:7.5px;letter-spacing:.1em}}
-.bwt[data-phase="vorab"] .bwt-a,.bwt[data-phase="aktiv"] .bwt-v{display:none!important}
-html.bwt-an .hero{padding-top:48px}
-@media(max-width:480px){.bwt{padding:92px 14px 24px}.bwt-uhr{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px}.bwt-btn{width:100%;padding:13px 18px}.bwt-code code{font-size:19px}}
-</style>
-<section class="bwt" id="bwTop" hidden data-phase="vorab" aria-label="Black-Week-Aktion">
-<div class="bwt-in">
-<div class="bwt-stoerer" aria-hidden="true"><b>−20 %</b><small>Rabatt</small></div>
-<span class="bwt-marke">Black Week 2026</span>
-<h2>20 <span class="bwt-rot">%</span> auf <em>All Time High</em></h2>
-<p class="bwt-sub bwt-v">Auf deine erste Zahlung, egal ob monatlich oder jährlich. Start am Sonntag, 22.11., um 0 Uhr.</p>
-<p class="bwt-sub bwt-a">Mit dem Code auf deine erste Zahlung, monatlich oder jährlich. Nur bis Montag, 30.11., 23:59 Uhr.</p>
-<div class="bwt-code bwt-a"><span>Code</span><code>BLACKWEEK26</code><button type="button" class="bwt-btn bwt-gold" data-kopie="BLACKWEEK26" data-ok="Kopiert ✓">Code kopieren</button></div>
-<p class="bwt-uhr-titel"><span class="bwt-v">Start in</span><span class="bwt-a">Endet in</span> (Berliner Zeit)</p>
-<div class="bwt-uhr" role="timer"><div><b data-u="t">00</b><small>Tage</small></div><div><b data-u="s">00</b><small>Std</small></div><div><b data-u="m">00</b><small>Min</small></div><div><b data-u="x">00</b><small>Sek</small></div></div>
-<div class="bwt-web bwt-v" hidden><p><strong>Nicht bis Montag warten?</strong>Im kostenlosen Live-Webinar am <b>Samstag, 21.11., um 10 Uhr</b> bekommst du den Code schon vorab und kannst sofort starten.</p><a class="bwt-btn bwt-rand" href="https://alltime-high.com/free-webinar/">Kostenlos zum Webinar</a></div>
-<div class="bwt-knoepfe"><a class="bwt-btn bwt-gold" href="#bwBox">Angebot ansehen</a></div>
-<p class="bwt-fuss">Preise inkl. USt. Bedingungen beim Angebot.</p>
-</div>
-</section>
-<script>
-(function(){
-var BW={START:Date.UTC(2026,10,21,23,0,0),ENDE:Date.UTC(2026,10,30,22,59,0),WEB:Date.UTC(2026,10,21,10,0,0)};
-var el=document.getElementById('bwTop');if(!el)return;
-var w=null;try{w=new URLSearchParams(location.search).get('bw-test');}catch(e){}
-var m=w&&/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(w);
-var versatz=m?Date.UTC(+m[1],+m[2]-1,+m[3],(+(m[4]||0))-1,+(m[5]||0),0)-Date.now():0;
-var f={};el.querySelectorAll('[data-u]').forEach(function(b){f[b.getAttribute('data-u')]=b;});
-var web=el.querySelector('.bwt-web');
-function z(n){return (n<10?'0':'')+n;}
-function tick(){
-  var t=Date.now()+versatz;
-  if(t>=BW.ENDE){el.parentNode&&el.parentNode.removeChild(el);document.documentElement.classList.remove('bwt-an');return;}
-  var p=t<BW.START?'vorab':'aktiv';
-  el.setAttribute('data-phase',p);el.hidden=false;document.documentElement.classList.add('bwt-an');
-  if(web)web.hidden=!(p==='vorab'&&t<BW.WEB);
-  var d=Math.max(0,Math.floor(((p==='vorab'?BW.START:BW.ENDE)-t)/1000));
-  f.t.textContent=z(Math.floor(d/86400));f.s.textContent=z(Math.floor(d%86400/3600));f.m.textContent=z(Math.floor(d%3600/60));f.x.textContent=z(d%60);
-  setTimeout(tick,1000-(t%1000));
-}
-tick();
-var k=el.querySelector('[data-kopie]');
-if(k){var alt=k.textContent;k.addEventListener('click',function(){
-  var c=k.getAttribute('data-kopie');
-  function ok(){k.textContent=k.getAttribute('data-ok');setTimeout(function(){k.textContent=alt;},2200);}
-  function ersatz(){var a=document.createElement('textarea');a.value=c;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))ok();}catch(e){}document.body.removeChild(a);}
-  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(c).then(ok,ersatz);}else{ersatz();}
-});}
-el.querySelectorAll('a[href="#bwBox"]').forEach(function(a){a.addEventListener('click',function(e){
-  var b=document.getElementById('bwBox');if(!b)return;e.preventDefault();b.scrollIntoView({behavior:'smooth',block:'center'});
-});});
-})();
-</script>
-<!-- BW-TOP-ENDE -->
 
-<!-- 1. HERO: Alex (Bildfolge wie auf der Startseite), ein Satz, ein Knopf -->
-<div class="hero-scene" id="heroScene">
-  <div class="hero-sticky">
+<!-- STREIFEN 1: START. Alex dreht sich zum Betrachter, drei Textphasen zum Produkt -->
+<section id="start" class="szene">
+  <div class="klebt">
     <canvas id="alexCanvas" aria-hidden="true"></canvas>
-    <div class="hero-schleier"></div>
-    <div class="wrap" style="width:100%">
-      <div class="hero-text">
-        <h1>Finde starke Aktien.<br><span class="gold">Prüfe deine Regeln,</span> bevor du Geld riskierst.</h1>
-        <p class="sub">All Time High: Screener, historisches Screening und Backtester in einer Windows-App. Dazu Strategievorlagen aus unserer <b class="hg">Hall of Fame</b>.</p>
-        <div class="hero-cta">
-          <a href="#preis" class="btn btn-gold">Preis ansehen</a>
-          <a href="#schritte" class="btn btn-ghost">So funktioniert es</a>
+    <div class="alex-schleier"></div>
+    <div class="phase"><div class="wrap"><div>
+      <div class="unterzeile">Aktien-Software für Windows</div>
+      <h1>All Time High.<br><span class="gold">Erst prüfen. Dann handeln.</span></h1>
+      <p class="text">Finde starke Aktien, rechne jede Strategie an echten Kursen der Vergangenheit nach und handle erst, wenn sie die Prüfung besteht. Alles in einer App.</p>
+      <div class="knoepfe"><a href="#preis" class="btn btn-gold">Jetzt starten</a><span class="vertrauen">Dein Geld bleibt auf deinem eigenen Konto.</span></div>
+    </div></div></div>
+    <div class="phase"><div class="wrap"><div>
+      <h2>Finde starke Aktien.<br><span class="gold">Mit System statt Bauchgefühl.</span></h2>
+      <p class="text">Der Screener durchsucht die großen US-Aktien nach deinen Kriterien. Das historische Screening zeigt, welche Aktien deine Regel in den letzten Jahren gefunden hätte.</p>
+    </div></div></div>
+    <div class="phase"><div class="wrap"><div>
+      <h2>Die schönste Kurve ist oft<br><span class="gold">die gefährlichste.</span></h2>
+      <p class="text">Im Rückblick sieht jeder Gewinner offensichtlich aus. Deshalb zählt bei uns nicht die schönste Kurve, sondern die Strategie, die eine harte Prüfung übersteht.</p>
+    </div></div></div>
+    <div class="fortschritt" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    <div class="scroll-hinweis">Scrollen</div>
+  </div>
+</section>
+
+<!-- STREIFEN 2: PLATTFORM. Großer Monitor, vier Ansichten, Zoom auf das Wichtige -->
+<section id="plattform" class="szene">
+  <div class="klebt">
+    <div class="wrap">
+      <div class="schritt-kopf">
+        <div class="schritt-t an"><h2>Finden. Prüfen. Handeln.<br><span class="gold">In einer App.</span></h2><p>Screener, historisches Screening, Backtester und Bots für den Live-Handel. Alles auf deinem Windows-PC.</p></div>
+        <div class="schritt-t"><h2>Der Screener findet<br><span class="gold">die Stärksten.</span></h2><p>Er ordnet die großen US-Aktien nach deinen Kriterien, zum Beispiel nach Gewinn- und Umsatzwachstum.</p></div>
+        <div class="schritt-t"><h2>Der Backtester rechnet<br><span class="gold">die Vergangenheit nach.</span></h2><p>Deine Liste läuft durch die Kurse seit 2009, mit Ordergebühren und Kursabweichung ab Werk eingerechnet.</p></div>
+        <div class="schritt-t"><h2>Bots handeln<br><span class="gold">nach deinen Regeln.</span></h2><p>Über dein eigenes Konto bei Interactive Brokers, mit echten Stops direkt beim Broker. Wenn du willst.</p></div>
+      </div>
+      <div class="monitor">
+        <div class="schirm">
+          <img class="an" src="../ath-bilder/plattform_start-1200.webp" width="1008" height="505" alt="Startseite der App All Time High" data-fokus="50% 45%" decoding="async">
+          <img src="../ath-bilder/plattform_screener-1200.webp" width="1200" height="675" alt="Screener mit Aktienliste nach Gewinn- und Umsatzwachstum" data-fokus="30% 70%" loading="lazy" decoding="async">
+          <img src="../ath-bilder/schritt_backtester.webp" width="1600" height="900" alt="Screener-Backtester mit Wechsel der Aktien je Stichtag" data-fokus="72% 52%" loading="lazy" decoding="async">
+          <img src="../ath-bilder/plattform_chart-1200.webp" width="1200" height="887" alt="Kurschart mit Einstiegen, Stop und Durchschnittslinien" data-fokus="70% 40%" loading="lazy" decoding="async">
         </div>
-        <p class="hero-vertrauen">Dein Geld bleibt auf deinem eigenen Konto.</p>
-        <p class="hero-herkunft">Entwickelt von Alex Kaspareit, seit über 25 Jahren an der Börse. Auf seinem <a href="https://www.youtube.com/@AlexKaspareit" target="_blank" rel="noopener" style="text-decoration:underline">YouTube-Kanal</a> mit über 25.000 Abonnenten zeigt er, wie er selbst mit All Time High arbeitet.</p>
+        <div class="fuss-m"></div><div class="sockel"></div>
       </div>
+      <div class="reiter" aria-hidden="true"><span class="an">Überblick</span><span>Finden</span><span>Prüfen</span><span>Handeln</span></div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- 2. DREI SCHRITTE als Anwendungsfall (Idee TraderFox, Vorstand 25.11.2026) -->
-<section id="schritte">
+<!-- STREIFEN 3: ZIEL. Kurven zeichnen sich beim Scrollen -->
+<section id="ziel" class="szene">
+  <div class="klebt">
+    <div class="wrap">
+      <h2>Mehr Rendite.<br><span class="gold">Flachere Einbrüche.</span></h2>
+      <p class="text">Unser Ziel ist Outperformance: besser sein als ein Welt-ETF, mit deutlich weniger Drawdown. Nicht die höchste Rendite um jeden Preis, sondern mehr Rendite je Prozent Rückgang.</p>
+      <svg class="kurven" viewBox="0 0 1200 420" role="img" aria-label="Illustration des Ziels: eine goldene Linie steigt stärker und fällt weniger tief als die graue Linie eines Welt-ETF"><line x1="40" y1="90" x2="1160" y2="90" stroke="rgba(255,255,255,.06)"/><line x1="40" y1="180" x2="1160" y2="180" stroke="rgba(255,255,255,.06)"/><line x1="40" y1="270" x2="1160" y2="270" stroke="rgba(255,255,255,.06)"/><line x1="40" y1="360" x2="1160" y2="360" stroke="rgba(255,255,255,.06)"/><path class="linie" d="M40 363 L50 361 L60 362 L70 360 L80 353 L90 344 L100 339 L110 340 L120 343 L130 345 L140 342 L150 340 L160 340 L170 344 L180 347 L190 344 L200 337 L210 329 L220 326 L230 326 L240 324 L250 319 L260 314 L270 312 L280 315 L290 321 L300 323 L310 320 L320 316 L330 314 L340 315 L350 315 L360 309 L370 300 L380 293 L390 291 L400 294 L410 295 L420 294 L430 290 L440 290 L450 294 L460 298 L470 298 L480 292 L490 284 L500 280 L510 279 L520 278 L530 274 L540 277 L550 287 L560 302 L570 320 L580 336 L590 346 L600 353 L610 360 L620 370 L630 377 L640 379 L650 374 L660 368 L670 364 L680 364 L690 363 L700 356 L710 347 L720 338 L730 332 L740 327 L750 318 L760 302 L770 283 L780 265 L790 250 L800 235 L810 229 L820 221 L830 215 L840 214 L850 219 L860 223 L870 223 L880 220 L890 217 L900 219 L910 221 L920 220 L930 213 L940 204 L950 198 L960 198 L970 199 L980 197 L990 193 L1000 190 L1010 192 L1020 197 L1030 201 L1040 200 L1050 194 L1060 189 L1070 187 L1080 187 L1090 184 L1100 177 L1110 169 L1120 166 L1130 168 L1140 172 L1150 173 L1160 171" stroke="rgba(233,238,239,.45)" stroke-width="4"/><path class="linie" d="M40 359 L50 358 L60 355 L70 349 L80 343 L90 341 L100 342 L110 345 L120 345 L130 342 L140 338 L150 337 L160 337 L170 336 L180 330 L190 323 L200 316 L210 314 L220 314 L230 313 L240 310 L250 306 L260 305 L270 308 L280 310 L290 308 L300 303 L310 297 L320 294 L330 292 L340 290 L350 285 L360 278 L370 274 L380 274 L390 276 L400 277 L410 275 L420 271 L430 269 L440 270 L450 270 L460 266 L470 259 L480 252 L490 248 L500 248 L510 247 L520 243 L530 239 L540 240 L550 247 L560 254 L570 259 L580 260 L590 258 L600 258 L610 260 L620 261 L630 259 L640 254 L650 249 L660 248 L670 250 L680 250 L690 248 L700 243 L710 239 L720 237 L730 235 L740 229 L750 219 L760 208 L770 199 L780 192 L790 186 L800 178 L810 173 L820 169 L830 170 L840 172 L850 174 L860 172 L870 167 L880 163 L890 162 L900 161 L910 157 L920 150 L930 143 L940 140 L950 140 L960 141 L970 140 L980 137 L990 134 L1000 135 L1010 136 L1020 136 L1030 131 L1040 125 L1050 119 L1060 116 L1070 115 L1080 112 L1090 107 L1100 102 L1110 101 L1120 103 L1130 106 L1140 105 L1150 101 L1160 97" stroke="#D8AE5E" stroke-width="5"/><g class="marke-k" data-ab="0.62" style="opacity:0"><circle cx="640" cy="379" r="8" fill="#e0556b"/><text x="662" y="391" fill="#e0556b" font-size="28" font-family="Manrope,Arial,sans-serif">tiefer Rückgang</text></g><g class="marke-k" data-ab="0.62" style="opacity:0"><circle cx="620" cy="261" r="8" fill="#D8AE5E"/><text x="620" y="215" text-anchor="middle" fill="#f0cf8e" font-size="28" font-family="Manrope,Arial,sans-serif">flacher Rückgang</text></g></svg>
+      <div class="legende"><span>Welt-ETF</span><span class="g">Unser Ziel</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STREIFEN 4: TAFELRUNDE. Drei Vollbilder mit Artus-Saga, überblenden beim Scrollen -->
+<section id="tafel" class="szene">
+  <div class="klebt">
+    <div class="tbild"><img src="../ath-bilder/tafelrunde_06_ritterschlag-1200.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Ein junger Ritter kniet vor dem König an der runden Tafel"></div>
+    <div class="tbild"><img src="../ath-bilder/tafelrunde_02_runder_tisch-1200.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Runder Tisch mit leuchtendem Schachbrett in einer Halle"></div>
+    <div class="tbild"><img src="../ath-bilder/tafelrunde_04_sechs_figuren-1200.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Schachfiguren von König bis Bauer, jede mit einem Edelstein"></div>
+    <div class="tafel-schleier"></div>
+    <div class="tphase"><div class="wrap"><div>
+      <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v13"/><path d="M8.5 15.5h7"/><path d="M12 15.5V20"/><path d="M10.5 21h3"/><path d="M10.8 3.8L12 2.5l1.2 1.3"/></svg>
+      <h2>Jeder kennt Artus als König.<br><span class="gold">Wer hätte den Jungen erkannt?</span></h2>
+      <p class="text">Bevor er zum König wurde, war Artus einer unter vielen. Genauso ist es mit Aktienstrategien: Erst die Prüfung zeigt, wer ein Ritter wird.</p>
+    </div></div></div>
+    <div class="tphase"><div class="wrap"><div>
+      <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="3.5" r="1.2"/><circle cx="12" cy="20.5" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="20.5" cy="12" r="1.2"/><circle cx="6" cy="6" r="1.2"/><circle cx="18" cy="6" r="1.2"/><circle cx="6" cy="18" r="1.2"/><circle cx="18" cy="18" r="1.2"/></svg>
+      <h2>Nur wer besteht,<br><span class="gold">sitzt an der Tafelrunde.</span></h2>
+      <p class="text">Über 160 Strategie-Ideen haben wir geprüft. Über 30 Vorlagen haben bestanden. Der Rest ist durchgefallen. Gut so.</p>
+    </div></div></div>
+    <div class="tphase"><div class="wrap"><div>
+      <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17L5.5 7.5l4 4L12 5l2.5 6.5 4-4L20 17z"/><path d="M4 20h16"/></svg>
+      <h2>Jede Vorlage<br><span class="gold">hat ihre Figur.</span></h2>
+      <p class="text">Vom König bis zum Bauern: Jede Figur steht für den höchsten Rückgang im Backtest. Du wählst nach deinen Nerven, nicht nach der schönsten Zahl.</p>
+    </div></div></div>
+  </div>
+</section>
+
+<!-- STREIFEN 4b: SCHACHBRETT. Balken wachsen beim Scrollen -->
+<section id="brett" class="streifen">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2>Ein Beispiel: Du suchst Aktien mit stark wachsendem Gewinn und Umsatz.</h2>
-      <p>So gehst du in All Time High vor, bevor du einen Euro einsetzt.</p>
-    </div>
-
-    <div class="schritt">
-      <div class="schritt-text reveal l">
-        <h3><span class="snr">1</span>Vorlage laden</h3>
-        <p>Du wählst eine Vorlage, zum Beispiel <b class="hg">Ertragsdynamik</b>: Sie sortiert die 1.000 größten US-Aktien nach dem Gewinn- und Umsatzwachstum im letzten Quartal. Die Gewichtung passt du nach Wunsch an.</p>
-      </div>
-      <div class="fenster reveal r" data-pan><img src="../ath-galerie/gross/ath04_historisch.jpg" alt="Vorlage Ertragsdynamik mit den Kriterien Gewinnwachstum und Umsatzwachstum im Quartal" style="object-position:0 0" loading="lazy"></div>
-    </div>
-    <p class="bild-hinweis reveal">Beispiel aus einem historischen Screening, Rückblick, keine Empfehlung.</p>
-
-    <div class="schritt dreh">
-      <div class="schritt-text reveal r">
-        <h3><span class="snr">2</span>Liste prüfen</h3>
-        <p>Das <b class="hg">historische Screening</b> zeigt dir, welche Aktien an jedem Stichtag der letzten Jahre auf deiner Liste gestanden hätten und wie oft die Liste wechselt. So siehst du, ob die Regel zu deinem Stil passt.</p>
-      </div>
-      <div class="fenster reveal l" data-pan><img src="../ath-galerie/gross/ath04_historisch.jpg" alt="Auswahl je Stichtag im historischen Screening" style="object-position:0 100%" loading="lazy"></div>
-    </div>
-
-    <div class="schritt">
-      <div class="schritt-text reveal l">
-        <h3><span class="snr">3</span>Im Backtest nachrechnen</h3>
-        <p>Mit einem Klick rechnet der <b class="hg">Screener-Backtester</b> genau diese Liste über die Vergangenheit durch, mit Ordergebühren und Slippage ab Werk. Danach passt du die Regel an oder vergleichst sie mit einer Vorlage aus der Hall of Fame.</p>
-        <ul>
-          <li>US-Aktien mit Kursdaten ab 2009</li>
-          <li>Ergebnis immer ein hypothetischer Backtest, keine Prognose</li>
-        </ul>
-      </div>
-      <div class="fenster reveal r" data-pan><img src="../ath-galerie/gross/ath05_screenerbacktest.jpg" alt="Einstellungen im Screener-Backtester von All Time High" style="object-position:0 0;width:230%;height:auto;inset:auto" loading="lazy"></div>
+    <div class="rein mitte"><h2 class="gross">Wähle nach deinen Nerven.</h2>
+      <p class="text">Je weiter unten auf dem Brett, desto tiefer kann es im Backtest zwischendurch fallen. Alle Vorlagen findest du im Mitgliederbereich unter Hall of Fame.</p></div>
+    <div class="brett rein">
+      <div class="brett-kopf"><span>Figur</span><span>höchster Rückgang (Backtest)</span></div>
+      <div class="figur"><svg class="zeichen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v5M9.5 4.5h5"/><path d="M7 10c1-2.5 9-2.5 10 0l-2 8H9z"/><path d="M5 21h14"/></svg><div class="name">König</div><div class="balken" aria-hidden="true"><i data-w="40"></i></div><div class="dd">bis 20 %</div></div>
+      <div class="figur"><svg class="zeichen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l3 10h8l3-10-4 4-3-7-3 7z"/><circle cx="5" cy="7" r="1"/><circle cx="19" cy="7" r="1"/><circle cx="12" cy="4" r="1"/><path d="M5 21h14"/></svg><div class="name">Dame</div><div class="balken" aria-hidden="true"><i data-w="50"></i></div><div class="dd">bis 25 %</div></div>
+      <div class="figur"><svg class="zeichen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h2.5v2h2V4h3v2h2V4H18v4l-2 2v8H8v-8L6 8z"/><path d="M5 21h14"/></svg><div class="name">Turm</div><div class="balken" aria-hidden="true"><i data-w="60"></i></div><div class="dd">bis 30 %</div></div>
+      <div class="figur"><svg class="zeichen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.2 2.8 4 6 2.2 9H9.8C8 9 8.8 5.8 12 3z"/><path d="M12 6.5l1.5 2"/><path d="M9.5 12l-1 6h7l-1-6"/><path d="M5 21h14"/></svg><div class="name">Läufer</div><div class="balken" aria-hidden="true"><i data-w="70"></i></div><div class="dd">bis 35 %</div></div>
+      <div class="figur"><svg class="zeichen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 18l.8-5.5L6 10.5 9.5 4c4.5 0 7.5 3.5 7.5 8.5V18z"/><circle cx="11" cy="8" r=".6"/><path d="M5 21h14"/></svg><div class="name">Springer</div><div class="balken" aria-hidden="true"><i data-w="80"></i></div><div class="dd">bis 40 %</div></div>
+      <div class="figur"><svg class="zeichen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M9.5 11.5h5L16 18H8z"/><path d="M5 21h14"/></svg><div class="name">Bauer</div><div class="balken" aria-hidden="true"><i data-w="100"></i></div><div class="dd">bis 50 %</div></div>
     </div>
   </div>
 </section>
 
-<!-- 3. HALL OF FAME -->
-<section id="hall">
-  <div class="wrap hof" style="grid-template-columns:1fr;max-width:820px">
-    <div class="reveal l">
-      <h2 style="font-size:clamp(30px,4.2vw,50px)">Die Hall of Fame.<br><span style="color:var(--gold)">34 Strategievorlagen.</span></h2>
-      <p style="margin-top:20px;font-size:17px">Wir haben <b class="hg">123 Strategie-Familien</b> geprüft, 34 haben bestanden. Geprüft wird nach festen Regeln, die du im Mitgliederbereich nachlesen kannst. Du lädst sie aus dem Mitgliederbereich in All Time High, schaltest in den Einstellungen die <b class="hg">Profi-Einstellung</b> ein und rechnest sie selbst nach. Danach passt du sie an deine eigenen Regeln an.</p>
-      <ul class="hof-pruef">
-        <li>Hypothetischer Backtest von 2010 bis 2026, mit Gebühren und Slippage</li>
-        <li>Robustheitsprüfung über verschiedene Einstellungen</li>
-        <li>Walk-Forward 2016 bis 2021: jedes Jahr nur mit den Daten der Vorjahre gewählt</li>
-      </ul>
-      <p class="hof-hinweis">Alle Zahlen der Hall of Fame sind hypothetische Backtests auf vergangenen Kursdaten, keine echten Handelsergebnisse. Die Vorlagen wurden nach ihren Backtest-Ergebnissen ausgewählt. So ausgewählte Ergebnisse fallen in der Zukunft meist schwächer aus.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 4. KUNDENSTIMMEN (Discord, ohne Namen; Rechtsabteilung prüft Einwilligung) -->
-<section id="stimmen">
-  <div class="wrap">
-    <div class="sec-head mid reveal">
-      <h2>Was Nutzer sagen</h2>
-    </div>
-    <div class="stimmen">
-      <div class="stimme reveal" style="--i:0"><q>[…] einfach genial! Unglaublich die Informationsfülle […]</q><div class="wer">Nutzer im Discord · Herbst 2026</div></div>
-      <div class="stimme reveal" style="--i:1"><q>Der Screener ist ja echt super schnell geworden […]</q><div class="wer">Nutzer im Discord · Herbst 2026</div></div>
-      <div class="stimme reveal" style="--i:2"><q>[…] von der neuen Auswertung begeistert.</q><div class="wer">Nutzer im Discord · Herbst 2026</div></div>
-      <div class="stimme reveal" style="--i:3"><q>[…] macht richtig Spass!</q><div class="wer">Nutzer im Discord · Herbst 2026</div></div>
-    </div>
-    <p class="stimmen-hinweis">Echte Nachrichten aus dem All-Time-High-Kanal unseres Discord, gekürzt, ohne Namen.</p>
-    <p class="stimmen-hinweis">Mehr von Alex und All Time High auf <a href="https://www.youtube.com/@AlexKaspareit" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:underline">YouTube</a>, über 25.000 Abonnenten.</p>
-  </div>
-</section>
-
-<!-- 5. AUCH LIVE -->
-<section id="live" style="padding-top:40px">
-  <div class="wrap live reveal">
-    <h2>Auch live handeln.</h2>
-    <p>Einen Broker live verbinden kannst du, musst du aber nicht. Screener und Backtests laufen auch ohne, auf deinem Windows-PC. Wer live handeln will, verbindet All Time High mit seinem eigenen Konto bei <b class="hg">Interactive Brokers</b>. Die Stops liegen dann direkt beim Broker.</p>
-    <a href="technik/" class="btn btn-ghost">Technik und Live-Handel ansehen</a>
-  </div>
-</section>
-
-<!-- 6. PREIS -->
-<section id="preis">
-  <div class="wrap">
-    <div class="sec-head mid reveal">
-      <h2>Gleicher Vollzugang.<br>Du wählst nur die Zahlweise.</h2>
-    </div>
-    <div class="preise einzeln">
-      <div class="preis haupt reveal sc">
-        <h3>Aktien-Trader</h3>
-        <div class="umschalter" id="umschalter" role="tablist">
-          <button type="button" class="an" data-art="jahr" role="tab">Jährlich <em>218 € sparen</em></button>
-          <button type="button" data-art="monat" role="tab">Monatlich</button>
+<!-- STREIFEN 5: PRÜFUNG. Heller Streifen, 160 Punkte, Prüfung für Prüfung fallen sie heraus -->
+<section id="pruefung" class="szene">
+  <div class="klebt">
+    <div class="wrap">
+      <div class="pruef-raster">
+        <div>
+          <h2 class="gross">Wir versuchen, jede Strategie kaputtzumachen.</h2>
+          <p class="text">Acht Prüfungen. Jede soll einen Zufallstreffer entlarven, bevor du echtes Geld riskierst. Was übrig bleibt, kommt an die Tafelrunde.</p>
+          <div style="margin-top:34px">
+            <div class="feld-kopf"><span>über 160 Strategie-Ideen geprüft</span><b>über 30 haben bestanden</b></div>
+            <div class="punktefeld" aria-hidden="true"></div>
+          </div>
         </div>
-        <div class="betrag" data-art="jahr">490,- €<small> / 12 Monate</small></div>
-        <div class="betrag versteckt" data-art="monat">59,- €<small> / Monat</small></div>
-        <div class="preis-info" data-art="jahr">Entspricht rund 41 € im Monat. Monatlich gezahlt wären es 708 € im Jahr.</div>
-        <div class="preis-info versteckt" data-art="monat">Zum Ausprobieren: Starte mit einem Monat für 59 €. Danach verlängert sich das Abo jeweils um einen Monat, bis du kündigst. Kündigen kannst du jederzeit zum Ende des bezahlten Monats.</div>
-<!-- BLACK-WEEK-START (2026): Block schaltet sich per Datum selbst ein und aus, Skript BLACK-WEEK unten -->
-<div class="bw-box" id="bwBox" hidden aria-label="Black Week">
-<div class="bw-kopf"><span class="bw-marke">Black Week</span><span class="bw-nur-aktiv">bis 30.11., 23:59 Uhr</span><span class="bw-nur-vorab">ab Sonntag, 22.11.2026</span></div>
-<p class="bw-text bw-nur-vorab">20 % auf die erste Zahlung von All Time High, egal ob du monatlich oder jährlich zahlst. Erster Monat 47,20 € statt 59 € oder erstes Jahr 392 € statt 490 €, jeweils inkl. USt. Danach gilt der reguläre Preis.</p>
-<p class="bw-text bw-nur-aktiv">20 % auf deine erste Zahlung mit Code <b>BLACKWEEK26</b>, monatlich oder jährlich.</p>
-<div class="bw-preis bw-nur-aktiv" data-art="jahr"><b>392,- €</b><span class="bw-statt">statt <s>490,- €</s></span><small>erstes Jahr, inkl. USt</small></div>
-<div class="bw-preis bw-nur-aktiv versteckt" data-art="monat"><b>47,20 €</b><span class="bw-statt">statt <s>59,- €</s></span><small>erster Monat, inkl. USt</small></div>
-<div class="bw-danach bw-nur-aktiv" data-art="jahr">Danach 490 € im Jahr, inkl. USt.</div>
-<div class="bw-danach bw-nur-aktiv versteckt" data-art="monat">Danach 59 € im Monat, inkl. USt.</div>
-<div class="bw-code bw-nur-aktiv"><span class="bw-code-label">Code</span><code class="bw-code-wert">BLACKWEEK26</code><button type="button" class="bw-kopieren" data-bw-kopieren="BLACKWEEK26" data-ok="Kopiert ✓">Code kopieren</button></div>
-<p class="bw-hinweis bw-nur-aktiv">Du wählst an der Kasse, ob du monatlich oder jährlich zahlst, und gibst den Code ein.</p>
-<div class="bw-uhr-titel"><span class="bw-nur-aktiv">Aktion endet in</span><span class="bw-nur-vorab">Start in</span> (Berliner Zeit)</div>
-<div class="bw-uhr" role="timer"><div><b data-bw-u="t">00</b><small>Tage</small></div><div><b data-bw-u="s">00</b><small>Std</small></div><div><b data-bw-u="m">00</b><small>Min</small></div><div><b data-bw-u="x">00</b><small>Sek</small></div></div>
-<details class="bw-bed bw-nur-aktiv"><summary>Bedingungen</summary><p>Black Week 2026: Der Code BLACKWEEK26 gilt vom 21.11.2026, 00:00 Uhr, bis 30.11.2026, 23:59 Uhr (Berliner Zeit). Öffentlicher Start ist Sonntag, 22.11.2026. Wer am Webinar vom 21.11.2026 teilnimmt, bekommt den Code dort vorab. Mit dem Code gibt es 20 % auf die erste Zahlung eines neuen Abos von All Time High (Paket Aktien-Trader), bei monatlicher oder jährlicher Zahlung. Das ergibt 47,20 € statt 59 € für den ersten Monat oder 392 € statt 490 € für das erste Jahr, jeweils inkl. USt. Ab der zweiten Zahlung gilt der reguläre Preis von 59 € im Monat bzw. 490 € im Jahr, inkl. USt. Das Abo verlängert sich automatisch um den gewählten Zeitraum (einen Monat bzw. zwölf Monate), wenn du nicht vorher kündigst. Hast du schon ein Abo, läuft ein neues Abo zusätzlich. Dein bisheriges Abo endet nur, wenn du es kündigst. Verkauf und Zahlung über CopeCart GmbH, Rosenstr. 2, 10178 Berlin. Anbieterin der Software: Kaspareit-Trading LLC, 7901 4th St N, Ste 300, St. Petersburg, FL 33702, USA. Für die Nutzung gelten die <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/" target="_blank" rel="noopener">Nutzungsbedingungen</a> der Kaspareit-Trading LLC (Stand 14.11.2026), für Kauf, Zahlung, Laufzeit, Kündigung und Widerruf die Bedingungen von CopeCart.</p><p>Software, keine Anlageberatung. Der Handel mit Aktien ist mit Risiken bis hin zum Verlust des eingesetzten Kapitals verbunden.</p></details>
-<details class="bw-bed bw-nur-vorab"><summary>Bedingungen</summary><p>Der Black-Week-Code gilt vom 21.11.2026, 00:00 Uhr, bis 30.11.2026, 23:59 Uhr (Berliner Zeit). Öffentlicher Start ist Sonntag, 22.11.2026. Wer am Webinar vom 21.11.2026 teilnimmt, bekommt den Code dort vorab. Mit dem Code gibt es 20 % auf die erste Zahlung eines neuen Abos von All Time High (Paket Aktien-Trader), bei monatlicher oder jährlicher Zahlung. Das ergibt 47,20 € statt 59 € für den ersten Monat oder 392 € statt 490 € für das erste Jahr, jeweils inkl. USt. Ab der zweiten Zahlung gilt der reguläre Preis von 59 € im Monat bzw. 490 € im Jahr, inkl. USt. Das Abo verlängert sich automatisch um den gewählten Zeitraum (einen Monat bzw. zwölf Monate), wenn du nicht vorher kündigst. Hast du schon ein Abo, läuft ein neues Abo zusätzlich. Dein bisheriges Abo endet nur, wenn du es kündigst. Verkauf und Zahlung über CopeCart GmbH, Rosenstr. 2, 10178 Berlin. Anbieterin der Software: Kaspareit-Trading LLC, 7901 4th St N, Ste 300, St. Petersburg, FL 33702, USA. Für die Nutzung gelten die <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/" target="_blank" rel="noopener">Nutzungsbedingungen</a> der Kaspareit-Trading LLC (Stand 14.11.2026), für Kauf, Zahlung, Laufzeit, Kündigung und Widerruf die Bedingungen von CopeCart.</p><p>Software, keine Anlageberatung. Der Handel mit Aktien ist mit Risiken bis hin zum Verlust des eingesetzten Kapitals verbunden.</p></details>
-</div>
-<!-- BLACK-WEEK-ENDE -->
-        <ul>
-          <li>Die Software All Time High für Windows</li>
-          <li>Marktscreener, historisches Screening und Backtester</li>
-          <li>Strategievorlagen aus der Hall of Fame im Mitgliederbereich (hypothetische Backtests)</li>
-          <li>Live-Handel über dein Konto bei Interactive Brokers, wenn du willst</li>
-          <li>Regelmäßige Updates, du entscheidest, wann du installierst</li>
-          <li>Support per Ticket und eigener Kanal im Discord</li>
-        </ul>
-        <!-- Pflichtzeile Rechtsabteilung 26.11.2026 (Monat ausprobieren), nur in der Monats-Ansicht -->
-        <p class="kasse-hinweis versteckt" data-art="monat" style="margin:18px 0 0;padding:12px 14px;border:1px solid var(--goldline);border-radius:10px;font-size:14.5px;line-height:1.5;color:var(--ink);text-align:center">Wichtig: In der CopeCart-Kasse ist der Jahresplan (490 € für 12 Monate) vorausgewählt. Wenn du erst einen Monat ausprobieren willst, wähle dort „Abonnement 59,00 €/Monatlich“.</p>
-        <div style="text-align:center;margin-top:14px"><a class="btn btn-gold" href="https://www.copecart.com/products/fed68880/checkout" rel="noopener">Jetzt Aktien-Trader starten</a></div>
-        <p class="nb-hinweis" style="font-size:12.5px;line-height:1.5;color:var(--dim);max-width:640px;margin:14px auto 0;text-align:center">Für die Nutzung der Software gelten zusätzlich unsere <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline">Nutzungsbedingungen</a>. Für Kauf, Zahlung, Kündigung und Widerruf gelten die Bedingungen von CopeCart.</p>
-        <p class="klein">Preise inkl. USt. Jährlich im Voraus oder Monat für Monat. Das Abo verlängert sich automatisch, bis du kündigst, kündbar über CopeCart.</p>
-        <p class="klein">Verkauf und Zahlung über CopeCart GmbH, Rosenstr. 2, 10178 Berlin. Anbieterin der Software: Kaspareit-Trading LLC, 7901 4th St N, Ste 300, St. Petersburg, FL 33702, USA.</p>
+        <div class="tests">
+          <div class="test an"><h3>Vorher festgelegt</h3><p>Idee, Varianten und Ziel stehen fest, bevor die erste Rechnung läuft. Kein Schönrechnen.</p></div>
+          <div class="test"><h3>Jahr für Jahr blind gewählt</h3><p>Von 2016 bis 2021 wird jedes Jahr nur mit dem Wissen der Vorjahre entschieden, so als stündest du damals davor.</p></div>
+          <div class="test"><h3>Gute und schlechte Jahre</h3><p>Gerechnet wird über steigende und fallende Märkte, nicht nur über die guten.</p></div>
+          <div class="test"><h3>Mit den Verlierern</h3><p>Auch Aktien, die später aus dem Index verschwunden sind, sind dabei.</p></div>
+          <div class="test"><h3>Kein Glückstag</h3><p>Gewertet wird der Durchschnitt über alle Starttage, kein ausgesuchter Tag.</p></div>
+          <div class="test"><h3>Die Mitte zählt</h3><p>Bewertet wird die Mitte aller Varianten einer Idee, nicht der eine Bestwert.</p></div>
+          <div class="test"><h3>Doppelte Kosten</h3><p>Gebühren und Kursabweichung sind drin. Zur Probe muss es auch mit der doppelten Abweichung halten.</p></div>
+          <div class="test"><h3>Messlatte Index</h3><p>Jede Marktphase tritt gegen den S&amp;P 500 an, gemessen an Rendite je Prozent Rückgang.</p></div>
+        </div>
       </div>
-    </div>
-    <p class="preis-vertrauen reveal">Du handelst auf deinem eigenen Konto. Wir verwalten kein Geld und platzieren keine Trades in deinem Namen.</p>
-
-    <!-- ENTWURF 26.11.2026 (Nachtauftrag Vorstand): Kasten „So startest du“, Kernbotschaft von Alex freigegeben 26.11. (Vorstand); Zeitangaben und Video-Platz raus (ungemessen bzw. Video fehlt) -->
-    <div class="start-kasten offen reveal" id="start">
-      <h3>So startest du</h3>
-      <p class="start-kern">Finde Aktien mit System und prüfe deine Strategie an den Kursen der Vergangenheit, bevor du einen Euro einsetzt. <b class="hg">Laden. Nachrechnen. Anpassen.</b></p>
-      <ol class="start-schritte">
-        <li><b>Aktien-Trader kaufen.</b> Erst einmal ausprobieren? Die Kasse wählt den Jahresplan vor. Wähle dort „Abonnement 59,00 €/Monatlich“: 59 € für einen Monat. Danach verlängert sich das Abo jeweils um einen Monat für 59 €, bis du kündigst. Kündigen kannst du jederzeit zum Ende des bezahlten Monats.</li>
-        <li><b>Einmal auf kaspareit-trading.com anmelden,</b> mit der E-Mail-Adresse vom Kauf. Damit wird dein Zugang freigeschaltet.</li>
-        <li><b>All Time High herunterladen</b> aus dem Mitgliederbereich und unter Windows installieren.</li>
-        <li><b>In der App anmelden,</b> mit denselben Zugangsdaten.</li>
-        <li><b>Erste Vorlage laden und nachrechnen.</b> In den Einstellungen die Profi-Einstellung einschalten, eine Vorlage aus der Hall of Fame laden und im Backtester selbst nachrechnen. Beim ersten Mal lädt die App dafür die Kurse, das dauert eine Weile.</li>
-      </ol>
-      <p class="start-optional">Optional, wenn du live handeln willst: dein Konto bei Interactive Brokers verbinden. Mehr dazu unter <a href="technik/">Technik und Live-Handel</a>.</p>
     </div>
   </div>
 </section>
 
-<!-- 7. FAQ -->
-<section id="faq">
+<!-- STREIFEN 6: KAUFLEISTE -->
+<section id="jetzt">
+  <div class="wrap rein">
+    <h2 class="gross">Weniger raten.<br><span class="gold">Mehr prüfen.</span></h2>
+    <p class="text" style="margin-left:auto;margin-right:auto">Starte mit All Time High und rechne die Vorlagen der Tafelrunde selbst nach.</p>
+    <div class="knoepfe"><a href="#preis" class="btn btn-gold">Preis ansehen</a></div>
+  </div>
+</section>
+
+<!-- STREIFEN 7: VERTRAUEN -->
+<section id="vertrauen" class="streifen mitte">
   <div class="wrap">
-    <div class="sec-head mid reveal">
-      <h2>Kurz beantwortet</h2>
+    <div class="rein"><h2 class="gross">Dein Geld bleibt<br><span class="gold">auf deinem Konto.</span></h2></div>
+    <div class="vier">
+      <div class="rein" style="--i:0"><h3>Kein Kundengeld</h3><p>Wir verwalten kein Geld. Du handelst auf deinem eigenen Konto.</p></div>
+      <div class="rein" style="--i:1"><h3>Kein Zugriff</h3><p>Wir haben keinen Zugriff auf dein Konto, deine Zugangsdaten oder dein Kapital.</p></div>
+      <div class="rein" style="--i:2"><h3>Deine Entscheidung</h3><p>Wir platzieren keine Trades in deinem Namen. Was in dein Depot kommt, entscheidest du.</p></div>
+      <div class="rein" style="--i:3"><h3>Echte Stops</h3><p>Im Live-Handel liegen die Stops direkt bei deinem Broker, nicht nur auf deinem PC.</p></div>
     </div>
-    <div class="faq reveal">
-      <details><summary>Brauche ich ein Konto bei Interactive Brokers?</summary><div class="ans">Nur für den Live-Handel. Screener, historisches Screening und Backtester laufen ohne Broker-Konto, die Kursdaten kommen von unserem Datenserver. Wer live handeln will, verbindet All Time High über das kostenlose IB Gateway mit seinem Konto bei Interactive Brokers. Mehr dazu unter <a href="technik/" style="color:var(--gold)">Technik und Live-Handel</a>.</div></details>
-      <details><summary>Wie genau ist der Backtester?</summary><div class="ans">Der Backtest rechnet mit denselben Kauf- und Verkaufsregeln wie der Bot. Die Ausführung im echten Markt kann davon abweichen. Getestet werden derzeit US-Aktien mit Kursdaten ab 2009, deutsche Titel sind geplant. In den Backtestern für einzelne Aktien, Aktienkörbe und Screening-Strategien sind die Ordergebühren von Interactive Brokers (Tarif „Fixed“) und eine Slippage von 0,05 % je Seite ab Werk eingerechnet, per Schalter kannst du beides abstellen. Zinsen auf Bargeld und Ausschüttungen sind ab Werk nicht eingerechnet. Vergangene Ergebnisse sind kein verlässlicher Hinweis auf künftige Ergebnisse.</div></details>
-      <details><summary>Was ist die Hall of Fame?</summary><div class="ans">Eine Sammlung von Strategievorlagen im Mitgliederbereich: 123 Strategie-Familien geprüft, 34 bestanden. Die Vorlagen wurden nach ihren Backtest-Ergebnissen ausgewählt. Alle Zahlen dort sind hypothetische Backtests auf vergangenen Kursdaten, keine echten Handelsergebnisse.</div></details>
+  </div>
+</section>
+
+<!-- STREIFEN 8: ALEX, wer dahintersteht -->
+<section id="alex" class="streifen">
+  <div class="wrap">
+    <div class="zwei">
+      <div class="portrait rein l"><img src="../ath-alex/handy/a_058.webp" width="810" height="1440" loading="lazy" decoding="async" alt="Alex Kaspareit"></div>
+      <div class="rein r">
+        <h2 class="gross">Gebaut von<br><span class="gold">Alex Kaspareit.</span></h2>
+        <p class="text">Er hat All Time High entwickelt und arbeitet selbst damit. Auf YouTube zeigt er, wie: offen, mit echten Bildschirmen und ohne Hochglanz.</p>
+        <div class="alex-zahlen">
+          <div><b>über <i data-zaehlen="25" style="font-style:normal">25</i></b><span>Jahre an der Börse</span></div>
+          <div><b>über <i data-zaehlen="25000" style="font-style:normal">25.000</i></b><span>Abonnenten auf YouTube</span></div>
+        </div>
+        <div class="knoepfe"><a href="https://www.youtube.com/@AlexKaspareit" target="_blank" rel="noopener" class="btn btn-rand">Zum YouTube-Kanal</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STREIFEN 9: STIMMEN. Band folgt dem Scrollen -->
+<section id="stimmen" class="streifen">
+  <div class="wrap rein mitte"><h2 class="gross">Was Nutzer sagen.</h2></div>
+  <div class="band">
+    <div class="stimme"><q>[…] einfach genial! Unglaublich die Informationsfülle […]</q><small>Nutzer im Discord · Herbst 2026</small></div>
+    <div class="stimme"><q>Der Screener ist ja echt super schnell geworden […]</q><small>Nutzer im Discord · Herbst 2026</small></div>
+    <div class="stimme"><q>[…] von der neuen Auswertung begeistert.</q><small>Nutzer im Discord · Herbst 2026</small></div>
+    <div class="stimme"><q>[…] macht richtig Spass!</q><small>Nutzer im Discord · Herbst 2026</small></div>
+  </div>
+  <p class="pflicht wrap">Echte Nachrichten aus unserem Discord, gekürzt.</p>
+</section>
+
+<!-- STREIFEN 10: PREIS -->
+<section id="preis" class="streifen">
+  <div class="wrap">
+    <div class="rein mitte">
+      <h2 class="gross">Ein Preis.<br><span class="gold">Voller Zugang.</span></h2>
+      <p class="text">Gleicher Vollzugang, du wählst nur die Zahlweise. Die App läuft unter Windows, nicht auf Mac oder Handy.</p>
+    </div>
+    <div class="preise">
+      <div class="preis rein" style="--i:0">
+        <h3>Monatlich</h3>
+        <div class="betrag">59 €<small> / Monat</small></div>
+        <p class="info">Zum Ausprobieren. Verlängert sich jeweils um einen Monat, jederzeit zum Monatsende kündbar.</p>
+        <a class="btn btn-gold" href="https://www.copecart.com/products/fed68880/checkout" rel="noopener">Mit einem Monat starten</a>
+        <p class="hinweis">In der Kasse ist der Jahresplan vorausgewählt. Wähle dort „Abonnement 59,00 €/Monatlich“.</p>
+      </div>
+      <div class="preis haupt rein" style="--i:1">
+        <span class="marke-p">218 € sparen</span>
+        <h3>Jährlich</h3>
+        <div class="betrag">490 €<small> / 12 Monate</small></div>
+        <p class="info">Entspricht rund 41 € im Monat. Monatlich gezahlt wären es 708 € im Jahr.</p>
+        <a class="btn btn-gold" href="https://www.copecart.com/products/fed68880/checkout" rel="noopener">Jahr starten</a>
+        <p class="hinweis">Dein Geld bleibt auf deinem eigenen Konto.</p>
+      </div>
+    </div>
+    <ul class="leistung rein">
+      <li>Die Software All Time High für Windows</li>
+      <li>Marktscreener, historisches Screening und Backtester</li>
+      <li>Geprüfte Strategievorlagen aus der Hall of Fame</li>
+      <li>Live-Handel über dein Konto bei Interactive Brokers, wenn du willst</li>
+      <li>Regelmäßige Updates, du entscheidest, wann du installierst</li>
+      <li>Support per Ticket und eigener Kanal im Discord</li>
+    </ul>
+    <div class="recht">
+      <p>Für die Nutzung der Software gelten zusätzlich unsere <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/" target="_blank" rel="noopener">Nutzungsbedingungen</a>. Für Kauf, Zahlung, Kündigung und Widerruf gelten die Bedingungen von CopeCart. Als Verbraucher hast du ein gesetzliches Widerrufsrecht. Einzelheiten, auch wann es vorzeitig erlischt, stehen in der Widerrufsbelehrung von CopeCart.</p>
+      <p>Preise inkl. USt. Das Abo verlängert sich automatisch, bis du kündigst, kündbar über CopeCart. Verkauf und Zahlung über CopeCart GmbH, Rosenstr. 2, 10178 Berlin. Anbieterin der Software: Kaspareit-Trading LLC, 7901 4th St N, Ste 300, St. Petersburg, FL 33702, USA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="streifen">
+  <div class="wrap">
+    <div class="rein mitte"><h2 class="gross">Kurz beantwortet.</h2></div>
+    <div class="faq rein">
+      <details><summary>Brauche ich ein Konto bei Interactive Brokers?</summary><div class="ans">Nur für den Live-Handel. Screener, historisches Screening und Backtester laufen ohne Broker-Konto, die Kursdaten kommen von unserem Datenserver. Wer live handeln will, verbindet All Time High über das kostenlose IB Gateway mit seinem Konto bei Interactive Brokers. Mehr dazu unter <a href="technik/" style="color:var(--gold);text-decoration:underline">Technik und Live-Handel</a>.</div></details>
+      <details><summary>Wie genau ist der Backtester?</summary><div class="ans">Der Backtest rechnet mit denselben Kauf- und Verkaufsregeln wie der Bot. Die Ausführung im echten Markt kann davon abweichen. Getestet werden derzeit US-Aktien mit Kursdaten ab 2009. Die Ordergebühren von Interactive Brokers (Tarif „Fixed“) und eine Slippage von 0,05 % je Seite sind ab Werk eingerechnet, per Schalter kannst du beides abstellen.</div></details>
+      <details><summary>Wie prüft ihr die Vorlagen?</summary><div class="ans">Mit acht Prüfungen, darunter eine Walk-Forward-Prüfung: Von 2016 bis 2021 wird jedes Jahr nur mit den Daten der Vorjahre gewählt. Dazu doppelte Slippage, alle Starttage, Aktien, die später aus dem Index verschwunden sind, und ein Vergleich mit dem S&amp;P 500 je Marktphase. Über 160 Strategie-Ideen (Strategie-Familien) geprüft, über 30 Vorlagen bestanden.</div></details>
       <details><summary>Läuft das auch auf dem Mac oder dem Handy?</summary><div class="ans">Nein, All Time High läuft nur unter Windows. Wenn du einen Mac hast, nimmst du einen Windows-Server oder einen Mini-PC.</div></details>
-      <details><summary>Wie lange läuft der Zugang und wie kündige ich?</summary><div class="ans">Aktien-Trader ist ein Abo. Beim Jahresabo zahlst du einmal im Jahr im Voraus, beim Monatsabo jeden Monat. Beides verlängert sich automatisch, bis du kündigst. Eine kostenlose Testphase gibt es nicht, das Monatsabo ist der einfachste Weg zum Ausprobieren. Das Monatsabo kannst du jederzeit zum Ende des bezahlten Monats kündigen. In der Kasse ist der Jahresplan vorausgewählt, für das Monatsabo wählst du dort den Monatsplan.</div></details>
-      <details><summary>Verwaltet ihr mein Geld?</summary><div class="ans">Nein. Du bekommst Software, installierst sie selbst und behältst die volle Verfügungsgewalt über dein Konto. Wir haben keinen Zugriff auf Konto, Zugangsdaten oder Kapital.</div></details>
+      <details><summary>Wie lange läuft der Zugang und wie kündige ich?</summary><div class="ans">Aktien-Trader ist ein Abo, jährlich im Voraus oder Monat für Monat. Beides verlängert sich automatisch, bis du kündigst. Das Monatsabo kannst du jederzeit zum Ende des bezahlten Monats kündigen.</div></details>
     </div>
-    <p class="reveal" style="text-align:center;margin-top:34px"><a href="#chat" class="btn btn-ghost" data-ktchat>Andere Frage? Frag den Assistenten</a></p>
+    <div class="knoepfe" style="justify-content:center"><a href="#chat" class="btn btn-rand" data-ktchat>Andere Frage? Frag den Assistenten</a></div>
   </div>
 </section>
 
-<!-- ===== COMPLIANCE ===== -->
-<section style="padding-top:0">
+<footer>
   <div class="wrap">
-    <div class="compliance reveal sc">
-      <h3>Was wir anbieten und was nicht</h3>
-      <p>Kaspareit Trading betreibt kein Portfoliomanagement und keine Vermögensverwaltung im Sinne von MiFID II. All Time High ist Handelssoftware zur Eigenanwendung. Du betreibst sie auf deinem eigenen Konto bei deinem eigenen Broker.</p>
-      <div class="notgrid">
-        <div>Wir verwalten kein Kundengeld</div>
-        <div>Wir haben keinen Zugriff auf Konto oder Zugangsdaten</div>
-        <div>Wir platzieren keine Trades in deinem Namen</div>
-        <div>Wir geben keine Anlageberatung</div>
-        <div>Wir geben keine Steuerberatung</div>
-        <div>Wir versprechen keine Gewinne</div>
-      </div>
-      <p>Die Werkzeuge in der App sind Analyse-Hilfen, keine Anlageempfehlung. Welche Aktien in deinem Depot landen, entscheidest du selbst.</p>
-    </div>
+    <p class="produkt-von"><img src="../ath-bilder/ath-logo-kopf.webp" width="114" height="96" alt="">All Time High ist ein Produkt der Kaspareit-Trading LLC.</p>
+    <p><b>Was wir anbieten und was nicht:</b> Wir betreiben kein Portfoliomanagement und keine Vermögensverwaltung im Sinne von MiFID II. All Time High ist Handelssoftware zur Eigenanwendung. Wir geben keine Anlage- oder Steuerberatung und versprechen keine Gewinne.</p>
+    <p><b>Risikohinweis:</b> Der Handel mit Finanzinstrumenten ist mit erheblichen Risiken verbunden und kann zum Totalverlust des eingesetzten Kapitals führen. Vergangene Ergebnisse, Backtests und Simulationen sind kein verlässlicher Indikator für zukünftige Ergebnisse. Die Bildschirmfotos zeigen die Software, keine Ergebnisse von Kundenkonten. Kontakt: info@kaspareit-trading.de</p>
+    <p><b>Hinweis zu den Backtests:</b> Alle Zahlen zu Strategievorlagen und Prüfungen auf dieser Seite sind hypothetische Backtests auf vergangenen Kursdaten, keine echten Handelsergebnisse und keine Garantie für die Zukunft. Die Vorlagen wurden nach ihren Backtest-Ergebnissen ausgewählt. So ausgewählte Ergebnisse fallen in der Zukunft meist schwächer aus. Die Kurven zu unserem Ziel und die Punkte zur Prüfung sind Illustrationen, keine echten Daten. Bildschirmfotos zeigen Beispiele, keine Empfehlung.</p>
+    <a class="kuendigen" href="https://www.copecart.com/buyer_order_overview_requests/new" target="_blank" rel="noopener">Verträge hier kündigen</a>
+    <p>© 2026 Kaspareit-Trading LLC · <a href="https://start.kaspareit-trading.com/ath/impressum/">Impressum</a> · <a href="https://start.kaspareit-trading.com/ath/datenschutz/">Datenschutz</a> · <a href="https://start.kaspareit-trading.com/ath/agb/">AGB</a> · <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/">Nutzungsbedingungen</a></p>
   </div>
-</section>
-
-<div class="legal">
-  <div class="wrap">
-    <p><b>Risikohinweis:</b> Der Handel mit Finanzinstrumenten ist mit erheblichen Risiken verbunden und kann zum Totalverlust des eingesetzten Kapitals führen. Vergangene Ergebnisse, Backtests und Simulationen sind kein verlässlicher Indikator für zukünftige Ergebnisse. Die Bildschirmfotos zeigen die Software, keine Ergebnisse von Kundenkonten. Kaspareit Trading erbringt keine Anlageberatung, keine Anlagevermittlung und keine Vermögensverwaltung. Kontakt: info@kaspareit-trading.de</p>
-    <p style="margin:18px 0"><a class="kuendigen-knopf" href="https://www.copecart.com/buyer_order_overview_requests/new" target="_blank" rel="noopener" style="display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 24px;border:1px solid #D8AE5E;border-radius:8px;color:#D8AE5E;font-size:15px;font-weight:500;line-height:1.3;text-align:center;text-decoration:none;white-space:normal">Verträge hier kündigen</a></p>
-<p>© 2026 Kaspareit-Trading LLC &nbsp;·&nbsp; <a href="https://start.kaspareit-trading.com/ath/impressum/">Impressum</a> &nbsp;·&nbsp; <a href="https://start.kaspareit-trading.com/ath/datenschutz/">Datenschutz</a> &nbsp;·&nbsp; <a href="https://start.kaspareit-trading.com/ath/agb/">AGB</a> &nbsp;·&nbsp; <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/">Nutzungsbedingungen</a></p>
-  </div>
-</div>
-
+</footer>
 
 <script>
-/* Navigation bekommt beim Scrollen einen Hintergrund */
-(function(){var n=document.getElementById('nav');function f(){n.classList.toggle('scrolled',scrollY>30);}addEventListener('scroll',f,{passive:true});f();})();
-
-/* Scroll-Reveal (Hausstandard Baustein 2): Bewegung an die Scroll-Position gekoppelt */
 (function(){
-  var els=[].slice.call(document.querySelectorAll('.reveal')).map(function(el){
-    var d='up';if(el.classList.contains('l'))d='left';else if(el.classList.contains('r'))d='right';else if(el.classList.contains('sc'))d='scale';
-    return {el:el,d:d,i:parseFloat(getComputedStyle(el).getPropertyValue('--i'))||0};
-  });
-  var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;};
-  var mobil=matchMedia('(max-width:900px)');
-  function apply(){
-    var vh=innerHeight;
-    els.forEach(function(o){
-      var r=o.el.getBoundingClientRect(),st=vh*.97,en=vh*.55,p=(st-o.i*vh*.04-r.top)/(st-en);
-      p=Math.min(1,Math.max(0,p));var e=ease(p),tx=0,ty=0,sc=1,d=o.d;
-      if(mobil.matches&&(d==='left'||d==='right'))d='up';
-      if(d==='up')ty=(1-e)*50;else if(d==='left')tx=(1-e)*-80;else if(d==='right')tx=(1-e)*80;else if(d==='scale')sc=.9+e*.1;
-      o.el.style.opacity=e;o.el.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')';o.el.style.filter=e>.99?'none':'blur('+((1-e)*5)+'px)';
-    });
-  }
-  var t=false;addEventListener('scroll',function(){if(!t){requestAnimationFrame(function(){apply();t=false;});t=true;}},{passive:true});
-  addEventListener('resize',apply);apply();
-})();
+var ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var klemm=function(v){return Math.min(1,Math.max(0,v));};
+var weich=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;};
+var schmal=function(){return innerWidth<=900;};
+function anteil(el){var r=el.getBoundingClientRect(),g=el.offsetHeight-innerHeight;return g>0?klemm(-r.top/g):0;}
+var laufend=false;function anstoss(){if(!laufend){laufend=true;requestAnimationFrame(takt);}}
 
-/* Preis-Umschalter Jaehrlich / Monatlich */
-(function(){
-  var u=document.getElementById('umschalter');
-  u.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;var art=b.getAttribute('data-art');
-    u.querySelectorAll('button').forEach(function(x){x.classList.toggle('an',x===b);});
-    document.querySelectorAll('#preis [data-art]').forEach(function(el){if(el.tagName!=='BUTTON')el.classList.toggle('versteckt',el.getAttribute('data-art')!==art);});
-  });
-})();
+/* Zähler beim ersten Sichtbarwerden */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;zaehle(e.target);io.unobserve(e.target);});},{threshold:.6});
+document.querySelectorAll('[data-zaehlen]').forEach(function(el){io.observe(el);});
+function zaehle(el){var ziel=+el.dataset.zaehlen,t0=null,dauer=1700,fmt=function(v){return v.toLocaleString('de-DE');};
+  if(ruhig)return;function schritt(t){if(!t0)t0=t;var p=klemm((t-t0)/dauer);el.textContent=fmt(Math.round(ziel*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(schritt);}
+  requestAnimationFrame(schritt);}
 
+/* Erscheinen folgt der Scrollposition (Weichzeichner, Versatz, Richtung) */
+var reins=[].slice.call(document.querySelectorAll('.rein')).map(function(el){var d=el.classList.contains('l')?'l':el.classList.contains('r')?'r':'u';
+  return {el:el,d:d,i:parseFloat(getComputedStyle(el).getPropertyValue('--i'))||0};});
+function reinTakt(){var vh=innerHeight;reins.forEach(function(o){var r=o.el.getBoundingClientRect();if(r.top>vh*1.1||r.bottom<-vh*0.2){if(r.bottom<0)o.el.style.opacity=1;return;}
+  var p=ruhig?1:klemm((vh*0.95-o.i*vh*0.05-r.top)/(vh*0.45)),e=weich(p),tx=0,ty=0;
+  if(o.d==='l'&&!schmal())tx=(1-e)*-90;else if(o.d==='r'&&!schmal())tx=(1-e)*90;else ty=(1-e)*60;
+  o.el.style.opacity=e;o.el.style.transform='translate('+tx+'px,'+ty+'px)';o.el.style.filter=e>.99?'none':'blur('+((1-e)*6)+'px)';});}
 
-/* Hero: Alex dreht sich beim Scrollen (Bildfolge wie Startseite, 116 Bilder, PC quer / Handy hoch) */
-(function(){
-  var cv=document.getElementById('alexCanvas'),scene=document.getElementById('heroScene');if(!cv||!scene)return;
-  var ctx=cv.getContext('2d'),ANZ=116,START=45,bilder=[],satz='',gezeigt=-1,aktuell=0;
-  function hoch(){return cv.clientWidth<cv.clientHeight*0.9;}
-  function laden(){var s=hoch()?'handy':'pc';if(s===satz)return;satz=s;bilder=[];
-    for(var i=0;i<ANZ;i++){var b=new Image();b.decoding='async';b.src='../alex/'+s+'/a_'+String(i+1).padStart(3,'0')+'.webp';bilder.push(b);if(i===0)b.onload=function(){gezeigt=-1;};}}
-  function groesse(){var d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gezeigt=-1;laden();}
-  function zeichne(i){var b=bilder[i];if(!b||!b.complete||!b.naturalWidth){for(var k=i;k>=0;k--){if(bilder[k]&&bilder[k].complete&&bilder[k].naturalWidth){b=bilder[k];break;}}}
-    if(!b||!b.naturalWidth)return false;var w=cv.width,h=cv.height,bw,bh,x,y;
-    if(hoch()){var s=Math.max(w/b.naturalWidth,h/b.naturalHeight);bw=b.naturalWidth*s;bh=b.naturalHeight*s;x=(w-bw)/2;y=0;}
-    else{var s2=h*0.94/b.naturalHeight;bw=b.naturalWidth*s2;bh=b.naturalHeight*s2;y=h-bh;var ziel=(w/h<1.75)?0.79:0.73;x=w*ziel-bw*0.67;if(x+bw<w*0.97)x=w*0.97-bw;}
-    ctx.clearRect(0,0,w,h);ctx.drawImage(b,x,y,bw,bh);
-    if(!hoch()){var BG='10,15,16',f=bw*0.14,g;
-      if(x>-1){g=ctx.createLinearGradient(x,0,x+f,0);g.addColorStop(0,'rgba('+BG+',1)');g.addColorStop(1,'rgba('+BG+',0)');ctx.fillStyle=g;ctx.fillRect(x-1,y,f+1,bh);}
-      if(x+bw<w+1){g=ctx.createLinearGradient(x+bw-f,0,x+bw,0);g.addColorStop(0,'rgba('+BG+',0)');g.addColorStop(1,'rgba('+BG+',1)');ctx.fillStyle=g;ctx.fillRect(x+bw-f,y,f+1,bh);}}
-    return true;}
-  var ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function takt(){var total=scene.offsetHeight-innerHeight;var SR=Math.min(1,Math.max(0,(-scene.getBoundingClientRect().top)/total));
-    var ziel=START+SR*(ANZ-1-START);if(!aktuell)aktuell=START;aktuell+=(ziel-aktuell)*(ruhig?1:0.14);if(Math.abs(ziel-aktuell)<0.05)aktuell=ziel;
-    var i=Math.round(aktuell);if(i!==gezeigt&&zeichne(i))gezeigt=i;requestAnimationFrame(takt);}
-  addEventListener('resize',groesse);groesse();requestAnimationFrame(takt);
-})();
+/* 1. Start: Alex dreht sich zum Betrachter, Bildfolge schwarz-weiß */
+var start=document.getElementById('start'),cv=document.getElementById('alexCanvas'),ctx=cv.getContext('2d');
+var ANZ=58,START=23,bilder=[],satz='',gezeigt=-1,aktuell=START;
+function hoch(){return cv.clientWidth<cv.clientHeight*0.9;}
+function laden(){var s=hoch()?'handy':'pc';if(s===satz)return;satz=s;var liste=[];bilder=liste;
+  var pfad=function(i){return '../ath-alex/'+s+'/a_'+String(i+1).padStart(3,'0')+'.webp';};
+  for(var i=0;i<ANZ;i++){var b=new Image();b.decoding='async';b.onload=anstoss;liste.push(b);}
+  var rest=function(){if(liste!==bilder)return;for(var d=1;d<ANZ;d++){[START+d,START-d].forEach(function(k){if(k>=0&&k<ANZ&&!liste[k].src)liste[k].src=pfad(k);});}};
+  var spaeter=function(){if(document.readyState==='complete')setTimeout(rest,300);else addEventListener('load',function(){setTimeout(rest,300);},{once:true});};
+  var erstes=liste[START];erstes.onload=function(){gezeigt=-1;anstoss();spaeter();};erstes.onerror=spaeter;erstes.src=pfad(START);}
+function groesse(){var d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gezeigt=-1;laden();}
+function zeichne(i){var b=bilder[i];if(!b||!b.complete||!b.naturalWidth){for(var k=i;k>=0;k--){if(bilder[k]&&bilder[k].complete&&bilder[k].naturalWidth){b=bilder[k];break;}}}
+  if(!b||!b.naturalWidth)return false;var w=cv.width,h=cv.height,bw,bh,x,y;
+  if(hoch()){var s=w/b.naturalWidth;bw=w;bh=b.naturalHeight*s;x=0;y=0;}
+  else{var s2=h*0.96/b.naturalHeight;bw=b.naturalWidth*s2;bh=b.naturalHeight*s2;y=h-bh;x=w*0.76-bw*0.67;if(x+bw<w*0.98)x=w*0.98-bw;}
+  ctx.clearRect(0,0,w,h);ctx.drawImage(b,x,y,bw,bh);return true;}
+var phasen=[].slice.call(start.querySelectorAll('.phase')),striche=[].slice.call(start.querySelectorAll('.fortschritt b')),hinweis=start.querySelector('.scroll-hinweis');
+function phasenZeigen(liste,p,mitY){liste.forEach(function(ph,k){var mitte=k/(liste.length-1),o=klemm(1-Math.abs(p-mitte)*(liste.length-1)*1.3);
+    if(k===0&&p<0.03)o=1;if(k===liste.length-1&&p>0.97)o=1;ph.style.opacity=o;ph.style.pointerEvents=o>.6?'auto':'none';
+    var y=(p-mitte)*-110;ph.style.transform=schmal()?'translateY('+y+'px)':'translateY(calc(-50% + '+y+'px))';});}
+function startTakt(){var p=anteil(start),ziel=START+p*(ANZ-1-START);aktuell+=(ziel-aktuell)*(ruhig?1:.16);if(Math.abs(ziel-aktuell)<.05)aktuell=ziel;
+  var i=Math.round(aktuell);if(i!==gezeigt&&zeichne(i))gezeigt=i;phasenZeigen(phasen,p);
+  striche.forEach(function(st,k){st.style.transform='scaleX('+klemm(p*3-k)+')';});if(hinweis)hinweis.style.opacity=p>.04?0:1;
+  return aktuell!==ziel;}
 
-/* Drei Schritte: Bildschirmfoto bewegt sich beim Scrollen leicht (bis die kurzen Clips da sind) */
-(function(){
-  var f=[].slice.call(document.querySelectorAll('[data-pan] img'));
-  function apply(){var vh=innerHeight;f.forEach(function(img){var r=img.parentNode.getBoundingClientRect();var p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));img.style.transform='scale('+(1.08+p*0.12).toFixed(3)+') translateY('+(-p*4).toFixed(2)+'%)';});}
-  var t=false;addEventListener('scroll',function(){if(!t){requestAnimationFrame(function(){apply();t=false;});t=true;}},{passive:true});addEventListener('resize',apply);apply();
+/* 2. Plattform: Ansicht wechselt, Zoom auf das Wichtige */
+var platt=document.getElementById('plattform'),schirme=[].slice.call(platt.querySelectorAll('.schirm img')),texte=[].slice.call(platt.querySelectorAll('.schritt-t')),reiter=[].slice.call(platt.querySelectorAll('.reiter span')),stufe=0;
+schirme.forEach(function(im){im.style.transformOrigin=im.dataset.fokus;});
+function plattTakt(){var p=anteil(platt),s=Math.min(3,Math.floor(p*4.2));if(s!==stufe){stufe=s;[schirme,texte,reiter].forEach(function(l){l.forEach(function(el,k){el.classList.toggle('an',k===s);});});}
+  var lokal=weich(klemm((p*4.2-s)*1.4));schirme.forEach(function(im,k){im.style.transform=ruhig?'none':'scale('+(k===s?1+lokal*(s===0?0.05:0.22):1)+')';});}
+
+/* 3. Ziel: Kurven zeichnen sich, beginnen schon beim Hereinkommen */
+var ziel=document.getElementById('ziel'),linien=[].slice.call(ziel.querySelectorAll('.linie')),marken=[].slice.call(ziel.querySelectorAll('.marke-k'));
+linien.forEach(function(l){var n=l.getTotalLength();l.style.strokeDasharray=n;l.dataset.n=n;});
+function zielTakt(){var r=ziel.getBoundingClientRect(),p=klemm((innerHeight*0.6-r.top)/(ziel.offsetHeight*0.55)),e=ruhig?1:weich(p);
+  linien.forEach(function(l){l.style.strokeDashoffset=l.dataset.n*(1-e);});marken.forEach(function(m){m.style.opacity=klemm((e-(+m.dataset.ab))*6);});}
+
+/* 4. Tafelrunde: Vollbilder überblenden, langsamer Zoom */
+var tafel=document.getElementById('tafel'),tbilder=[].slice.call(tafel.querySelectorAll('.tbild')),tphasen=[].slice.call(tafel.querySelectorAll('.tphase'));
+function tafelTakt(){var p=anteil(tafel);tbilder.forEach(function(b,k){var mitte=k/2,o=klemm(1.25-Math.abs(p-mitte)*2.6);if(k===0&&p<.05)o=1;if(k===2&&p>.95)o=1;
+    b.style.opacity=o;b.style.transform=ruhig?'none':'scale('+(1.14-0.12*klemm((p-mitte+.5)))+')';});phasenZeigen(tphasen,p);}
+
+/* 4b. Schachbrett: Balken wachsen mit dem Scrollen */
+var balken=[].slice.call(document.querySelectorAll('.figur .balken i'));
+function brettTakt(){balken.forEach(function(b,k){var r=b.getBoundingClientRect(),e=ruhig?1:weich(klemm((innerHeight*0.92-r.top)/(innerHeight*0.35)));b.style.width=(parseFloat(b.dataset.w)*e)+'%';});}
+
+/* 5. Prüfung: 160 Punkte, Prüfung für Prüfung fallen sie heraus, über 30 bleiben (schematisch) */
+var pruef=document.getElementById('pruefung'),feld=pruef.querySelector('.punktefeld'),tests=[].slice.call(pruef.querySelectorAll('.test')),bestanden=pruef.querySelector('.feld-kopf b'),punkte=[];
+for(var n=0;n<160;n++){var pk=document.createElement('i');feld.appendChild(pk);punkte.push({el:pk,bleibt:n%5===2&&n<157,rang:(n*73)%160});}
+var raus=punkte.filter(function(q){return !q.bleibt;}).sort(function(a,b){return a.rang-b.rang;});
+function pruefTakt(){var p=anteil(pruef),s=Math.min(7,Math.floor(p*8.6)),anzahl=Math.round(raus.length*klemm(p*1.12));
+  raus.forEach(function(q,k){q.el.classList.toggle('raus',k<anzahl);});var fertig=p>0.86;
+  punkte.forEach(function(q){if(q.bleibt)q.el.classList.toggle('gold',fertig);});bestanden.classList.toggle('an',fertig);
+  tests.forEach(function(t,k){t.classList.toggle('an',k===s);});}
+
+/* 8. Alex: Bild bewegt sich langsamer als die Seite */
+var alexBild=document.querySelector('.portrait img');
+function alexTakt(){var r=alexBild.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||ruhig)return;alexBild.style.transform='translateY('+((r.top+r.height/2-innerHeight/2)*-0.08)+'px)';}
+
+/* 9. Stimmen: Band läuft mit dem Scrollen */
+var stimmen=document.getElementById('stimmen'),band=stimmen.querySelector('.band');
+function stimmenTakt(){var r=stimmen.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var p=klemm((innerHeight-r.top)/(innerHeight+r.height)),weg=Math.max(0,band.scrollWidth-innerWidth);
+  band.style.transform='translateX('+(ruhig?0:-weg*p)+'px)';}
+
+var nav=document.getElementById('nav');
+function takt(){laufend=false;nav.classList.toggle('fest',scrollY>40);var weiter=startTakt();plattTakt();zielTakt();tafelTakt();brettTakt();pruefTakt();alexTakt();stimmenTakt();reinTakt();if(weiter)anstoss();}
+addEventListener('scroll',anstoss,{passive:true});addEventListener('resize',function(){groesse();anstoss();});groesse();anstoss();
 })();
 </script>
 <script src="https://chat.kaspareit-trading.com:8443/widget.js" data-bot="ath_verkauf" data-titel="All Time High Assistent" data-gruss="Hi, ich bin der Assistent zu All Time High. Frag mich, was die Software kann, was du daf&uuml;r brauchst oder wie Kauf und Start ablaufen. Ich bin ein KI-Assistent und antworte automatisch. F&uuml;r R&uuml;ckfragen an einen Menschen schreib an info@kaspareit-trading.de." defer></script>
-<script>/* BLACK-WEEK-START (2026): Aktionsblock All Time High schaltet sich per Datum selbst ein und aus.
-   Zeiten in Berliner Zeit (Europe/Berlin, im November MEZ = UTC+1), fest als UTC hinterlegt, damit die Besucher-Zeitzone keine Rolle spielt.
-   Vor VORAB: Block unsichtbar. VORAB bis START: Hinweis auf den Start mit Countdown. START bis ENDE: Aktion mit Code und Countdown.
-   Ab ENDE: Block wird entfernt, die Seite ist wieder normal. Vorschau/Pruefung: ?bw-test=2026-11-25T12:00 (Berliner Zeit). */
-(function(){
-/* BW-LOGIK-START */
-var BW={
-  VORAB:Date.UTC(2026,10,19,23,0,0),  /* Fr 20.11.2026 00:00 Berlin: Hinweis auf den Start (Tag der Vorankuendigung) */
-  START:Date.UTC(2026,10,21,23,0,0),  /* So 22.11.2026 00:00 Berlin: oeffentlicher Start (vorgezogen, Alex 22.11.) */
-  ENDE:Date.UTC(2026,10,30,22,59,0)   /* Mo 30.11.2026 23:59 Berlin: Aktionsende (Code laeuft in CopeCart 01.12. 00:00 ab) */
-};
-function bwPhase(t){return t<BW.VORAB?'aus':t<BW.START?'vorab':t<BW.ENDE?'aktiv':'vorbei';}
-function bwRest(t,ziel){var d=Math.max(0,Math.floor((ziel-t)/1000));return {t:Math.floor(d/86400),s:Math.floor(d%86400/3600),m:Math.floor(d%3600/60),x:d%60};}
-function bwTestZeit(suche){
-  var w=null;try{w=new URLSearchParams(suche||'').get('bw-test');}catch(e){}
-  var m=w&&/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(w);
-  if(!m)return null;
-  return Date.UTC(+m[1],+m[2]-1,+m[3],(+(m[4]||0))-1,+(m[5]||0),0); /* Berlin im Nov/Dez = UTC+1 */
-}
-/* BW-LOGIK-ENDE */
-var box=document.getElementById('bwBox');if(!box)return;
-var karte=box.parentNode;
-var test=bwTestZeit(location.search),versatz=test===null?0:test-Date.now();
-function jetzt(){return Date.now()+versatz;}
-function z(n){return (n<10?'0':'')+n;}
-var felder={};box.querySelectorAll('[data-bw-u]').forEach(function(b){felder[b.getAttribute('data-bw-u')]=b;});
-function tick(){
-  var t=jetzt(),p=bwPhase(t);
-  karte.classList.toggle('bw-an',p==='aktiv');
-  if(p==='vorbei'){karte.classList.remove('bw-an');if(box.parentNode)box.parentNode.removeChild(box);return;}
-  if(p==='aus'){box.hidden=true;setTimeout(tick,Math.min(BW.VORAB-t,3600000));return;}
-  box.setAttribute('data-phase',p);box.hidden=false;
-  var r=bwRest(t,p==='aktiv'?BW.ENDE:BW.START);
-  felder.t.textContent=z(r.t);felder.s.textContent=z(r.s);felder.m.textContent=z(r.m);felder.x.textContent=z(r.x);
-  setTimeout(tick,1000-(t%1000));
-}
-tick();
-var k=box.querySelector('[data-bw-kopieren]');
-if(k){var alt=k.textContent;k.addEventListener('click',function(){
-  var code=k.getAttribute('data-bw-kopieren');
-  function ok(){k.textContent=k.getAttribute('data-ok');setTimeout(function(){k.textContent=alt;},2200);}
-  function ersatz(){var ta=document.createElement('textarea');ta.value=code;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{if(document.execCommand('copy'))ok();}catch(e){}document.body.removeChild(ta);}
-  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(code).then(ok,ersatz);}else{ersatz();}
-});}
-})();
-/* BLACK-WEEK-ENDE */</script>
 </body>
 </html>
