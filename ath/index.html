@@ -209,6 +209,35 @@ footer a{text-decoration:underline}
 .kuendigen{display:inline-block;margin-top:18px;padding:11px 22px;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-size:14.5px;text-decoration:none!important}
 @media(max-width:900px){.wrap{padding:0 20px}.streifen{padding:96px 0}}
 @media(prefers-reduced-motion:reduce){.rein{opacity:1!important;transform:none!important;filter:none!important}}
+
+/* ===== 01.12.2026 (Alex: am Handy hakt es, Text verschwindet zu schnell) =====
+   PC: kürzere Szenen, Texte mit Haltezone. Handy: keine klebenden Szenen, alles scrollt normal durch und animiert einmal beim Erscheinen. */
+#start{height:260vh}#plattform{height:360vh}#ziel{height:170vh}#tafel{height:300vh}#pruefung{height:320vh}
+.schritt-t{transition:opacity .22s,transform .3s}
+.schritt-t.an{transition:opacity .45s .22s,transform .7s .22s cubic-bezier(.2,.7,.2,1)}
+.nur-handy{display:none}
+@media(max-width:900px){
+  #start,#plattform,#ziel,#tafel,#pruefung{height:auto}
+  #start .klebt{position:relative;height:100svh;min-height:600px}
+  #start .phase:not(.p0),.fortschritt{display:none}
+  #start .phase.p0{opacity:1!important;transform:none!important}
+  .phase .knoepfe{flex-direction:column;align-items:flex-start;gap:16px}
+  .vertrauen{padding-right:64px}
+  #plattform .klebt,#tafel .klebt{display:none}
+  .nur-handy{display:block}
+  .platt-mobil,.tafel-mobil{padding:84px 0 20px}
+  .handy-block{margin-bottom:64px}
+  .handy-block h2{font-size:32px}
+  .handy-block p{font-size:16.5px;color:var(--muted);margin-top:12px}
+  .handy-block img{width:100%;height:auto;border-radius:14px;margin-top:22px;border:1px solid var(--line)}
+  .tafel-mobil .handy-block img{margin:0 0 20px;aspect-ratio:16/10;object-fit:cover}
+  #ziel .klebt,#pruefung .klebt{position:relative;height:auto;padding:90px 0}
+  #pruefung .text{display:block}
+  .test,.test.an{display:grid;opacity:1;border-left-color:var(--hell-gold)}
+  .test p{max-height:none;margin-top:4px}
+  .rein{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transform:translateY(34px)}
+  .rein.da{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -230,7 +259,7 @@ footer a{text-decoration:underline}
   <div class="klebt">
     <canvas id="alexCanvas" aria-hidden="true"></canvas>
     <div class="alex-schleier"></div>
-    <div class="phase"><div class="wrap"><div>
+    <div class="phase p0"><div class="wrap"><div>
       <div class="unterzeile">Aktien-Software für Windows</div>
       <h1>All Time High.<br><span class="gold">Erst prüfen. Dann handeln.</span></h1>
       <p class="text">Finde starke Aktien, rechne jede Strategie an echten Kursen der Vergangenheit nach und handle erst, wenn sie die Prüfung besteht. Alles in einer App.</p>
@@ -271,6 +300,13 @@ footer a{text-decoration:underline}
       <div class="reiter" aria-hidden="true"><span class="an">Überblick</span><span>Finden</span><span>Prüfen</span><span>Handeln</span></div>
     </div>
   </div>
+  <!-- Handy: gleiche Inhalte als normale Blöcke, ohne klebende Szene -->
+  <div class="nur-handy platt-mobil"><div class="wrap">
+    <div class="handy-block rein"><h2>Finden. Prüfen. Handeln.<br><span class="gold">In einer App.</span></h2><p>Screener, historisches Screening, Backtester und Bots für den Live-Handel. Alles auf deinem Windows-PC.</p><img src="../ath-bilder/plattform_start-800.webp" width="800" height="401" loading="lazy" decoding="async" alt="Startseite der App All Time High"></div>
+    <div class="handy-block rein"><h2>Der Screener findet<br><span class="gold">die Stärksten.</span></h2><p>Er ordnet die großen US-Aktien nach deinen Kriterien, zum Beispiel nach Gewinn- und Umsatzwachstum.</p><img src="../ath-bilder/plattform_screener-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Screener mit Aktienliste"></div>
+    <div class="handy-block rein"><h2>Der Backtester rechnet<br><span class="gold">die Vergangenheit nach.</span></h2><p>Deine Liste läuft durch die Kurse seit 2009, mit Ordergebühren und Kursabweichung ab Werk eingerechnet.</p><img src="../ath-bilder/schritt_backtester.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screener-Backtester"></div>
+    <div class="handy-block rein"><h2>Bots handeln<br><span class="gold">nach deinen Regeln.</span></h2><p>Über dein eigenes Konto bei Interactive Brokers, mit echten Stops direkt beim Broker. Wenn du willst.</p><img src="../ath-bilder/plattform_chart-800.webp" width="800" height="591" loading="lazy" decoding="async" alt="Kurschart mit Einstiegen und Stop"></div>
+  </div></div>
 </section>
 
 <!-- STREIFEN 3: ZIEL. Kurven zeichnen sich beim Scrollen -->
@@ -308,6 +344,12 @@ footer a{text-decoration:underline}
       <p class="text">Vom König bis zum Bauern: Jede Figur steht für den höchsten Rückgang im Backtest. Du wählst nach deinen Nerven, nicht nach der schönsten Zahl.</p>
     </div></div></div>
   </div>
+  <!-- Handy: Artus-Saga als normale Blöcke -->
+  <div class="nur-handy tafel-mobil"><div class="wrap">
+    <div class="handy-block rein"><img src="../ath-bilder/tafelrunde_06_ritterschlag-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Ein junger Ritter kniet vor dem König"><h2>Jeder kennt Artus als König.<br><span class="gold">Wer hätte den Jungen erkannt?</span></h2><p>Bevor er zum König wurde, war Artus einer unter vielen. Genauso ist es mit Aktienstrategien: Erst die Prüfung zeigt, wer ein Ritter wird.</p></div>
+    <div class="handy-block rein"><img src="../ath-bilder/tafelrunde_02_runder_tisch-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Runder Tisch in einer Halle"><h2>Nur wer besteht,<br><span class="gold">sitzt an der Tafelrunde.</span></h2><p>Über 160 Strategie-Ideen haben wir geprüft. Über 30 Vorlagen haben bestanden. Der Rest ist durchgefallen. Gut so.</p></div>
+    <div class="handy-block rein"><img src="../ath-bilder/tafelrunde_04_sechs_figuren-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Schachfiguren von König bis Bauer"><h2>Jede Vorlage<br><span class="gold">hat ihre Figur.</span></h2><p>Vom König bis zum Bauern: Jede Figur steht für den höchsten Rückgang im Backtest. Du wählst nach deinen Nerven.</p></div>
+  </div></div>
 </section>
 
 <!-- STREIFEN 4b: SCHACHBRETT. Balken wachsen beim Scrollen -->
@@ -491,7 +533,11 @@ function zaehle(el){var ziel=+el.dataset.zaehlen,t0=null,dauer=1700,fmt=function
 /* Erscheinen folgt der Scrollposition (Weichzeichner, Versatz, Richtung) */
 var reins=[].slice.call(document.querySelectorAll('.rein')).map(function(el){var d=el.classList.contains('l')?'l':el.classList.contains('r')?'r':'u';
   return {el:el,d:d,i:parseFloat(getComputedStyle(el).getPropertyValue('--i'))||0};});
-function reinTakt(){var vh=innerHeight;reins.forEach(function(o){var r=o.el.getBoundingClientRect();if(r.top>vh*1.1||r.bottom<-vh*0.2){if(r.bottom<0)o.el.style.opacity=1;return;}
+/* Am Handy: einmal beim Erscheinen per Klasse, ohne Weichzeichner und ohne Rechnen beim Scrollen */
+var ioRein=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('da');ioRein.unobserve(e.target);}});},{threshold:.12});
+if(schmal())reins.forEach(function(o){ioRein.observe(o.el);});
+function sichtbar(el){var r=el.getBoundingClientRect();return r.bottom>-60&&r.top<innerHeight+60;}
+function reinTakt(){if(schmal())return;var vh=innerHeight;reins.forEach(function(o){var r=o.el.getBoundingClientRect();if(r.top>vh*1.1||r.bottom<-vh*0.2){if(r.bottom<0)o.el.style.opacity=1;return;}
   var p=ruhig?1:klemm((vh*0.95-o.i*vh*0.05-r.top)/(vh*0.45)),e=weich(p),tx=0,ty=0;
   if(o.d==='l'&&!schmal())tx=(1-e)*-90;else if(o.d==='r'&&!schmal())tx=(1-e)*90;else ty=(1-e)*60;
   o.el.style.opacity=e;o.el.style.transform='translate('+tx+'px,'+ty+'px)';o.el.style.filter=e>.99?'none':'blur('+((1-e)*6)+'px)';});}
@@ -504,6 +550,7 @@ function laden(){var s=hoch()?'handy':'pc';if(s===satz)return;satz=s;var liste=[
   var pfad=function(i){return '../ath-alex/'+s+'/a_'+String(i+1).padStart(3,'0')+'.webp';};
   for(var i=0;i<ANZ;i++){var b=new Image();b.decoding='async';b.onload=anstoss;liste.push(b);}
   var rest=function(){if(liste!==bilder)return;for(var d=1;d<ANZ;d++){[START+d,START-d].forEach(function(k){if(k>=0&&k<ANZ&&!liste[k].src)liste[k].src=pfad(k);});}};
+  if(schmal())rest=function(){}; /* Handy: nur ein Bild, keine Bildfolge (flüssiger, weniger Daten) */
   var spaeter=function(){if(document.readyState==='complete')setTimeout(rest,300);else addEventListener('load',function(){setTimeout(rest,300);},{once:true});};
   var erstes=liste[START];erstes.onload=function(){gezeigt=-1;anstoss();spaeter();};erstes.onerror=spaeter;erstes.src=pfad(START);}
 function groesse(){var d=Math.min(devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;gezeigt=-1;laden();}
@@ -513,10 +560,14 @@ function zeichne(i){var b=bilder[i];if(!b||!b.complete||!b.naturalWidth){for(var
   else{var s2=h*0.96/b.naturalHeight;bw=b.naturalWidth*s2;bh=b.naturalHeight*s2;y=h-bh;x=w*0.76-bw*0.67;if(x+bw<w*0.98)x=w*0.98-bw;}
   ctx.clearRect(0,0,w,h);ctx.drawImage(b,x,y,bw,bh);return true;}
 var phasen=[].slice.call(start.querySelectorAll('.phase')),striche=[].slice.call(start.querySelectorAll('.fortschritt b')),hinweis=start.querySelector('.scroll-hinweis');
-function phasenZeigen(liste,p,mitY){liste.forEach(function(ph,k){var mitte=k/(liste.length-1),o=klemm(1-Math.abs(p-mitte)*(liste.length-1)*1.3);
-    if(k===0&&p<0.03)o=1;if(k===liste.length-1&&p>0.97)o=1;ph.style.opacity=o;ph.style.pointerEvents=o>.6?'auto':'none';
-    var y=(p-mitte)*-110;ph.style.transform=schmal()?'translateY('+y+'px)':'translateY(calc(-50% + '+y+'px))';});}
-function startTakt(){var p=anteil(start),ziel=START+p*(ANZ-1-START);aktuell+=(ziel-aktuell)*(ruhig?1:.16);if(Math.abs(ziel-aktuell)<.05)aktuell=ziel;
+/* Textphasen mit Haltezone: jede Phase hat ihren Abschnitt, steht dort lange ruhig und vollständig,
+   blendet erst ganz aus, bevor die nächste einblendet (nie zwei Texte gleichzeitig halb sichtbar). */
+function phasenZeigen(liste,p){var n=liste.length,rand=0.14;liste.forEach(function(ph,k){var lok=p*n-k,o=0;
+    if(lok>=0&&lok<=1){var ein=k===0?1:klemm(lok/rand),aus=k===n-1?1:klemm((1-lok)/rand);o=Math.min(ein,aus);}
+    if(k===0&&p<=0)o=1;if(k===n-1&&p>=1)o=1;ph.style.opacity=o;ph.style.pointerEvents=o>.6?'auto':'none';
+    var y=ruhig?0:(1-o)*(lok<0.5?24:-24);ph.style.transform='translateY(calc(-50% + '+y+'px))';});}
+function startTakt(){if(schmal()){if(gezeigt<0&&zeichne(START))gezeigt=START;return false;}
+  if(!sichtbar(start))return false;var p=anteil(start),ziel=START+p*(ANZ-1-START);aktuell+=(ziel-aktuell)*(ruhig?1:.16);if(Math.abs(ziel-aktuell)<.05)aktuell=ziel;
   var i=Math.round(aktuell);if(i!==gezeigt&&zeichne(i))gezeigt=i;phasenZeigen(phasen,p);
   striche.forEach(function(st,k){st.style.transform='scaleX('+klemm(p*3-k)+')';});if(hinweis)hinweis.style.opacity=p>.04?0:1;
   return aktuell!==ziel;}
@@ -524,36 +575,43 @@ function startTakt(){var p=anteil(start),ziel=START+p*(ANZ-1-START);aktuell+=(zi
 /* 2. Plattform: Ansicht wechselt, Zoom auf das Wichtige */
 var platt=document.getElementById('plattform'),schirme=[].slice.call(platt.querySelectorAll('.schirm img')),texte=[].slice.call(platt.querySelectorAll('.schritt-t')),reiter=[].slice.call(platt.querySelectorAll('.reiter span')),stufe=0;
 schirme.forEach(function(im){im.style.transformOrigin=im.dataset.fokus;});
-function plattTakt(){var p=anteil(platt),s=Math.min(3,Math.floor(p*4.2));if(s!==stufe){stufe=s;[schirme,texte,reiter].forEach(function(l){l.forEach(function(el,k){el.classList.toggle('an',k===s);});});}
+function plattTakt(){if(schmal()||!sichtbar(platt))return;var p=anteil(platt),s=Math.min(3,Math.floor(p*4.2));if(s!==stufe){stufe=s;[schirme,texte,reiter].forEach(function(l){l.forEach(function(el,k){el.classList.toggle('an',k===s);});});}
   var lokal=weich(klemm((p*4.2-s)*1.4));schirme.forEach(function(im,k){im.style.transform=ruhig?'none':'scale('+(k===s?1+lokal*(s===0?0.05:0.22):1)+')';});}
 
 /* 3. Ziel: Kurven zeichnen sich, beginnen schon beim Hereinkommen */
 var ziel=document.getElementById('ziel'),linien=[].slice.call(ziel.querySelectorAll('.linie')),marken=[].slice.call(ziel.querySelectorAll('.marke-k'));
 linien.forEach(function(l){var n=l.getTotalLength();l.style.strokeDasharray=n;l.dataset.n=n;});
-function zielTakt(){var r=ziel.getBoundingClientRect(),p=klemm((innerHeight*0.6-r.top)/(ziel.offsetHeight*0.55)),e=ruhig?1:weich(p);
-  linien.forEach(function(l){l.style.strokeDashoffset=l.dataset.n*(1-e);});marken.forEach(function(m){m.style.opacity=klemm((e-(+m.dataset.ab))*6);});}
+function zielZeichnen(e){linien.forEach(function(l){l.style.strokeDashoffset=l.dataset.n*(1-e);});marken.forEach(function(m){m.style.opacity=klemm((e-(+m.dataset.ab))*6);});}
+function zeitAblauf(dauer,f){var t0=null;function s(t){if(!t0)t0=t;var p=ruhig?1:klemm((t-t0)/dauer);f(p);if(p<1)requestAnimationFrame(s);}requestAnimationFrame(s);}
+/* Handy: Kurven zeichnen sich einmal von selbst, sobald der Streifen erscheint */
+var ioZiel=new IntersectionObserver(function(es){if(es[0].isIntersecting){ioZiel.disconnect();zeitAblauf(1800,function(p){zielZeichnen(weich(p));});}},{threshold:.35});
+if(schmal())ioZiel.observe(ziel.querySelector('.kurven'));
+function zielTakt(){if(schmal()||!sichtbar(ziel))return;var r=ziel.getBoundingClientRect(),p=klemm((innerHeight*0.6-r.top)/(ziel.offsetHeight*0.55));zielZeichnen(ruhig?1:weich(p));}
 
 /* 4. Tafelrunde: Vollbilder überblenden, langsamer Zoom */
 var tafel=document.getElementById('tafel'),tbilder=[].slice.call(tafel.querySelectorAll('.tbild')),tphasen=[].slice.call(tafel.querySelectorAll('.tphase'));
-function tafelTakt(){var p=anteil(tafel);tbilder.forEach(function(b,k){var mitte=k/2,o=klemm(1.25-Math.abs(p-mitte)*2.6);if(k===0&&p<.05)o=1;if(k===2&&p>.95)o=1;
+function tafelTakt(){if(schmal()||!sichtbar(tafel))return;var p=anteil(tafel);tbilder.forEach(function(b,k){var mitte=k/2,o=klemm(1.25-Math.abs(p-mitte)*2.6);if(k===0&&p<.05)o=1;if(k===2&&p>.95)o=1;
     b.style.opacity=o;b.style.transform=ruhig?'none':'scale('+(1.14-0.12*klemm((p-mitte+.5)))+')';});phasenZeigen(tphasen,p);}
 
 /* 4b. Schachbrett: Balken wachsen mit dem Scrollen */
 var balken=[].slice.call(document.querySelectorAll('.figur .balken i'));
-function brettTakt(){balken.forEach(function(b,k){var r=b.getBoundingClientRect(),e=ruhig?1:weich(klemm((innerHeight*0.92-r.top)/(innerHeight*0.35)));b.style.width=(parseFloat(b.dataset.w)*e)+'%';});}
+function brettTakt(){if(!sichtbar(balken[0].closest('.brett')))return;balken.forEach(function(b,k){var r=b.getBoundingClientRect(),e=ruhig?1:weich(klemm((innerHeight*0.92-r.top)/(innerHeight*0.35)));b.style.width=(parseFloat(b.dataset.w)*e)+'%';});}
 
 /* 5. Prüfung: 160 Punkte, Prüfung für Prüfung fallen sie heraus, über 30 bleiben (schematisch) */
 var pruef=document.getElementById('pruefung'),feld=pruef.querySelector('.punktefeld'),tests=[].slice.call(pruef.querySelectorAll('.test')),bestanden=pruef.querySelector('.feld-kopf b'),punkte=[];
 for(var n=0;n<160;n++){var pk=document.createElement('i');feld.appendChild(pk);punkte.push({el:pk,bleibt:n%5===2&&n<157,rang:(n*73)%160});}
 var raus=punkte.filter(function(q){return !q.bleibt;}).sort(function(a,b){return a.rang-b.rang;});
-function pruefTakt(){var p=anteil(pruef),s=Math.min(7,Math.floor(p*8.6)),anzahl=Math.round(raus.length*klemm(p*1.12));
-  raus.forEach(function(q,k){q.el.classList.toggle('raus',k<anzahl);});var fertig=p>0.86;
-  punkte.forEach(function(q){if(q.bleibt)q.el.classList.toggle('gold',fertig);});bestanden.classList.toggle('an',fertig);
+function punkteZeigen(p){var anzahl=Math.round(raus.length*klemm(p*1.12));raus.forEach(function(q,k){q.el.classList.toggle('raus',k<anzahl);});var fertig=p>0.86;
+  punkte.forEach(function(q){if(q.bleibt)q.el.classList.toggle('gold',fertig);});bestanden.classList.toggle('an',fertig);}
+/* Handy: Punkte fallen einmal von selbst heraus, alle acht Prüfungen stehen untereinander */
+var ioPruef=new IntersectionObserver(function(es){if(es[0].isIntersecting){ioPruef.disconnect();zeitAblauf(2600,punkteZeigen);}},{threshold:.4});
+if(schmal())ioPruef.observe(feld);
+function pruefTakt(){if(schmal()||!sichtbar(pruef))return;var p=anteil(pruef),s=Math.min(7,Math.floor(p*8.6));punkteZeigen(p);
   tests.forEach(function(t,k){t.classList.toggle('an',k===s);});}
 
 /* 8. Alex: Bild bewegt sich langsamer als die Seite */
 var alexBild=document.querySelector('.portrait img');
-function alexTakt(){var r=alexBild.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||ruhig)return;alexBild.style.transform='translateY('+((r.top+r.height/2-innerHeight/2)*-0.08)+'px)';}
+function alexTakt(){var r=alexBild.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||ruhig||schmal())return;alexBild.style.transform='translateY('+((r.top+r.height/2-innerHeight/2)*-0.08)+'px)';}
 
 /* 9. Stimmen: Band läuft mit dem Scrollen */
 var stimmen=document.getElementById('stimmen'),band=stimmen.querySelector('.band');
