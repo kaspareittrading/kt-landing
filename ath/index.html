@@ -130,6 +130,8 @@ nav.fest{background:rgba(10,15,16,.94);backdrop-filter:blur(16px);-webkit-backdr
 .pruef-raster{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(30px,5vw,80px);row-gap:34px;align-items:start;width:100%}
 /* 01.12.2026 Alex: Prüfliste rechts auf Höhe der Strategiepunkte (nicht neben der Überschrift) */
 @media(min-width:901px){#pruefung .klebt{box-sizing:border-box;padding-top:72px}.punktefeld{max-width:540px}}
+/* 01.12.2026 Alex: hellen Abschnitt unten ruhiger auslaufen lassen (mehr helle Fläche vor dem dunklen Teil) */
+#pruefung{padding-bottom:clamp(100px,16vh,170px)}
 @media(min-width:901px) and (max-height:820px){.punktefeld{max-width:430px;gap:5px}.pruef-raster{row-gap:24px}#pruefung h2{font-size:clamp(34px,3.6vw,50px)}.test{padding:9px 0 9px 18px}.test h3{font-size:17px}.pruef-raster>.tests{margin-top:-9px}}
 .pruef-kopf{grid-column:1;grid-row:1}.pruef-feld{grid-column:1;grid-row:2}.pruef-raster>.tests{grid-column:2;grid-row:2;margin-top:-13px}
 .feld-kopf{font-size:15px;color:var(--hell-dim);margin-bottom:12px;display:flex;justify-content:space-between}
@@ -165,6 +167,15 @@ nav.fest{background:rgba(10,15,16,.94);backdrop-filter:blur(16px);-webkit-backdr
 /* 8. Alex */
 #alex{background:linear-gradient(180deg,var(--bg),#070a0b);overflow:hidden}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,96px);align-items:center}
+/* 9b. Was du brauchst: links Überschrift, rechts ruhige Liste mit Trennlinien (keine Kachelwand) */
+#brauchst{border-top:1px solid var(--line)}
+.brauchst-raster{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,96px);align-items:start}
+.bedarf-zeile{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.bedarf-zeile:first-child{border-top:1px solid var(--line)}
+.bedarf-zeile h3{font-size:17px;font-weight:600;color:var(--gold);letter-spacing:0}
+.bedarf-zeile p{font-size:15.5px;color:var(--muted);line-height:1.6}
+#brauchst .pflicht{margin-top:16px}
+@media(max-width:900px){.brauchst-raster{grid-template-columns:1fr}.bedarf-zeile{grid-template-columns:1fr;gap:6px;padding:16px 0}}
 .portrait{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-width:520px;background:#111}
 .portrait img{position:absolute;left:0;right:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 0;will-change:transform}
 .alex-zahlen{display:flex;gap:44px;margin-top:34px}
@@ -245,6 +256,7 @@ footer a{text-decoration:underline}
   .tafel-mobil .handy-block .rahmen{margin:0 0 20px;aspect-ratio:16/10}
   .tafel-mobil .handy-block img{height:100%;object-fit:cover}
   #ziel .klebt,#pruefung .klebt{position:relative;height:auto;padding:90px 0}
+  #pruefung{padding-bottom:40px}
   #pruefung .text{display:block}
   .test,.test.an{display:grid;opacity:1;border-left-color:var(--hell-gold)}
   .test p{max-height:none;margin-top:4px}
@@ -460,6 +472,27 @@ footer a{text-decoration:underline}
   <p class="pflicht wrap">Echte Nachrichten aus unserem Discord, gekürzt.</p>
 </section>
 
+<!-- STREIFEN 9b: WAS DU BRAUCHST (01.12.2026, Auftrag Alex über den Vorstand; Fakten aus Bot-Wissen ath_verkauf 29.11.2026 und /technik/) -->
+<section id="brauchst" class="streifen">
+  <div class="wrap">
+    <div class="brauchst-raster">
+      <div class="rein l">
+        <h2 class="gross">Was du<br><span class="gold">brauchst.</span></h2>
+        <p class="text">All Time High ist eine Windows-App. Screener und Backtester laufen ohne Broker-Konto. Ein Konto bei Interactive Brokers brauchst du erst für den Live-Handel.</p>
+        <div class="knoepfe"><a href="technik/" class="btn btn-rand">Technik im Detail</a></div>
+      </div>
+      <div class="bedarf rein r">
+        <div class="bedarf-zeile"><h3>Windows-PC</h3><p>64-Bit-Windows 10 oder 11. Für den Live-Handel läuft er während der Handelszeiten.</p></div>
+        <div class="bedarf-zeile"><h3>Mac oder Handy</h3><p>Die App läuft nur unter Windows. Mit einem Mac nimmst du einen Windows-Server oder einen Mini-PC mit Windows.</p></div>
+        <div class="bedarf-zeile"><h3>Leistung</h3><p>Der Engpass ist der Arbeitsspeicher. Für einen Backtest reichen 16 GB knapp. Für zwei Backtests gleichzeitig sind 32 GB, 4 Prozessorkerne und eine SSD mit 256 GB das Minimum. Programm und Kursdaten brauchen etwa 10 GB.</p></div>
+        <div class="bedarf-zeile"><h3>Live-Handel</h3><p>Dein Konto bei Interactive Brokers und das kostenlose IB Gateway. Zum Üben reicht das kostenlose Paper-Konto, für Echtgeld buchst du Echtzeit-Kurse bei deinem Broker.</p></div>
+        <div class="bedarf-zeile"><h3>Einrichtung</h3><p>Optional richten wir alles gemeinsam mit dir ein, pauschal für 99 € inkl. USt. Buchbar nach dem Kauf per Support-Ticket.</p></div>
+        <p class="pflicht">Leistungswerte gemessen im November 2026 mit Backtests über Kursdaten ab 2009. Den Bedarf im reinen Live-Handel haben wir noch nicht gesondert gemessen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- STREIFEN 10: PREIS -->
 <section id="preis" class="streifen">
   <div class="wrap">
@@ -508,6 +541,10 @@ footer a{text-decoration:underline}
       <details><summary>Wie genau ist der Backtester?</summary><div class="ans">Der Backtest rechnet mit denselben Kauf- und Verkaufsregeln wie der Bot. Die Ausführung im echten Markt kann davon abweichen. Getestet werden derzeit US-Aktien mit Kursdaten ab 2009. Die Ordergebühren von Interactive Brokers (Tarif „Fixed“) und eine Slippage von 0,05 % je Seite sind ab Werk eingerechnet, per Schalter kannst du beides abstellen.</div></details>
       <details><summary>Wie prüft ihr die Vorlagen?</summary><div class="ans">Mit acht Prüfungen, darunter eine Walk-Forward-Prüfung: Von 2016 bis 2021 wird jedes Jahr nur mit den Daten der Vorjahre gewählt. Dazu doppelte Slippage, alle Starttage, Aktien, die später aus dem Index verschwunden sind, und ein Vergleich mit dem S&amp;P 500 je Marktphase. Über 160 Strategie-Ideen (Strategie-Familien) geprüft, über 30 Vorlagen bestanden.</div></details>
       <details><summary>Läuft das auch auf dem Mac oder dem Handy?</summary><div class="ans">Nein, All Time High läuft nur unter Windows. Wenn du einen Mac hast, nimmst du einen Windows-Server oder einen Mini-PC.</div></details>
+      <details><summary>Welche Leistung braucht mein PC oder Mini-PC?</summary><div class="ans">Der Engpass ist der Arbeitsspeicher, nicht der Prozessor. Mit geladenen Kursdaten braucht All Time High rund 5 bis 8 GB, während eines Backtests bis etwa 14 GB und bei zwei Backtests gleichzeitig bis etwa 22 GB. Mit 16 GB läuft ein einzelner Backtest, es wird aber knapp. Für zwei Backtests gleichzeitig sind 32 GB, 4 Prozessorkerne und eine SSD mit 256 GB das Minimum. Komfortabel sind 64 GB, 6 bis 8 Kerne und eine SSD mit 512 GB. Gemessen im November 2026, den Bedarf im reinen Live-Handel haben wir noch nicht gesondert gemessen.</div></details>
+      <details><summary>Kann ich einen Windows-Server nutzen?</summary><div class="ans">Ja. Für den Live-Handel muss der Rechner während der Handelszeiten laufen. Viele nutzen dafür einen kleinen Windows-Server oder einen Mini-PC, damit der eigene Rechner nicht durchlaufen muss. Die Stops liegen bei Interactive Brokers und greifen auch, wenn der Rechner aus ist.</div></details>
+      <details><summary>Handelt der Bot ganz von allein?</summary><div class="ans">Sobald dein Handelsplan steht, kauft, verkauft und sichert der Bot nach deinen Regeln ab. Einrichten, die Strategie wählen und den Handelsplan freigeben machst du selbst. Was die App umsetzt, bestätigst du vorher, und du behältst alles im Blick. Live-Ergebnisse können vom Backtest abweichen.</div></details>
+      <details><summary>Bekomme ich eine Liste mit Aktien zum Kaufen?</summary><div class="ans">Nein, Kauflisten oder Aktientipps gibt es nicht. Du bekommst geprüfte Strategievorlagen aus der Hall of Fame. Du lädst sie in die App, rechnest sie selbst nach und passt sie an. Welche Aktien zu einer Vorlage passen, sucht der Screener nach ihren Regeln heraus.</div></details>
       <details><summary>Wie lange läuft der Zugang und wie kündige ich?</summary><div class="ans">Aktien-Trader ist ein Abo, jährlich im Voraus oder Monat für Monat. Beides verlängert sich automatisch, bis du kündigst. Das Monatsabo kannst du jederzeit zum Ende des bezahlten Monats kündigen.</div></details>
     </div>
     <div class="knoepfe" style="justify-content:center"><a href="#chat" class="btn btn-rand" data-ktchat>Andere Frage? Frag den Assistenten</a></div>
