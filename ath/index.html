@@ -80,10 +80,12 @@ nav.fest{background:rgba(10,15,16,.94);backdrop-filter:blur(16px);-webkit-backdr
 .fuss-m{width:22%;height:34px;margin:0 auto;background:linear-gradient(180deg,#1b2122,#101516);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
 .sockel{width:34%;height:7px;margin:0 auto;border-radius:6px;background:#1b2122}
 .reiter{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
-.reiter span{font-size:14px;padding:7px 16px;border-radius:20px;border:1px solid var(--line);color:var(--dim);transition:all .35s}
-.reiter span.an{border-color:var(--gold);color:#1a1205;background:var(--gold)}
+.reiter button{font:inherit;font-size:14px;padding:7px 16px;border-radius:20px;border:1px solid var(--line);background:none;color:var(--dim);transition:all .35s;cursor:pointer}
+.reiter button:hover{border-color:var(--gold);color:var(--text,#e8ecec)}
+.reiter button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.reiter button.an{border-color:var(--gold);color:#1a1205;background:var(--gold)}
 #plattform .pflicht{text-align:center;margin-top:12px}
-@media(max-width:900px){.schritt-kopf{height:200px}.schirm{border-width:6px;border-radius:12px}.fuss-m{height:20px}.monitor{width:92vw}.reiter span{font-size:12.5px;padding:6px 11px}}
+@media(max-width:900px){.schritt-kopf{height:200px}.schirm{border-width:6px;border-radius:12px}.fuss-m{height:20px}.monitor{width:92vw}.reiter button{font-size:12.5px;padding:6px 11px}}
 
 /* 3. Ziel: Kurven zeichnen sich */
 #ziel{height:220vh}
@@ -206,7 +208,7 @@ footer p+p{margin-top:12px}
 footer a{text-decoration:underline}
 .produkt-von{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:12px}
 .produkt-von img{height:26px;width:auto}
-.kuendigen{display:inline-block;margin-top:18px;padding:11px 22px;border:1px solid var(--gold);border-radius:8px;color:var(--gold);font-size:14.5px;text-decoration:none!important}
+.kuendigen-zeile{margin-bottom:4px}/* 01.12.2026 Alex: klein, Textlink in Fußzeilengröße; Rechtsabteilung: eigene Zeile direkt über Impressum (§ 312k BGB, immer sichtbar, nicht kleiner als Fuß) */
 @media(max-width:900px){.wrap{padding:0 20px}.streifen{padding:96px 0}}
 @media(prefers-reduced-motion:reduce){.rein{opacity:1!important;transform:none!important;filter:none!important}}
 
@@ -299,7 +301,7 @@ footer a{text-decoration:underline}
         </div>
         <div class="fuss-m"></div><div class="sockel"></div>
       </div>
-      <div class="reiter" aria-hidden="true"><span class="an">Überblick</span><span>Finden</span><span>Prüfen</span><span>Handeln</span></div>
+      <div class="reiter"><button type="button" class="an">Überblick</button><button type="button">Finden</button><button type="button">Prüfen</button><button type="button">Handeln</button></div>
     </div>
   </div>
   <!-- Handy: gleiche Inhalte als normale Blöcke, ohne klebende Szene -->
@@ -511,8 +513,8 @@ footer a{text-decoration:underline}
     <p><b>Was wir anbieten und was nicht:</b> Wir betreiben kein Portfoliomanagement und keine Vermögensverwaltung im Sinne von MiFID II. All Time High ist Handelssoftware zur Eigenanwendung. Wir geben keine Anlage- oder Steuerberatung und versprechen keine Gewinne.</p>
     <p><b>Risikohinweis:</b> Der Handel mit Finanzinstrumenten ist mit erheblichen Risiken verbunden und kann zum Totalverlust des eingesetzten Kapitals führen. Vergangene Ergebnisse, Backtests und Simulationen sind kein verlässlicher Indikator für zukünftige Ergebnisse. Die Bildschirmfotos zeigen die Software, keine Ergebnisse von Kundenkonten. Kontakt: info@kaspareit-trading.de</p>
     <p><b>Hinweis zu den Backtests:</b> Alle Zahlen zu Strategievorlagen und Prüfungen auf dieser Seite sind hypothetische Backtests auf vergangenen Kursdaten, keine echten Handelsergebnisse und keine Garantie für die Zukunft. Die Vorlagen wurden nach ihren Backtest-Ergebnissen ausgewählt. So ausgewählte Ergebnisse fallen in der Zukunft meist schwächer aus. Die Kurven zu unserem Ziel und die Punkte zur Prüfung sind Illustrationen, keine echten Daten. Bildschirmfotos zeigen Beispiele, keine Empfehlung.</p>
-    <a class="kuendigen" href="https://www.copecart.com/buyer_order_overview_requests/new" target="_blank" rel="noopener">Verträge hier kündigen</a>
-    <p>© 2026 Kaspareit-Trading LLC · <a href="https://start.kaspareit-trading.com/ath/impressum/">Impressum</a> · <a href="https://start.kaspareit-trading.com/ath/datenschutz/">Datenschutz</a> · <a href="https://start.kaspareit-trading.com/ath/agb/">AGB</a> · <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/">Nutzungsbedingungen</a></p>
+    <p class="kuendigen-zeile"><a class="kuendigen" href="https://www.copecart.com/buyer_order_overview_requests/new" target="_blank" rel="noopener">Verträge hier kündigen</a></p>
+    <p>© 2026 Kaspareit-Trading LLC ·<a href="https://start.kaspareit-trading.com/ath/impressum/">Impressum</a> · <a href="https://start.kaspareit-trading.com/ath/datenschutz/">Datenschutz</a> · <a href="https://start.kaspareit-trading.com/ath/agb/">AGB</a> · <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/">Nutzungsbedingungen</a></p>
   </div>
 </footer>
 
@@ -576,7 +578,10 @@ function startTakt(){if(!sichtbar(start))return false;var p=anteil(start),ziel=S
   return aktuell!==ziel;}
 
 /* 2. Plattform: Ansicht wechselt, Zoom auf das Wichtige */
-var platt=document.getElementById('plattform'),schirme=[].slice.call(platt.querySelectorAll('.schirm img')),texte=[].slice.call(platt.querySelectorAll('.schritt-t')),reiter=[].slice.call(platt.querySelectorAll('.reiter span')),stufe=0;
+var platt=document.getElementById('plattform'),schirme=[].slice.call(platt.querySelectorAll('.schirm img')),texte=[].slice.call(platt.querySelectorAll('.schritt-t')),reiter=[].slice.call(platt.querySelectorAll('.reiter button')),stufe=0;
+// Reiter anklickbar (Alex 01.12.): springt in die Mitte der jeweiligen Stufe (Stufe = floor(p*4.2))
+reiter.forEach(function(b,k){b.addEventListener('click',function(){var g=platt.offsetHeight-innerHeight,p=k<3?(k+0.5)/4.2:0.88;
+  scrollTo({top:platt.getBoundingClientRect().top+scrollY+g*p,behavior:ruhig?'auto':'smooth'});});});
 schirme.forEach(function(im){im.style.transformOrigin=im.dataset.fokus;});
 function plattTakt(){if(schmal()||!sichtbar(platt))return;var p=anteil(platt),s=Math.min(3,Math.floor(p*4.2));if(s!==stufe){stufe=s;[schirme,texte,reiter].forEach(function(l){l.forEach(function(el,k){el.classList.toggle('an',k===s);});});}
   var lokal=weich(klemm((p*4.2-s)*1.4));schirme.forEach(function(im,k){im.style.transform=ruhig?'none':'scale('+(k===s?1+lokal*(s===0?0.05:0.22):1)+')';});}
