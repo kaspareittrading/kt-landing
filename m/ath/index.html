@@ -87,6 +87,13 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 .zeile{display:grid;grid-template-columns:230px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .zeile b{color:var(--gold);font-weight:600;font-size:14px;letter-spacing:.04em}
 .zeile span{color:var(--muted);font-size:15.5px}
+/* 01.12.2026: Aufzeichnungen abspielbar (Ansehen-Knopf, Video klappt unter der Zeile auf) */
+.zeile.mit-video{grid-template-columns:230px 1fr auto;align-items:center}
+.zeile .ansehen{font:inherit;font-size:14px;padding:8px 16px;border-radius:20px;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer;white-space:nowrap}
+.zeile .ansehen:hover{background:var(--gold);color:#1a1205}
+.video-rahmen{position:relative;aspect-ratio:16/9;margin:4px 0 18px;border-radius:12px;overflow:hidden;background:#000}
+.video-rahmen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:700px){.zeile.mit-video{grid-template-columns:1fr;gap:8px}.zeile .ansehen{justify-self:start}}
 
 .hinweis{border-left:2px solid var(--gold);padding:4px 0 4px 18px;margin-top:30px;max-width:760px}
 .hinweis p{font-size:15px}
@@ -669,21 +676,23 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 
 <hr class="trenner">
 
-<!-- WEBINARE (nur Premium) -->
-<section class="nur-premium">
+<!-- WEBINARE zu All Time High: seit 01.12.2026 auch für reine ATH-Kunden (Alex: „Nur ATH-Aufzeichnungen“).
+     Videos kommen nur nach Rollenprüfung aus Wix (d.webinare, Vimeo-Nummern), nie fest in dieser öffentlichen Hülle.
+     „Alle Webinare ansehen“ (/webinare) bleibt Premium. -->
+<section id="webinarBlock">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Zum Nachschauen</div>
       <h2>Webinare zu All Time High</h2>
     </div>
-    <div class="liste reveal">
+    <div class="liste reveal" id="webinarListe">
       <div class="zeile"><b>Webinar 13-26 · 15.08.26</b><span>Die neue Aktien-Plattform: Handelsplan, Aktienbot und Grid-Bot, Equity-Schutz</span></div>
       <div class="zeile"><b>Webinar 14-26 · 29.08.26</b><span>Die App im Detail, Installation, Einrichtung des IB Gateway</span></div>
       <div class="zeile"><b>Stammtisch #19 · 03.09.26</b><span>Kontoarten bei Interactive Brokers, Pattern-Day-Trader-Regel, Kontogröße</span></div>
       <div class="zeile"><b>Webinar 15-26 · 12.09.26</b><span>Behobene Fehler, Aktienbot und Grid-Bot am Chart, Ausblick</span></div>
       <div class="zeile"><b>Stammtisch #20 · 17.09.26</b><span>Gateway und Live-Daten, Bestandsabgleich, Equity-Schutz</span></div>
     </div>
-    <div style="margin-top:28px" class="reveal"><a class="btn btn-ghost" href="https://www.kaspareit-trading.com/webinare" target="_top">Alle Webinare ansehen</a></div>
+    <div style="margin-top:28px" class="reveal nur-premium"><a class="btn btn-ghost" href="https://www.kaspareit-trading.com/webinare" target="_top">Alle Webinare ansehen</a></div>
   </div>
 </section>
 
@@ -787,6 +796,26 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
     var hofMenue=document.getElementById('athMenueHof'); if(hofMenue) hofMenue.classList.toggle('versteckt',!(nurAth && d.hallOfFame===true));
     if((nurAth||d.stufe==='premium') && d.hallOfFame===true){
       knopf.appendChild(link('https://www.kaspareit-trading.com/hall-of-fame','Hall of Fame','btn-ghost',false));
+    }
+    /* Webinare zu ATH (01.12.2026): nur wenn Wix sie nach Rollenprüfung liefert (Premium oder Rolle „All Time High“) */
+    if(Array.isArray(d.webinare) && d.webinare.length){
+      var wl=document.getElementById('webinarListe'); wl.innerHTML='';
+      d.webinare.forEach(function(w){
+        if(!w || !/^\d{6,12}$/.test(String(w.vimeo||''))) return;
+        var z=document.createElement('div'); z.className='zeile mit-video';
+        var b=document.createElement('b'); b.textContent=(w.titel||'')+' · '+(w.datum||'');
+        var s=document.createElement('span'); s.textContent=w.thema||'';
+        var k=document.createElement('button'); k.type='button'; k.className='ansehen'; k.textContent='Ansehen';
+        k.addEventListener('click',function(){
+          var offen=z.nextElementSibling && z.nextElementSibling.classList.contains('video-rahmen');
+          if(offen){z.parentNode.removeChild(z.nextElementSibling);k.textContent='Ansehen';hoehe();return;}
+          var r=document.createElement('div'); r.className='video-rahmen';
+          var f=document.createElement('iframe'); f.src='https://player.vimeo.com/video/'+w.vimeo+'?dnt=1&autoplay=1';
+          f.allow='autoplay; fullscreen; picture-in-picture'; f.allowFullscreen=true; f.title=(w.titel||'Webinar');
+          r.appendChild(f); z.parentNode.insertBefore(r,z.nextSibling); k.textContent='Schließen'; hoehe();
+        });
+        z.appendChild(b); z.appendChild(s); z.appendChild(k); wl.appendChild(z);
+      });
     }
     if(!(nurAth||d.stufe==='premium')){
       lampe.className='lampe gold';
