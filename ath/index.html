@@ -599,7 +599,7 @@ function handyBildTakt(){if(!schmal()||ruhig)return;var vh=innerHeight;handyBild
 
 /* 1. Start: Alex dreht sich zum Betrachter, Bildfolge schwarz-weiß */
 var start=document.getElementById('start'),cv=document.getElementById('alexCanvas'),ctx=cv.getContext('2d');
-var ANZ=58,START=23,bilder=[],satz='',gezeigt=-1,aktuell=START;
+var ANZ=77,START=0,bilder=[],satz='',gezeigt=-1,aktuell=START;
 function hoch(){return cv.clientWidth<cv.clientHeight*0.9;}
 function laden(){var s=hoch()?'handy':'pc';if(s===satz)return;satz=s;var liste=[];bilder=liste;
   var pfad=function(i){return '../ath-alex/'+s+'/a_'+String(i+1).padStart(3,'0')+'.webp';};
