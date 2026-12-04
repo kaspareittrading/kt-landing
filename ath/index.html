@@ -232,14 +232,15 @@ footer a{text-decoration:underline}
 
 /* ===== 01.12.2026 (Alex: am Handy hakt es, Text verschwindet zu schnell) =====
    PC: kürzere Szenen, Texte mit Haltezone. Handy: keine klebenden Szenen, alles scrollt normal durch und animiert einmal beim Erscheinen. */
-#start{height:260vh}#plattform{height:360vh}#ziel{height:170vh}#tafel{height:300vh}#pruefung{height:320vh}
+/* 04.12.2026 (Alex: „Das Scrollen dauert immer noch viel zu lange … sie soll einfach schneller abspulen“): Strecken etwa halbiert */
+#start{height:160vh}#plattform{height:200vh}#ziel{height:110vh}#tafel{height:170vh}#pruefung{height:180vh}
 .schritt-t{transition:opacity .22s,transform .3s}
 .schritt-t.an{transition:opacity .45s .22s,transform .7s .22s cubic-bezier(.2,.7,.2,1)}
 .nur-handy{display:none}
 @media(max-width:900px){
   #plattform,#ziel,#tafel,#pruefung{height:auto}
   /* Mittelweg (Alex 01.12.): Gesicht dreht sich beim Scrollen, aber nur auf einer kurzen Strecke */
-  #start{height:175svh}
+  #start{height:140svh}
   #start .klebt{height:100svh;min-height:600px}
   #start .phase:not(.p0),.fortschritt{display:none}
   #start .phase.p0{opacity:1!important;transform:none!important}
