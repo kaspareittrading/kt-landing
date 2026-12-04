@@ -7,7 +7,7 @@
 <title>Webinare | Mitgliederbereich | Kaspareit Trading</title>
 <link rel="stylesheet" href="../../schrift/schrift.css">
 <!-- Hülle der Wix-Seite /webinare (Weg B). Webinare nach Aktien und CFD aufgeteilt (Entscheidung Alex 01.12.2026):
-     Zwei Reihen: Aktien-Webinare für Premium und Aktien-Trader, CFD-Webinare für Premium und CFD-Trader.
+     Seit 04.12.2026 (Alex): nur noch CFD-Webinare (CFD-Trader, Premium); Aktien-Webinare liegen auf der ATH-Mitgliederseite, Premium bekommt einen Hinweis.
      Keine Stammtische mehr als eigene Reihe, keine Masterminds, keine Namen (Alex 01.12.2026). Die Listen mit Vimeo-Nummern kommen NUR aus Wix nach der Rollenprüfung
      (kaspareit-velo backend/mitgliederinhalte.web.js, Bereich „webinare“, Feld webinarReihen). Gesperrte Reihen kommen als null.
      Diese Datei ist öffentlich (GitHub): keine Videonummern, keine Inhalte hier eintragen. -->
@@ -59,21 +59,19 @@ p{color:var(--muted)}
 <header class="kopf">
   <div class="wrap">
     <h1>Webinare</h1>
-    <p id="kopfText">Aufzeichnungen zum Nachschauen, aufgeteilt nach Aktien und CFD. Du siehst die Reihen, die zu deinem Paket gehören.</p>
-    <nav class="springen" id="springen" aria-label="Zu den Reihen springen">
-      <a href="#aktien" data-reihe="aktien">Aktien-Webinare</a>
-      <a href="#cfd" data-reihe="cfd">CFD-Webinare</a>
-    </nav>
+    <p id="kopfText">Aufzeichnungen der CFD-Webinare zum Nachschauen.</p>
     <!-- WEBINAR-PAUSE (Rechtsabteilung 03.12.2026, Wortlaut wörtlich; blendet sich ab 10.01.2027 aus) -->
     <p class="pause-hinweis" id="pauseHinweis" data-aktien="Weihnachtspause: Das letzte Aktien-Webinar vor den Feiertagen ist am Samstag, 12.12. Danach machen wir Pause. Weiter geht es mit dem Aktien-Webinar am Samstag, 09.01.2027. Frohe Feiertage!" style="margin-top:22px;padding:14px 18px;border:1px solid rgba(216,174,94,.4);border-radius:12px;color:var(--ink);font-size:15px;max-width:760px">Weihnachtspause: Die letzten Live-Termine vor den Feiertagen sind das Aktien-Webinar am Samstag, 12.12., und das CFD-Webinar am Donnerstag, 17.12. Danach machen wir Pause. Weiter geht es mit dem CFD-Webinar am Donnerstag, 07.01.2027, und dem Aktien-Webinar am Samstag, 09.01.2027. Frohe Feiertage!</p><script>(function(){var p=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse("2027-01-10T00:00:00+01:00"))p.parentNode.removeChild(p);})();</script>
     <p class="status" id="status">Dein Zugang wird geprüft …</p>
   </div>
 </header>
 
-<section class="reihe aktien" id="aktien" data-reihe="aktien">
+<!-- 04.12.2026 Alex: „auf der normalen Webinar-Seite werden nur die CFD-Webinare hochgeladen in Zukunft, und auf der All-Time-High-Seite die
+     Aktienwebinare“. Premium bekommt hier nur einen Hinweis auf die All-Time-High-Seite (sichtbar, wenn Wix die Aktien-Reihe freigibt). -->
+<section class="reihe aktien versteckt" id="aktienHinweis">
   <div class="wrap">
-    <div class="reihe-kopf"><h2><span>Aktien</span>-Webinare</h2><span class="wer">meist zu All Time High</span></div>
-    <div class="inhalt"></div>
+    <div class="gesperrt"><p>Die Aufzeichnungen der Aktien-Webinare findest du auf der All-Time-High-Seite im Mitgliederbereich.</p>
+    <a href="https://www.kaspareit-trading.com/all-time-high" target="_top">Zur All-Time-High-Seite</a></div>
   </div>
 </section>
 
@@ -136,17 +134,13 @@ p{color:var(--muted)}
   function zeige(d){
     fertig=true;
     var r=d.webinarReihen||{aktien:null,cfd:null};
-    var frei={aktien:fuelle('aktien',r.aktien),cfd:fuelle('cfd',r.cfd)};
-    // Reine Aktien-Kunden: keine CFD-Reihe zeigen (auch nicht gesperrt), nur ihre Aktien-Webinare.
-    var nurAktien=frei.aktien && !frei.cfd;
-    document.getElementById('cfd').classList.toggle('versteckt',nurAktien);
-    document.querySelectorAll('#springen a').forEach(function(a){a.classList.toggle('versteckt',nurAktien && a.getAttribute('data-reihe')!=='aktien');});
-    if(nurAktien){var ph=document.getElementById('pauseHinweis');if(ph)ph.textContent=ph.getAttribute('data-aktien');document.getElementById('kopfText').textContent='Aufzeichnungen der Aktien-Webinare zum Nachschauen.';}
-    // Freie Reihen zuerst
-    var reihenfolge=['aktien','cfd'].sort(function(a,b){return (frei[b]?1:0)-(frei[a]?1:0);});
-    reihenfolge.forEach(function(n){document.body.appendChild(document.getElementById(n));});
-    var anz=Object.keys(frei).filter(function(k){return frei[k];}).length;
-    document.getElementById('status').textContent=anz?'':'Mit deinem aktuellen Paket sind noch keine Webinare freigeschaltet.';
+    // Hier nur noch die CFD-Reihe. Wer die Aktien-Reihe hat (Premium), bekommt oben den Hinweis auf die All-Time-High-Seite.
+    var aktienFrei=Array.isArray(r.aktien), cfdFrei=Array.isArray(r.cfd);
+    document.getElementById('aktienHinweis').classList.toggle('versteckt',!aktienFrei);
+    if(cfdFrei||!aktienFrei)fuelle('cfd',r.cfd);
+    document.getElementById('cfd').classList.toggle('versteckt',aktienFrei&&!cfdFrei);
+    if(aktienFrei&&!cfdFrei){var ph=document.getElementById('pauseHinweis');if(ph)ph.textContent=ph.getAttribute('data-aktien');document.getElementById('kopfText').textContent='Die Aktien-Webinare liegen auf der All-Time-High-Seite.';}
+    document.getElementById('status').textContent=(cfdFrei||aktienFrei)?'':'Mit deinem aktuellen Paket sind noch keine Webinare freigeschaltet.';
     hoehe();
   }
 
