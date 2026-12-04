@@ -2222,7 +2222,7 @@ k.addEventListener('click',function(){ d.open=false; (s||d).scrollIntoView({beha
    damit beim Scrollen nie ein Bild im Hauptprozess entpackt werden muss. Seitenstile werden nur bei Änderung geschrieben. */
 (function(){
 var cv=document.getElementById('alexCanvas'), scene=document.getElementById('heroScene'); if(!cv||!scene) return;
-var ctx=cv.getContext('2d'), ANZ=77, ORDNER='alex', ANTEIL=0.26, blobs=[], fertig=[], satz='', gezeigt=-1, alphaAlt=-1, aktuell=0, ausAlt=-1, inArbeit=0, FENSTER=10;
+var ctx=cv.getContext('2d'), ANZ=77, ORDNER='../alex', ANTEIL=0.26, blobs=[], fertig=[], satz='', gezeigt=-1, alphaAlt=-1, aktuell=0, ausAlt=-1, inArbeit=0, FENSTER=10;
 var schleier=document.getElementById('alexSchleier'), hc=document.getElementById('heroCanvas');
 function hoch(){ return cv.clientWidth < cv.clientHeight*0.9; }
 function laden(){
