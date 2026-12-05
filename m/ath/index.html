@@ -150,6 +150,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
     <a href="#einrichtung">Einrichtung</a>
     <a href="#anleitung">Anleitung</a>
     <a href="https://www.kaspareit-trading.com/hall-of-fame" target="_top" class="versteckt" id="athMenueHof">Hall of Fame</a>
+    <a href="https://www.kaspareit-trading.com/aktienwebinare" target="_top" class="versteckt" id="athMenueWebinare">Aktien-Webinare</a>
     <a href="#hilfe" id="athMenueHilfe">Hilfe</a>
     <a href="https://www.kaspareit-trading.com/logout" target="_top">Abmelden</a>
   </div>
@@ -676,26 +677,23 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 
 <hr class="trenner">
 
-<!-- WEBINARE zu All Time High: seit 01.12.2026 auch für reine ATH-Kunden (Alex: „Nur ATH-Aufzeichnungen“).
-     Videos kommen nur nach Rollenprüfung aus Wix (d.webinare, Vimeo-Nummern), nie fest in dieser öffentlichen Hülle.
-     „Weitere Webinare ansehen“ (/webinare, seit 04.12. nur noch die zweite Reihe) bleibt Premium. -->
-<section id="webinarBlock">
+<!-- WEBINARE zu All Time High: seit 05.12.2026 eigene Seite /aktienwebinare (Alex über den Vorstand: „Nur noch Knopf (Empfohlen)“,
+     Livegang „Ja, live (Empfohlen)“). Hier nur noch Knopf und Menüpunkt, die Liste mit Videos liegt auf der neuen Seite (Hülle /m/aktienwebinare/).
+     Sichtbar nur, wenn Wix die Aktien-Webinare nach Rollenprüfung freigibt (d.webinare, Premium oder Rolle „All Time High“).
+     „Weitere Webinare ansehen“ (/webinare, die zweite Reihe) bleibt Premium. -->
+<section id="webinarBlock" class="versteckt">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Zum Nachschauen</div>
       <h2>Aktien-Webinare</h2>
       <!-- WEBINAR-PAUSE (Rechtsabteilung 03.12.2026; ohne CFD-Bezug; blendet sich ab 10.01.2027 aus) -->
       <p class="anm" style="margin-top:18px;padding:12px 16px;border:1px solid var(--goldline);border-radius:12px;color:var(--ink)">Weihnachtspause: Das letzte Aktien-Webinar vor den Feiertagen ist am Samstag, 12.12. Danach machen wir Pause. Weiter geht es mit dem Aktien-Webinar am Samstag, 09.01.2027. Frohe Feiertage!</p><script>(function(){var p=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse("2027-01-10T00:00:00+01:00"))p.parentNode.removeChild(p);})();</script>
-      <p class="anm">Die Aufzeichnungen sind datierte Rückblicke. Gezeigte Werte und Einstellungen sind Beispiele aus dem damaligen Stand, keine Handlungsvorschläge.</p>
+      <p class="anm">Alle Aufzeichnungen der Aktien-Webinare findest du auf einer eigenen Seite, die neuesten zuerst.</p>
     </div>
-    <div class="liste reveal" id="webinarListe">
-      <div class="zeile"><b>Webinar 13-26 · 15.08.26</b><span>Die neue Aktien-Plattform: Handelsplan, Aktienbot und Grid-Bot, Equity-Schutz</span></div>
-      <div class="zeile"><b>Webinar 14-26 · 29.08.26</b><span>Die App im Detail, Installation, Einrichtung des IB Gateway</span></div>
-      <div class="zeile"><b>Aktien-Webinar · 03.09.26</b><span>Kontoarten bei Interactive Brokers, Pattern-Day-Trader-Regel, Kontogröße</span></div>
-      <div class="zeile"><b>Webinar 15-26 · 12.09.26</b><span>Behobene Fehler, Aktienbot und Grid-Bot am Chart, Ausblick</span></div>
-      <div class="zeile"><b>Aktien-Webinar · 17.09.26</b><span>Gateway und Live-Daten, Bestandsabgleich, Equity-Schutz</span></div>
+    <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap" class="reveal">
+      <a class="btn btn-gold" href="https://www.kaspareit-trading.com/aktienwebinare" target="_top" id="webinarKnopf">Zu den Aktien-Webinaren</a>
+      <a class="btn btn-ghost nur-premium" href="https://www.kaspareit-trading.com/webinare" target="_top">Weitere Webinare ansehen</a>
     </div>
-    <div style="margin-top:28px" class="reveal nur-premium"><a class="btn btn-ghost" href="https://www.kaspareit-trading.com/webinare" target="_top">Weitere Webinare ansehen</a></div>
   </div>
 </section>
 
@@ -800,28 +798,10 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
     if((nurAth||d.stufe==='premium') && d.hallOfFame===true){
       knopf.appendChild(link('https://www.kaspareit-trading.com/hall-of-fame','Hall of Fame','btn-ghost',false));
     }
-    /* Webinare zu ATH (01.12.2026): nur wenn Wix sie nach Rollenprüfung liefert (Premium oder Rolle „All Time High“) */
-    if(Array.isArray(d.webinare) && d.webinare.length){
-      var wl=document.getElementById('webinarListe'); wl.innerHTML='';
-      d.webinare.forEach(function(w){
-        if(!w || !/^\d{6,12}$/.test(String(w.vimeo||''))) return;
-        var z=document.createElement('div'); z.className='zeile mit-video';
-        var b=document.createElement('b'); b.textContent=(w.titel||'')+' · '+(w.datum||'');
-        var s=document.createElement('span'); s.textContent=w.thema||'';
-        /* Rechtsabteilung 01.12.2026 (Bed. 6): Aufzeichnungen mit Einzelwerten als datierter Rückblick */
-        if(w.hinweis){var h=document.createElement('em'); h.style.cssText='display:block;font-style:normal;font-size:13px;color:var(--dim);margin-top:4px'; h.textContent=w.hinweis; s.appendChild(h);}
-        var k=document.createElement('button'); k.type='button'; k.className='ansehen'; k.textContent='Ansehen';
-        k.addEventListener('click',function(){
-          var offen=z.nextElementSibling && z.nextElementSibling.classList.contains('video-rahmen');
-          if(offen){z.parentNode.removeChild(z.nextElementSibling);k.textContent='Ansehen';hoehe();return;}
-          var r=document.createElement('div'); r.className='video-rahmen';
-          var f=document.createElement('iframe'); f.src='https://player.vimeo.com/video/'+w.vimeo+'?dnt=1&autoplay=1';
-          f.allow='autoplay; fullscreen; picture-in-picture'; f.allowFullscreen=true; f.title=(w.titel||'Webinar');
-          r.appendChild(f); z.parentNode.insertBefore(r,z.nextSibling); k.textContent='Schließen'; hoehe();
-        });
-        z.appendChild(b); z.appendChild(s); z.appendChild(k); wl.appendChild(z);
-      });
-    }
+    /* Aktien-Webinare (seit 05.12.2026 eigene Seite /aktienwebinare): Abschnitt mit Knopf und Menüpunkt nur, wenn Wix sie nach Rollenprüfung liefert */
+    var webFrei=Array.isArray(d.webinare);
+    document.getElementById('webinarBlock').classList.toggle('versteckt',!webFrei);
+    var webMenue=document.getElementById('athMenueWebinare'); if(webMenue) webMenue.classList.toggle('versteckt',!(nurAth && webFrei));
     if(!(nurAth||d.stufe==='premium')){
       lampe.className='lampe gold';
       text.innerHTML='All Time High ist in <span class="hg">Premium</span> ohne Aufpreis enthalten oder einzeln als Abo erhältlich. Mit deinem aktuellen Paket ist die App noch nicht freigeschaltet.';

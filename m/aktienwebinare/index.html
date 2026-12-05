@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aktien-Webinare | All Time High | Mitgliederbereich</title>
+<link rel="stylesheet" href="../../schrift/schrift.css">
+<!-- Hülle der Wix-Seite /aktienwebinare (Weg B), eigene Unterseite im All-Time-High-Bereich.
+     Auftrag Alex 05.12.2026 (im Master): „du musst innerhalb von All-Time-High eine weitere Seite starten, und das nennt sich dann Aktienwebinare.“
+     Rechte wie die Aktien-Reihe: Premium oder Rolle „All Time High“ (kaspareit-velo backend/webinareDaten.js, webinarRechte().aktien).
+     Die Liste mit Vimeo-Nummern kommt NUR aus Wix nach der Rollenprüfung (backend/mitgliederinhalte.web.js, Bereich „aktienwebinare“, Feld webinare).
+     Nur die Begriffe Aktien-Webinare, keine anderen Formatnamen, keine Namen, kein Fragerecht, kein dauerhafter Abruf (Rechtsabteilung 03.12.2026).
+     Diese Datei ist öffentlich (GitHub): keine Videonummern, keine Inhalte hier eintragen. -->
+<style>
+:root{--bg:#0a0f10;--ink:#e7eced;--muted:#bac4c6;--dim:#8f999b;--gold:#D8AE5E;--goldline:rgba(216,174,94,.4);--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.025)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:300;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+h1,h2{font-weight:300;letter-spacing:.01em;line-height:1.12}
+p{color:var(--muted)}
+.zurueck{display:inline-block;margin-top:26px;font-size:14px;color:var(--dim);text-decoration:none;border-bottom:1px solid transparent;transition:all .25s}
+.zurueck:hover{color:var(--ink);border-color:var(--goldline)}
+.kopf{padding:56px 0 40px;background:radial-gradient(ellipse at 75% 0%,rgba(216,174,94,.13),transparent 60%)}
+.kicker{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:34px}
+.kopf h1{font-size:clamp(40px,6.5vw,70px);margin-top:12px}
+.kopf h1 span{color:var(--gold)}
+.kopf p{font-size:17.5px;max-width:660px;margin-top:18px}
+.pause{margin-top:22px;padding:14px 18px;border:1px solid var(--goldline);border-radius:12px;color:var(--ink);font-size:15px;max-width:760px}
+.status{font-size:14px;color:var(--dim);margin-top:22px}
+.reihe{padding:56px 0 72px;border-top:1px solid var(--line)}
+.rueckblick{font-size:13.5px;color:var(--dim);margin:0 0 18px}
+.liste{border-top:1px solid var(--line)}
+.zeile{display:grid;grid-template-columns:190px 1fr auto;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}
+.zeile b{font-weight:600;font-size:14px;letter-spacing:.03em;color:var(--gold)}
+.zeile span{color:var(--muted);font-size:15.5px}
+.zeilen-hinweis{display:block;font-style:normal;font-size:13px;color:var(--dim);margin-top:4px}
+.ansehen{font:inherit;font-size:14px;padding:8px 16px;border-radius:20px;background:none;cursor:pointer;white-space:nowrap;border:1px solid rgba(216,174,94,.5);color:var(--gold);transition:all .25s}
+.ansehen:hover{background:var(--gold);color:#1a1205}
+.video-rahmen{position:relative;aspect-ratio:16/9;margin:4px 0 18px;border-radius:12px;overflow:hidden;background:#000}
+.video-rahmen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mehr{font:inherit;font-size:14px;margin-top:18px;background:none;border:0;color:var(--dim);cursor:pointer;text-decoration:underline}
+.gesperrt{border:1px dashed var(--line);border-radius:14px;padding:22px 24px;background:var(--card)}
+.gesperrt p{font-size:15.5px}
+.gesperrt a{display:inline-block;margin:14px 10px 0 0;font-size:14px;font-weight:600;padding:10px 22px;border-radius:30px;border:1px solid var(--goldline);text-decoration:none}
+.versteckt{display:none!important}
+@media(max-width:700px){.zeile{grid-template-columns:1fr;gap:6px}.ansehen{justify-self:start}.kopf{padding:40px 0 30px}.reihe{padding:44px 0 56px}}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="zurueck" href="https://www.kaspareit-trading.com/all-time-high" target="_top">&larr; Zurück zu All Time High</a>
+    <div class="kicker">All Time High</div>
+    <h1><span>Aktien</span>-Webinare</h1>
+    <p>Aufzeichnungen der Aktien-Webinare zum Nachschauen: Funktionen und Bedienung von All Time High, Screening, Backtests und Neues aus der App.</p>
+    <!-- WEBINAR-PAUSE (Rechtsabteilung 03.12.2026, Wortlaut wie auf der ATH-Seite; blendet sich ab 10.01.2027 aus) -->
+    <p class="pause">Weihnachtspause: Das letzte Aktien-Webinar vor den Feiertagen ist am Samstag, 12.12. Danach machen wir Pause. Weiter geht es mit dem Aktien-Webinar am Samstag, 09.01.2027. Frohe Feiertage!</p><script>(function(){var p=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse("2027-01-10T00:00:00+01:00"))p.parentNode.removeChild(p);})();</script>
+    <p class="status" id="status">Dein Zugang wird geprüft …</p>
+  </div>
+</header>
+
+<section class="reihe" id="aktien">
+  <div class="wrap">
+    <div class="inhalt"></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var ERLAUBT=/^https:\/\/(www\.)?kaspareit-trading\.com$|^https:\/\/[a-z0-9-]+\.(filesusr|wixsite|wix)\.com$|^https:\/\/[a-z0-9-]+\.wixstudio\.com$|^https:\/\/[a-z0-9-]+\.editor\.wix\.com$/;
+  var SICHTBAR_ANFANG=10;
+  var fertig=false;
+  function an(n){try{window.parent.postMessage(n,'*');}catch(e){}}
+  function hoehe(){an({typ:'hoehe',px:document.documentElement.scrollHeight});}
+  function knopfLink(href,text){var a=document.createElement('a');a.href=href;a.target='_top';a.textContent=text;return a;}
+
+  function zeile(w){
+    var z=document.createElement('div'); z.className='zeile';
+    var b=document.createElement('b'); b.textContent=(w.titel||'')+' · '+(w.datum||'');
+    var s=document.createElement('span'); s.textContent=w.thema||'';
+    if(w.hinweis){var h=document.createElement('em'); h.className='zeilen-hinweis'; h.textContent=w.hinweis; s.appendChild(h);}
+    var k=document.createElement('button'); k.type='button'; k.className='ansehen'; k.textContent='Ansehen';
+    k.addEventListener('click',function(){
+      var nx=z.nextElementSibling;
+      if(nx && nx.classList.contains('video-rahmen')){nx.parentNode.removeChild(nx);k.textContent='Ansehen';hoehe();return;}
+      var r=document.createElement('div'); r.className='video-rahmen';
+      var f=document.createElement('iframe'); f.src='https://player.vimeo.com/video/'+w.vimeo+'?dnt=1&autoplay=1';
+      f.allow='autoplay; fullscreen; picture-in-picture'; f.allowFullscreen=true; f.title=w.titel||'Aufzeichnung';
+      r.appendChild(f); z.parentNode.insertBefore(r,z.nextSibling); k.textContent='Schließen'; hoehe();
+    });
+    z.appendChild(b); z.appendChild(s); z.appendChild(k); return z;
+  }
+
+  function zeige(d){
+    fertig=true;
+    var ziel=document.querySelector('#aktien .inhalt'); ziel.innerHTML='';
+    var liste=d.webinare;
+    if(!Array.isArray(liste)){
+      var g=document.createElement('div'); g.className='gesperrt';
+      var p=document.createElement('p'); p.textContent='Die Aktien-Webinare gehören zum All-Time-High-Abo und zu Premium. Mit deinem aktuellen Paket sind sie nicht freigeschaltet.';
+      g.appendChild(p); g.appendChild(knopfLink('https://www.alltime-high.com/','All Time High ansehen')); g.appendChild(knopfLink('https://start.kaspareit-trading.com/angebot/#preise','Pakete ansehen'));
+      ziel.appendChild(g); document.getElementById('status').textContent=''; hoehe(); return;
+    }
+    var gueltig=liste.filter(function(w){return w && /^\d{6,12}$/.test(String(w.vimeo||''));});
+    var rb=document.createElement('p'); rb.className='rueckblick'; rb.textContent='Die Aufzeichnungen sind datierte Rückblicke. Gezeigte Werte und Einstellungen sind Beispiele aus dem damaligen Stand, keine Handlungsvorschläge.'; ziel.appendChild(rb);
+    var l=document.createElement('div'); l.className='liste'; ziel.appendChild(l);
+    gueltig.forEach(function(w,i){var z=zeile(w); if(i>=SICHTBAR_ANFANG)z.classList.add('versteckt','spaeter'); l.appendChild(z);});
+    if(gueltig.length>SICHTBAR_ANFANG){
+      var m=document.createElement('button'); m.type='button'; m.className='mehr'; m.textContent='Ältere Aufzeichnungen zeigen ('+(gueltig.length-SICHTBAR_ANFANG)+')';
+      m.addEventListener('click',function(){l.querySelectorAll('.spaeter').forEach(function(z){z.classList.remove('versteckt');});m.parentNode.removeChild(m);hoehe();});
+      ziel.appendChild(m);
+    }
+    document.getElementById('status').textContent=gueltig.length?'':'Noch keine Aufzeichnungen vorhanden.';
+    hoehe();
+  }
+
+  window.addEventListener('message',function(e){
+    if(!ERLAUBT.test(e.origin))return;
+    var d=e.data||{};
+    if(d.typ==='inhalt')zeige(d);
+    else if(d.typ==='gast'){fertig=true;document.getElementById('status').textContent='Bitte melde dich im Mitgliederbereich an.';}
+    else if(d.typ==='fehler'){fertig=true;document.getElementById('status').textContent='Dein Zugang konnte gerade nicht geprüft werden. Bitte lade die Seite neu.';}
+  });
+  if(window.ResizeObserver)new ResizeObserver(hoehe).observe(document.body);
+  an({typ:'bereit'});
+  setTimeout(function(){if(!fertig){document.getElementById('status').textContent='Keine Verbindung zum Mitgliederbereich. Diese Seite funktioniert nur eingeloggt auf kaspareit-trading.com.';}},7000);
+})();
+</script>
+</body>
+</html>

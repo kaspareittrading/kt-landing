@@ -47,6 +47,8 @@ p{color:var(--muted)}
 .mehr{font:inherit;font-size:14px;margin-top:18px;background:none;border:0;color:var(--dim);cursor:pointer;text-decoration:underline}
 .gesperrt{border:1px dashed var(--line);border-radius:14px;padding:22px 24px;background:var(--card)}
 .gesperrt p{font-size:15.5px}
+.hinweis-neu{border-style:solid;border-color:rgba(216,174,94,.45);background:rgba(216,174,94,.05)}
+.hinweis-neu b{color:var(--gold);font-weight:600}
 .gesperrt a{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;padding:10px 22px;border-radius:30px;border:1px solid rgba(216,174,94,.4);text-decoration:none}
 .versteckt{display:none!important}
 .rueckblick{font-size:13.5px;color:var(--dim);margin:-8px 0 16px}
@@ -67,11 +69,13 @@ p{color:var(--muted)}
 </header>
 
 <!-- 04.12.2026 Alex: „auf der normalen Webinar-Seite werden nur die CFD-Webinare hochgeladen in Zukunft, und auf der All-Time-High-Seite die
-     Aktienwebinare“. Premium bekommt hier nur einen Hinweis auf die All-Time-High-Seite (sichtbar, wenn Wix die Aktien-Reihe freigibt). -->
+     Aktienwebinare“. 05.12.2026 Alex (über den Master): „auf der alten Webinar-Seite muss es dann eine Verlinkung geben, damit die Leute auch wissen,
+     wo sich die neuen Webinare, die neuen Aufzeichnungen verbergen.“ Der Hinweis zeigt auf die eigene Seite /aktienwebinare und ist nur sichtbar,
+     wenn Wix die Aktien-Reihe freigibt (Premium, Rolle „All Time High“). CFD-Trader ohne All Time High sehen ihn nicht: dort wäre die Seite gesperrt. -->
 <section class="reihe aktien versteckt" id="aktienHinweis">
   <div class="wrap">
-    <div class="gesperrt"><p>Die Aufzeichnungen der Aktien-Webinare findest du auf der All-Time-High-Seite im Mitgliederbereich.</p>
-    <a href="https://www.kaspareit-trading.com/all-time-high" target="_top">Zur All-Time-High-Seite</a></div>
+    <div class="gesperrt hinweis-neu"><p><b>Neu:</b> Die Aufzeichnungen der Aktien-Webinare haben jetzt eine eigene Seite im All-Time-High-Bereich.</p>
+    <a href="https://www.kaspareit-trading.com/aktienwebinare" target="_top">Zu den Aktien-Webinaren</a></div>
   </div>
 </section>
 
@@ -139,7 +143,7 @@ p{color:var(--muted)}
     document.getElementById('aktienHinweis').classList.toggle('versteckt',!aktienFrei);
     if(cfdFrei||!aktienFrei)fuelle('cfd',r.cfd);
     document.getElementById('cfd').classList.toggle('versteckt',aktienFrei&&!cfdFrei);
-    if(aktienFrei&&!cfdFrei){var ph=document.getElementById('pauseHinweis');if(ph)ph.textContent=ph.getAttribute('data-aktien');document.getElementById('kopfText').textContent='Die Aktien-Webinare liegen auf der All-Time-High-Seite.';}
+    if(aktienFrei&&!cfdFrei){var ph=document.getElementById('pauseHinweis');if(ph)ph.textContent=ph.getAttribute('data-aktien');document.getElementById('kopfText').textContent='Die Aktien-Webinare haben eine eigene Seite im All-Time-High-Bereich.';}
     document.getElementById('status').textContent=(cfdFrei||aktienFrei)?'':'Mit deinem aktuellen Paket sind noch keine Webinare freigeschaltet.';
     hoehe();
   }
