@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* SCROLL-RUHE-2026-12-04: Animationsschleifen ruhen, wenn nichts zu sehen ist und niemand scrollt */
+(function(){var raf=window.requestAnimationFrame.bind(window),park=[],letzte=performance.now(),heroDa=true,RUHE=2500;
+function weck(){letzte=performance.now();if(park.length){var w=park;park=[];for(var i=0;i<w.length;i++)raf(w[i]);}}
+['scroll','wheel','touchstart','touchmove','pointerdown','pointermove','keydown','resize','visibilitychange','focus'].forEach(function(e){addEventListener(e,weck,{passive:true,capture:true});});
+window.requestAnimationFrame=function(f){var still=performance.now()-letzte>RUHE;
+ if(still&&!heroDa){park.push(f);return 0;}
+ return raf(f);};
+document.addEventListener('DOMContentLoaded',function(){var h=document.getElementById('heroScene');if(!h||!('IntersectionObserver' in window))return;
+ new IntersectionObserver(function(es){heroDa=es[0].isIntersecting;if(heroDa)weck();}).observe(h);});
+})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kaspareit Trading | Rule-Based Stock Trading Software</title>
