@@ -58,7 +58,7 @@ p{color:var(--muted)}
 .panel-text+.kap-titel{margin-top:24px}.video-rahmen+.kap-titel{margin-top:0}
 .kapitel{list-style:none;columns:2;column-gap:40px}
 .kapitel li{break-inside:avoid}
-.kapitel button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:5px 8px;margin:0 -8px;border-radius:8px;color:var(--muted);font:inherit;font-size:14.5px;line-height:1.45;cursor:pointer;transition:background .2s,color .2s}
+.kapitel button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:5px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:8px;color:var(--muted);font:inherit;font-size:14.5px;line-height:1.45;cursor:pointer;transition:background .2s,color .2s}
 .kapitel button:hover{background:rgba(255,255,255,.04);color:var(--ink)}
 .kapitel .zeit{flex:none;min-width:58px;font-variant-numeric:tabular-nums;font-weight:500;color:var(--akzent)}
 .kapitel button.aktiv{background:var(--akzent-hg);color:var(--ink)}
@@ -105,8 +105,8 @@ p{color:var(--muted)}
     if(!d||!d.event)return;
     var f=[].slice.call(document.querySelectorAll('.video-rahmen iframe')).filter(function(x){return x.contentWindow===e.source;})[0];
     if(!f)return;
-    if(d.event==='ready'){vimeo(f,'addEventListener','timeupdate');vimeo(f,'addEventListener','playProgress');}
-    else if((d.event==='timeupdate'||d.event==='playProgress')&&d.data&&f.markiere)f.markiere(d.data.seconds);
+    if(d.event==='ready'){f.bereit=true;vimeo(f,'addEventListener','timeupdate');vimeo(f,'addEventListener','playProgress');}
+    else if((d.event==='timeupdate'||d.event==='playProgress')&&d.data&&f.markiere)f.markiere(Number(d.data.seconds));
   });
 
   function knopf(klasse,text){var k=document.createElement('button');k.type='button';k.className=klasse;k.textContent=text;return k;}
@@ -156,6 +156,8 @@ p{color:var(--muted)}
     }
     function video(sek){
       oeffne();
+      // Player noch nicht bereit (ein zweiter Klick kurz nach dem ersten): neu laden statt Sprung verlieren
+      if(frame&&!frame.bereit&&typeof sek==='number'){frame.parentNode.parentNode.removeChild(frame.parentNode);frame=null;}
       if(!frame){
         var r=document.createElement('div'); r.className='video-rahmen';
         frame=document.createElement('iframe');
@@ -169,6 +171,8 @@ p{color:var(--muted)}
       if(typeof sek==='number')markiere(sek);
       hoehe();
       try{frame.parentNode.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
+      // Wächst die Einbettung mit (nur Seiten-Scrollleiste), scrollt die Wix-Seite selbst zum Video (Custom Code, Nachricht „zeige“)
+      try{var rr=frame.parentNode.getBoundingClientRect();an({typ:'zeige',oben:Math.round(rr.top+window.scrollY),unten:Math.round(rr.bottom+window.scrollY)});}catch(e){}
     }
     k.addEventListener('click',function(){if(frame)schliesse();else video(null);});
     if(ki)ki.addEventListener('click',function(){if(panel)schliesse();else{oeffne();hoehe();}});
