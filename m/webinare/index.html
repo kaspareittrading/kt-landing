@@ -19,7 +19,7 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 26px}
 h1,h2{font-weight:300;letter-spacing:.01em;line-height:1.12}
 p{color:var(--muted)}
-.kopf{padding:84px 0 40px;background:radial-gradient(ellipse at 75% 0%,rgba(216,174,94,.10),transparent 60%),radial-gradient(ellipse at 10% 100%,rgba(64,198,204,.07),transparent 55%)}
+.kopf{padding:60px 0 36px;background:radial-gradient(ellipse at 75% 0%,rgba(216,174,94,.10),transparent 60%),radial-gradient(ellipse at 10% 100%,rgba(64,198,204,.07),transparent 55%)}
 .kopf h1{font-size:clamp(40px,6.5vw,70px)}
 .kopf p{font-size:17.5px;max-width:640px;margin-top:18px}
 .springen{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
@@ -53,7 +53,24 @@ p{color:var(--muted)}
 .versteckt{display:none!important}
 .rueckblick{font-size:13.5px;color:var(--dim);margin:-8px 0 16px}
 .zeilen-hinweis{display:block;font-style:normal;font-size:13px;color:var(--dim);margin-top:4px}
-@media(max-width:700px){.zeile{grid-template-columns:1fr;gap:6px}.ansehen{justify-self:start}.kopf{padding:64px 0 30px}.reihe{padding:48px 0}}
+/* Inhalt und Inhaltsverzeichnis je Webinar (Auftrag Alex 06.12.2026), Zeitstempel springen im Video an die Stelle */
+.aktien{--akzent:var(--gold);--akzent-hg:rgba(216,174,94,.09)}.cfd{--akzent:var(--teal);--akzent-hg:rgba(64,198,204,.09)}
+.knoepfe{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.inhalt-knopf{font:inherit;font-size:14px;padding:8px 16px;border-radius:20px;background:none;cursor:pointer;white-space:nowrap;border:1px solid var(--line);color:var(--muted);transition:all .25s}
+.inhalt-knopf:hover,.inhalt-knopf[aria-expanded="true"]{border-color:var(--akzent);color:var(--ink)}
+.inhalt-knopf::after{content:' ▾';font-size:11px}.inhalt-knopf[aria-expanded="true"]::after{content:' ▴'}
+.panel{margin:2px 0 22px;padding:24px 26px;border:1px solid var(--line);border-left:2px solid var(--akzent);border-radius:14px;background:var(--card)}
+.panel .video-rahmen{margin:0 0 22px}
+.panel-text{font-size:15.5px;max-width:860px}
+.kap-titel{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:22px 0 10px}
+.panel-text+.kap-titel{margin-top:24px}.video-rahmen+.kap-titel{margin-top:0}
+.kapitel{list-style:none;columns:2;column-gap:40px}
+.kapitel li{break-inside:avoid}
+.kapitel button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:5px 8px;margin:0 -8px;border-radius:8px;color:var(--muted);font:inherit;font-size:14.5px;line-height:1.45;cursor:pointer;transition:background .2s,color .2s}
+.kapitel button:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+.kapitel .zeit{flex:none;min-width:58px;font-variant-numeric:tabular-nums;font-weight:500;color:var(--akzent)}
+.kapitel button.aktiv{background:var(--akzent-hg);color:var(--ink)}
+@media(max-width:700px){.zeile{grid-template-columns:1fr;gap:6px}.knoepfe{justify-content:flex-start}.kopf{padding:64px 0 30px}.reihe{padding:48px 0}.panel{padding:18px 16px}.kapitel{columns:1}.kapitel button{font-size:15px;padding:7px 8px}}
 </style>
 </head>
 <body>
@@ -96,23 +113,88 @@ p{color:var(--muted)}
   };
   var fertig=false;
   function an(n){try{window.parent.postMessage(n,'*');}catch(e){}}
-  function hoehe(){an({typ:'hoehe',px:document.documentElement.scrollHeight});}
+  // Höhe des Inhalts an Wix melden. Seit 06.12.2026 wächst das Einbett-Element auf /webinare mit (Custom Code „KT Webinare-Seite Höhe“),
+  // es gibt nur noch den Scrollbalken der Seite. Gemessen wird der Körper, nicht scrollHeight (sonst schrumpft die Höhe nie wieder).
+  var letzteHoehe=0;
+  function hoehe(){var px=Math.ceil(document.body.getBoundingClientRect().height);if(px!==letzteHoehe){letzteHoehe=px;an({typ:'hoehe',px:px});}}
+
+  // Vimeo-Player über postMessage steuern (Sprung an eine Stelle, aktuelles Kapitel markieren); ohne zusätzliche Skripte.
+  var VIMEO='https://player.vimeo.com';
+  function vimeo(f,methode,wert){try{f.contentWindow.postMessage(JSON.stringify(wert===undefined?{method:methode}:{method:methode,value:wert}),VIMEO);}catch(e){}}
+  window.addEventListener('message',function(e){
+    if(e.origin!==VIMEO)return;
+    var d=e.data; if(typeof d==='string'){try{d=JSON.parse(d);}catch(x){return;}}
+    if(!d||!d.event)return;
+    var f=[].slice.call(document.querySelectorAll('.video-rahmen iframe')).filter(function(x){return x.contentWindow===e.source;})[0];
+    if(!f)return;
+    if(d.event==='ready'){vimeo(f,'addEventListener','timeupdate');vimeo(f,'addEventListener','playProgress');}
+    else if((d.event==='timeupdate'||d.event==='playProgress')&&d.data&&f.markiere)f.markiere(d.data.seconds);
+  });
+
+  function knopf(klasse,text){var k=document.createElement('button');k.type='button';k.className=klasse;k.textContent=text;return k;}
 
   function zeile(w){
     var z=document.createElement('div'); z.className='zeile';
     var b=document.createElement('b'); b.textContent=(w.titel||'')+' · '+(w.datum||'');
     var s=document.createElement('span'); s.textContent=w.thema||'';
     if(w.hinweis){var h=document.createElement('em'); h.className='zeilen-hinweis'; h.textContent=w.hinweis; s.appendChild(h);}
-    var k=document.createElement('button'); k.type='button'; k.className='ansehen'; k.textContent='Ansehen';
-    k.addEventListener('click',function(){
-      var nx=z.nextElementSibling;
-      if(nx && nx.classList.contains('video-rahmen')){nx.parentNode.removeChild(nx);k.textContent='Ansehen';hoehe();return;}
-      var r=document.createElement('div'); r.className='video-rahmen';
-      var f=document.createElement('iframe'); f.src='https://player.vimeo.com/video/'+w.vimeo+'?dnt=1&autoplay=1';
-      f.allow='autoplay; fullscreen; picture-in-picture'; f.allowFullscreen=true; f.title=w.titel||'Aufzeichnung';
-      r.appendChild(f); z.parentNode.insertBefore(r,z.nextSibling); k.textContent='Schließen'; hoehe();
-    });
-    z.appendChild(b); z.appendChild(s); z.appendChild(k); return z;
+    var kapitel=Array.isArray(w.kapitel)?w.kapitel.filter(function(c){return c&&typeof c.sek==='number'&&c.titel;}):[];
+    var hatInhalt=!!(w.text||kapitel.length);
+    var kn=document.createElement('div'); kn.className='knoepfe';
+    var ki=hatInhalt?knopf('inhalt-knopf',kapitel.length?'Inhalt':'Beschreibung'):null;
+    if(ki){ki.setAttribute('aria-expanded','false');kn.appendChild(ki);}
+    var k=knopf('ansehen','Ansehen'); kn.appendChild(k);
+    var panel=null, frame=null, sprungKnoepfe=[];
+
+    function oeffne(){
+      if(panel)return panel;
+      panel=document.createElement('div'); panel.className='panel';
+      if(w.text){var p=document.createElement('p'); p.className='panel-text'; p.textContent=w.text; panel.appendChild(p);}
+      if(kapitel.length){
+        var t=document.createElement('div'); t.className='kap-titel'; t.textContent='Inhaltsverzeichnis'; panel.appendChild(t);
+        var ul=document.createElement('ul'); ul.className='kapitel';
+        kapitel.forEach(function(c){
+          var li=document.createElement('li'), sb=knopf('','');
+          var zt=document.createElement('span'); zt.className='zeit'; zt.textContent=c.zeit;
+          var tt=document.createElement('span'); tt.textContent=c.titel;
+          sb.appendChild(zt); sb.appendChild(tt); sb.title='Video ab '+c.zeit+' abspielen'; sb.sek=c.sek;
+          sb.addEventListener('click',function(){video(c.sek);});
+          li.appendChild(sb); ul.appendChild(li); sprungKnoepfe.push(sb);
+        });
+        panel.appendChild(ul);
+      }
+      z.parentNode.insertBefore(panel,z.nextSibling);
+      if(ki)ki.setAttribute('aria-expanded','true');
+      return panel;
+    }
+    function schliesse(){
+      if(panel)panel.parentNode.removeChild(panel);
+      panel=null; frame=null; sprungKnoepfe=[]; k.textContent='Ansehen';
+      if(ki)ki.setAttribute('aria-expanded','false'); hoehe();
+    }
+    function markiere(sek){
+      var aktiv=null; sprungKnoepfe.forEach(function(sb){if(sb.sek<=sek+0.5)aktiv=sb;});
+      sprungKnoepfe.forEach(function(sb){sb.classList.toggle('aktiv',sb===aktiv);});
+    }
+    function video(sek){
+      oeffne();
+      if(!frame){
+        var r=document.createElement('div'); r.className='video-rahmen';
+        frame=document.createElement('iframe');
+        frame.src=VIMEO+'/video/'+w.vimeo+'?dnt=1&autoplay=1'+(sek?'#t='+Math.floor(sek)+'s':'');
+        frame.allow='autoplay; fullscreen; picture-in-picture'; frame.allowFullscreen=true; frame.title=w.titel||'Aufzeichnung';
+        frame.markiere=markiere;
+        r.appendChild(frame); panel.insertBefore(r,panel.firstChild); k.textContent='Schließen';
+      } else if(typeof sek==='number'){
+        vimeo(frame,'setCurrentTime',sek); vimeo(frame,'play');
+      }
+      if(typeof sek==='number')markiere(sek);
+      hoehe();
+      try{frame.parentNode.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}
+    }
+    k.addEventListener('click',function(){if(frame)schliesse();else video(null);});
+    if(ki)ki.addEventListener('click',function(){if(panel)schliesse();else{oeffne();hoehe();}});
+    z.appendChild(b); z.appendChild(s); z.appendChild(kn); return z;
   }
 
   function fuelle(name,liste){
@@ -156,6 +238,7 @@ p{color:var(--muted)}
     else if(d.typ==='fehler'){fertig=true;document.getElementById('status').textContent='Dein Zugang konnte gerade nicht geprüft werden. Bitte lade die Seite neu.';}
   });
   if(window.ResizeObserver)new ResizeObserver(hoehe).observe(document.body);
+  window.addEventListener('load',hoehe);
   an({typ:'bereit'});
   setTimeout(function(){if(!fertig){document.getElementById('status').textContent='Keine Verbindung zum Mitgliederbereich. Diese Seite funktioniert nur eingeloggt auf kaspareit-trading.com.';}},7000);
 })();
