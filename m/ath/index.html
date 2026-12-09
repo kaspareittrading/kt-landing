@@ -189,9 +189,9 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
     <div class="grid-4">
       <div class="karte reveal nur-premium"><div class="nr">01</div><h3>Premium</h3><p>All Time High ist in Premium enthalten, ohne Aufpreis. Die App prüft deine Mitgliedschaft beim Anmelden.</p></div>
       <div class="karte reveal nur-ath versteckt"><div class="nr">01</div><h3>Dein Abo</h3><p>Dein All-Time-High-Abo ist dein Zugang. Die App prüft ihn bei jeder Anmeldung.</p></div>
-      <div class="karte reveal"><div class="nr">02</div><h3>Konto bei IB</h3><p>Ein Konto bei Interactive Brokers, direkt oder über einen Broker, der dessen Technik nutzt. Zum Start reicht das Paper-Konto.</p></div>
+      <div class="karte reveal"><div class="nr">02</div><h3>Konto bei IB</h3><p>Nur für den automatischen Handel, Live oder Paper. Screener, Backtester und Aktien-Check laufen ohne IB-Konto. Das Konto geht direkt bei Interactive Brokers oder über einen Broker, der dessen Technik nutzt. Zum Start reicht das Paper-Konto.</p></div>
       <div class="karte reveal"><div class="nr">03</div><h3>Windows</h3><p>Ein 64-Bit-Windows-PC. Für den Dauerbetrieb ein Windows-Server, der rund um die Uhr läuft.</p></div>
-      <div class="karte reveal"><div class="nr">04</div><h3>IB Gateway</h3><p>Das kostenlose Verbindungsprogramm von Interactive Brokers. Für Echtgeld zusätzlich ein Abo für Echtzeit-Kurse bei IB.</p></div>
+      <div class="karte reveal"><div class="nr">04</div><h3>IB Gateway</h3><p>Nur für den automatischen Handel: das kostenlose Verbindungsprogramm von Interactive Brokers. Für Echtgeld zusätzlich ein Abo für Echtzeit-Kurse bei IB.</p></div>
     </div>
   </div>
 </section>
@@ -219,7 +219,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
       </div></div>
       <div class="schritt reveal"><div class="punkt">3</div><div>
         <h3>IB Gateway einrichten</h3>
-        <p>Im Gateway mit „IB API“ anmelden. Dann diese Einstellungen setzen:</p>
+        <p>Nutzt du nur Screener, Backtester und Aktien-Check? Dann überspring diesen Schritt. Im Gateway mit „IB API“ anmelden. Dann diese Einstellungen setzen:</p>
         <div class="einst">
           <div><b>Configure &gt; Settings &gt; API &gt; Settings</b><span>Socket-Port <code>4002</code> für das Paper-Konto, <code>4001</code> für Echtgeld</span></div>
           <div><b>Trusted IPs</b><span><code>127.0.0.1</code> eintragen</span></div>
@@ -281,7 +281,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
         <div>
           <div class="nr">2</div>
           <h4>IB Gateway vorbereiten</h4>
-          <p>Nimm die Offline-Version des IB Gateway. Leg dir bei Interactive Brokers am besten einen zweiten Benutzer nur für das Gateway an: Meldest du dich mit demselben Benutzer gleichzeitig auf der Webseite oder in der Handy-App an, fliegt das Gateway raus.</p>
+          <p>Lade dir das IB Gateway kostenlos direkt bei Interactive Brokers herunter: <a href="https://www.interactivebrokers.com/en/trading/ibgateway-latest.php?p=stable" target="_blank" rel="noopener" style="color:var(--gold)">IB Gateway herunterladen</a>. Wähle dort „Stable“ und dann Windows, starte die Datei und klick die Installation einmal durch. Leg dir bei Interactive Brokers am besten einen zweiten Benutzer nur für das Gateway an: Meldest du dich mit demselben Benutzer gleichzeitig auf der Webseite oder in der Handy-App an, fliegt das Gateway raus.</p>
           <p>Im Gateway unter Configure, Settings, API (auf Deutsch: Konfigurieren, Einstellungen, API, Einstellungen) trägst du den Socket-Port ein (<code>4002</code> Paper, <code>4001</code> Echtgeld), bei Trusted IPs <code>127.0.0.1</code>, und das Häkchen bei Read-Only API (deutsch: Schreibgeschützte API) nimmst du raus. Gegen die nächtliche Abmeldung durch IB gibt es im Discord im Kanal All Time High das IBC-Paket. Sonntags verlangt IB trotzdem eine neue Anmeldung mit Bestätigung am Handy.</p>
           <div class="platz video-platz" data-video="ath01-gateway"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D8AE5E" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="#D8AE5E" stroke="none"/></svg><span><b>Video folgt.</b> Erklärvideo Teil 1: Einrichtung</span></div>
         </div>
