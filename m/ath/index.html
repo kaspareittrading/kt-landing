@@ -165,29 +165,70 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
   .einst b{min-width:0}
   section{padding:64px 0}
 }
-.ath-menue{position:sticky;top:0;z-index:50;background:rgba(10,15,16,.94);border-bottom:1px solid var(--goldline);backdrop-filter:blur(8px)}
-.ath-menue .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding-top:12px;padding-bottom:12px}
-.ath-menue b{color:var(--gold);letter-spacing:.12em;font-size:13px;text-transform:uppercase;margin-right:auto}
-.ath-menue a{color:var(--ink);text-decoration:none;font-size:14px}
-.ath-menue a:hover{color:var(--gold)}
-.ath-menue.versteckt,.ath-menue .versteckt{display:none}
+/* Sprungmenue (12.12.2026, Auftrag Alex ueber den Vorstand): klebt oben, springt auf derselben Seite; am Handy aufklappbar */
+.sprung{position:sticky;top:0;z-index:40;background:rgba(10,15,16,.94);border-bottom:1px solid var(--goldline);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sprung .sprung-zeile{max-width:1240px;display:flex;align-items:center;gap:22px;min-height:54px}
+.sprung-marke{flex:0 0 auto;color:var(--gold);letter-spacing:.14em;font-size:12.5px;font-weight:600;text-transform:uppercase;text-decoration:none}
+.sprung-liste{display:flex;align-items:center;gap:2px;overflow:hidden;flex:1 1 auto}
+.sprung-liste a{flex:0 0 auto;white-space:nowrap;color:var(--muted);text-decoration:none;font-size:13.5px;padding:7px 11px;border-radius:20px;transition:color .2s,background .2s}
+.sprung-liste a:hover{color:var(--ink);background:rgba(216,174,94,.08)}
+.sprung-liste a.aktiv{color:var(--gold);background:rgba(216,174,94,.1)}
+.sprung-extra{display:flex;flex:0 0 auto;gap:2px;margin-left:8px;padding-left:10px;border-left:1px solid var(--line)}
+.sprung-extra a{color:var(--ink)}
+.sprung-auf{display:none;margin-left:auto;font:inherit;font-size:13.5px;font-weight:600;letter-spacing:.04em;color:var(--ink);background:none;border:1px solid var(--goldline);border-radius:20px;padding:7px 16px;cursor:pointer}
+.sprung-auf span{display:inline-block;color:var(--gold);transition:transform .2s;margin-left:4px}
+.sprung-auf[aria-expanded="true"] span{transform:rotate(180deg)}
+section,#zugang,.anl-teil{scroll-margin-top:72px}
+.nach-oben{visibility:hidden;position:fixed;right:20px;bottom:96px;z-index:45;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:30px;border:1px solid var(--gold);background:rgba(10,15,16,.92);color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s,color .2s}
+.nach-oben.da{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+.nach-oben:hover{background:var(--gold);color:#1a1205}
+/* Aufklappmenue: am Handy und immer, wenn die Punkte nicht in eine Zeile passen (Klasse „eng“ setzt das Skript) */
+.sprung.eng .sprung-zeile{min-height:52px}
+.sprung.eng .sprung-auf{display:inline-block}
+.sprung.eng .sprung-liste{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 14px;background:#0a0f10;border-bottom:1px solid var(--goldline);max-height:calc(100vh - 60px);overflow-y:auto}
+.sprung.eng .sprung-liste.offen{display:flex}
+.sprung.eng .sprung-liste a{font-size:16px;padding:12px 8px;border-radius:0;border-bottom:1px solid var(--line)}
+.sprung.eng .sprung-extra{flex-direction:column;margin:8px 0 0;padding:0;border:0;border-top:1px solid var(--goldline)}
+.sprung.eng .sprung-liste{overscroll-behavior:contain}
+@media(max-width:900px){.sprung-auf{display:inline-block}.sprung-liste{display:none}.sprung-liste.offen{display:flex}}
+@media(min-width:901px){.sprung.eng .sprung-liste{left:auto;width:340px;border-left:1px solid var(--goldline);border-radius:0 0 0 14px}}
+@media(max-width:900px){
+  .nach-oben{right:14px;bottom:84px;padding:12px 14px}
+  .nach-oben b{display:none}
+}
 </style>
 </head>
 <body>
 
-<!-- ATH-MENUE (nur reine ATH-Kunden, Entscheidung Alex 26.11.2026): eigenes Menue ohne CFD-Punkte -->
-<nav class="ath-menue nur-ath versteckt" aria-label="All Time High">
-  <div class="wrap">
-    <b>All Time High</b>
-    <a href="#zugang">Mein Zugang</a>
-    <a href="#einrichtung">Einrichtung</a>
-    <a href="#anleitung">Anleitung</a>
-    <a href="https://www.kaspareit-trading.com/hall-of-fame" target="_top" class="versteckt" id="athMenueHof">Hall of Fame</a>
-    <a href="https://www.kaspareit-trading.com/aktienwebinare" target="_top" class="versteckt" id="athMenueWebinare">Aktien-Webinare</a>
-    <a href="#hilfe" id="athMenueHilfe">Hilfe</a>
-    <a href="https://www.kaspareit-trading.com/logout" target="_top">Abmelden</a>
+<!-- SPRUNGMENUE (12.12.2026, Auftrag Alex ueber den Vorstand: „Das muss alles oben als Menue anklickbar sein … wieder einen Knopf, wie man ganz nach oben kommt“).
+     Fuer alle Mitglieder. Ein Punkt erscheint nur, wenn sein Abschnitt sichtbar ist (abgleichen() im Skript unten).
+     Rechts der Teil fuer reine ATH-Kunden (Entscheidung Alex 26.11.2026, ohne CFD-Punkte): Hall of Fame, Aktien-Webinare, Abmelden. -->
+<div id="oben"></div>
+<nav class="sprung" id="sprung" aria-label="Inhalt dieser Seite">
+  <div class="wrap sprung-zeile">
+    <a class="sprung-marke" href="#oben" title="Nach oben zu deinem Zugang">All Time High</a>
+    <button type="button" class="sprung-auf" id="sprungAuf" aria-expanded="false" aria-controls="sprungListe">Menü<span aria-hidden="true">▾</span></button>
+    <div class="sprung-liste" id="sprungListe">
+      <a href="#brauchst">Das brauchst du</a>
+      <a href="#einrichtung">Einrichtung</a>
+      <a href="#anleitung">Anleitung</a>
+      <a href="#ib-startklar">IB startklar</a>
+      <a href="#strategien">Strategien</a>
+      <a href="#neu">Updates</a>
+      <a href="#einblick">Einblick</a>
+      <a href="#webinarBlock" data-ausser="athMenueWebinare">Webinare</a>
+      <a href="#hilfe">Hilfe</a>
+      <a href="#abo">Abo</a>
+      <a href="#tradingview">TradingView</a>
+      <span class="sprung-extra nur-ath versteckt">
+        <a href="https://www.kaspareit-trading.com/hall-of-fame" target="_top" class="versteckt" id="athMenueHof">Hall of Fame</a>
+        <a href="https://www.kaspareit-trading.com/aktienwebinare" target="_top" class="versteckt" id="athMenueWebinare">Aktien-Webinare</a>
+        <a href="https://www.kaspareit-trading.com/logout" target="_top">Abmelden</a>
+      </span>
+    </div>
   </div>
 </nav>
+<a href="#oben" class="nach-oben" id="nachOben" aria-label="Nach oben zum Menü" tabindex="-1"><span aria-hidden="true">↑</span><b>Nach oben</b></a>
 
 <!-- HERO -->
 <header class="hero">
@@ -213,7 +254,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 </header>
 
 <!-- VORAUSSETZUNGEN -->
-<section>
+<section id="brauchst">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Bevor es losgeht</div>
@@ -659,7 +700,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 </div>
 
 <!-- BOTS + SCHUTZ -->
-<section>
+<section id="strategien">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Die Strategien</div>
@@ -710,7 +751,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 <hr class="trenner">
 
 <!-- GALERIE -->
-<section>
+<section id="einblick">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Einblick</div>
@@ -771,7 +812,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 </section>
 
 <!-- ABO (nur reine ATH-Kunden) -->
-<section class="nur-ath versteckt">
+<section class="nur-ath versteckt" id="abo">
   <div class="wrap">
     <div class="sec-head reveal" style="margin-bottom:0">
       <div class="kicker">Dein Abo</div>
@@ -783,7 +824,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 </section>
 
 <!-- TRADINGVIEW (optional, nur Premium) -->
-<section class="tv nur-premium">
+<section class="tv nur-premium" id="tradingview">
   <div class="wrap">
     <div class="sec-head reveal" style="margin-bottom:0">
       <div class="kicker">Alternative</div>
@@ -815,6 +856,51 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
   var g=document.getElementById('gross'), gi=g.querySelector('img');
   document.querySelectorAll('[data-gross]').forEach(function(f){f.addEventListener('click',function(){gi.src=f.getAttribute('data-gross');gi.alt=f.querySelector('img').alt;g.classList.add('auf');});});
   g.addEventListener('click',function(){g.classList.remove('auf');});
+})();
+
+/* Sprungmenue und Knopf „Nach oben“ (12.12.2026). Punkte ohne sichtbaren Abschnitt blendet abgleichen() aus;
+   zeige() ruft es nach jeder Lieferung von Wix erneut auf. data-ausser: Punkt entfaellt, wenn der genannte Menuepunkt sichtbar ist. */
+(function(){
+  var nav=document.getElementById('sprung'), liste=document.getElementById('sprungListe'), auf=document.getElementById('sprungAuf'), oben=document.getElementById('nachOben');
+  var punkte=[].slice.call(liste.querySelectorAll('a[href^="#"]')), aktiv=null, wartet=false;
+  function sichtbar(el){return !!el && !el.closest('.versteckt');}
+  function ziel(a){return document.getElementById(a.getAttribute('href').slice(1));}
+  /* Passen alle Punkte in eine Zeile? Sonst Aufklappmenue wie am Handy, damit nie ein Punkt abgeschnitten ist. */
+  function passen(){
+    var eng;
+    if(window.innerWidth<=900)eng=true;
+    else{nav.classList.remove('eng');eng=liste.scrollWidth>liste.clientWidth+1;}
+    nav.classList.toggle('eng',eng);
+    if(!eng)zu();
+  }
+  function abgleichen(){
+    punkte.forEach(function(a){var aus=a.getAttribute('data-ausser');a.classList.toggle('versteckt',!sichtbar(ziel(a))||(!!aus&&sichtbar(document.getElementById(aus))));});
+    passen(); lage();
+  }
+  function zu(){liste.classList.remove('offen');auf.setAttribute('aria-expanded','false');}
+  auf.addEventListener('click',function(){var o=liste.classList.toggle('offen');auf.setAttribute('aria-expanded',o?'true':'false');});
+  liste.addEventListener('click',function(e){if(e.target.closest('a'))zu();});
+  document.addEventListener('click',function(e){if(!e.target.closest('#sprung'))zu();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&liste.classList.contains('offen')){zu();auf.focus();}});
+  nav.addEventListener('focusout',function(e){if(!nav.contains(e.relatedTarget))zu();});
+  /* Spruenge ohne neuen Eintrag im Browserverlauf, sonst braucht die Zurueck-Taste viele Klicks bis zur Wix-Seite */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.hasAttribute('data-ktchat-frage'))return;var id=a.getAttribute('href').slice(1),z=id==='oben'?null:document.getElementById(id);if(id!=='oben'&&!z)return;e.preventDefault();zu();if(z)z.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});});
+  function lage(){
+    wartet=false;
+    var y=window.pageYOffset||document.documentElement.scrollTop, grenze=window.innerHeight*.35, neu=null;
+    oben.classList.toggle('da',y>700); oben.tabIndex=y>700?0:-1;
+    punkte.forEach(function(a){if(a.classList.contains('versteckt'))return;var z=ziel(a);if(z&&z.getBoundingClientRect().top<=grenze)neu=a;});
+    if(neu===aktiv)return;
+    if(aktiv)aktiv.classList.remove('aktiv');
+    aktiv=neu;
+    if(aktiv)aktiv.classList.add('aktiv');
+  }
+  window.addEventListener('scroll',function(){if(!wartet){wartet=true;requestAnimationFrame(lage);}},{passive:true});
+  window.addEventListener('resize',function(){passen();lage();});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(passen);
+  oben.addEventListener('click',function(e){e.preventDefault();zu();window.scrollTo({top:0,behavior:'smooth'});});
+  window.sprungAbgleichen=abgleichen;
+  abgleichen();
 })();
 
 /* Verbindung zu Wix (Weg B): Links und Freischaltung kommen nur nach Login und Rollenprüfung von Wix. */
@@ -870,6 +956,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
       knopf.appendChild(link('https://start.kaspareit-trading.com/angebot/#preise','Pakete ansehen','btn-ghost',false));
       knopf.appendChild(link('https://www.alltime-high.com/','All Time High einzeln','btn-ghost',false));
     }
+    if(window.sprungAbgleichen)window.sprungAbgleichen();
     hoehe();
   }
   window.addEventListener('message',function(e){
