@@ -123,6 +123,39 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 .video-platz{margin-top:16px}
 @media(max-width:900px){.anl{grid-template-columns:1fr;gap:18px}.anl h4{font-size:18px}}
 
+/* Interactive Brokers startklar machen (08.12.2026): Text liefert Wix nach Rollenprüfung, hier nur der leere Platz */
+.ib-einl{max-width:760px;margin-bottom:30px}
+.ib-einl p,.ib-einl ul{margin-bottom:12px}
+#ibInhalt li{color:var(--muted);font-size:15.5px;margin:0 0 8px 20px}
+#ibInhalt li ul{margin-top:8px}
+#ibInhalt b{color:var(--ink);font-weight:600}
+#ibInhalt a{color:var(--gold)}
+.ib-teil{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:12px}
+.ib-teil[open]{border-color:var(--goldline)}
+.ib-teil summary{display:flex;align-items:center;gap:16px;padding:16px 20px;cursor:pointer;list-style:none;font-size:17px;font-weight:500}
+.ib-teil summary::-webkit-details-marker{display:none}
+.ib-teil summary:after{content:"+";margin-left:auto;color:var(--gold);font-size:20px}
+.ib-teil[open] summary:after{content:"−"}
+.ib-nr{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--goldline);color:var(--gold);font-weight:600;font-size:14px}
+.ib-innen{padding:4px 20px 20px 70px;max-width:900px}
+.ib-innen p{font-size:15.5px;margin-bottom:12px}
+.ib-innen ol,.ib-innen ul{margin-bottom:14px}
+.ib-innen h4{font-size:17px;font-weight:500;margin:22px 0 10px}
+.ib-innen table{width:100%;border-collapse:collapse;margin:6px 0 18px;font-size:14.5px}
+.ib-innen th{text-align:left;font-weight:600;color:var(--ink);padding:8px 14px 8px 0;border-bottom:1px solid var(--goldline)}
+.ib-innen td{color:var(--muted);padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ib-innen td:first-child{color:var(--ink)}
+#ibInhalt .haken li{list-style:none;margin-left:0;padding-left:30px;position:relative}
+#ibInhalt .haken li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border:1px solid var(--gold);border-radius:4px}
+@media(max-width:700px){
+  .ib-innen{padding:0 16px 16px}
+  .ib-innen thead{display:none}
+  .ib-innen table,.ib-innen tbody,.ib-innen tr,.ib-innen td{display:block}
+  .ib-innen tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .ib-innen td{border:0;padding:2px 0}
+  .ib-innen td:not(:first-child):before{content:attr(data-k) ": ";color:var(--dim)}
+}
+
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .reveal.da{opacity:1;transform:none}
 @media(max-width:900px){
@@ -207,6 +240,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
       <p>Einmal sauber eingerichtet, läuft der Rest von allein. Updates installierst du selbst per Klick, vorher zeigt dir die App, was sich am Handel deiner laufenden Pläne ändert.</p>
       <p style="margin-top:14px">Hängst du irgendwo? <a href="#chat" data-ktchat-frage="Ich hänge bei der Einrichtung von All Time High: " style="color:var(--gold)">Frag unseren ATH-Assistenten</a>, er kennt jeden Schritt.</p>
       <p style="margin-top:14px">Lieber mit Bildern? <a href="#anleitung" style="color:var(--gold)">Zur Anleitung Schritt für Schritt</a>.</p>
+      <p class="ib-verweis versteckt" style="margin-top:14px">Dein Konto bei Interactive Brokers ist eröffnet? <a href="#ib-startklar" style="color:var(--gold)">So machst du es startklar</a>.</p>
     </div>
     <div class="schritte">
       <div class="schritt reveal"><div class="punkt">1</div><div>
@@ -258,6 +292,7 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
       <a href="#anl-plan">Erster Handelsplan</a>
       <a href="#anl-alltag">Im Alltag</a>
       <a href="#anl-finden">Aktien finden und testen</a>
+      <a href="#ib-startklar" class="ib-verweis versteckt">Interactive Brokers startklar machen</a>
     </nav>
 
     <!-- Teil A: Einrichten (Video Teil 1) -->
@@ -605,6 +640,24 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
 
 <hr class="trenner">
 
+<!-- INTERACTIVE BROKERS STARTKLAR MACHEN (08.12.2026, Auftrag Alex über Aktien backtester): nur für Mitglieder.
+     Diese Hülle liegt öffentlich, deshalb steht hier KEIN Text. Ihn liefert Wix nach Rollenprüfung (backend/ibAnleitung.js,
+     gebaut mit scripts\ib-anleitung-bauen.py aus outputs\ib-anleitung\anleitung.md). Ohne Lieferung bleibt alles ausgeblendet. -->
+<div id="ibBlock" class="versteckt">
+<section id="ib-startklar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Dein Konto</div>
+      <h2 id="ibTitel"></h2>
+      <p id="ibStand"></p>
+    </div>
+    <div id="ibInhalt"></div>
+  </div>
+</section>
+
+<hr class="trenner">
+</div>
+
 <!-- BOTS + SCHUTZ -->
 <section>
   <div class="wrap">
@@ -802,6 +855,15 @@ code{font-family:Consolas,monospace;font-size:13.5px;color:var(--gold);backgroun
     var webFrei=Array.isArray(d.webinare);
     document.getElementById('webinarBlock').classList.toggle('versteckt',!webFrei);
     var webMenue=document.getElementById('athMenueWebinare'); if(webMenue) webMenue.classList.toggle('versteckt',!(nurAth && webFrei));
+    /* Interactive Brokers startklar machen (08.12.2026): Text und Verweise nur, wenn Wix sie nach Rollenprüfung liefert */
+    var ib=d.ibAnleitung, ibFrei=!!(ib && ib.html);
+    if(ibFrei){
+      document.getElementById('ibTitel').textContent=ib.titel;
+      document.getElementById('ibStand').textContent='Stand: '+ib.stand;
+      document.getElementById('ibInhalt').innerHTML=ib.html;
+    }
+    document.getElementById('ibBlock').classList.toggle('versteckt',!ibFrei);
+    document.querySelectorAll('.ib-verweis').forEach(function(e){e.classList.toggle('versteckt',!ibFrei);});
     if(!(nurAth||d.stufe==='premium')){
       lampe.className='lampe gold';
       text.innerHTML='All Time High ist in <span class="hg">Premium</span> ohne Aufpreis enthalten oder einzeln als Abo erhältlich. Mit deinem aktuellen Paket ist die App noch nicht freigeschaltet.';

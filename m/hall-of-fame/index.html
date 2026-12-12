@@ -106,6 +106,7 @@ p{color:var(--muted)}
 .voraus .titel{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
 .voraus p{font-size:15.5px;color:var(--ink)}
 .voraus p+p{margin-top:10px;color:var(--muted);font-size:14.5px}
+.tag-to{display:inline-block;font-size:11px;letter-spacing:.06em;font-weight:600;color:var(--muted);border:1px dashed rgba(200,205,210,.45);border-radius:20px;padding:1px 9px;white-space:nowrap;vertical-align:2px}
 .tag-sp{display:inline-block;font-size:11px;letter-spacing:.06em;font-weight:600;color:var(--teal);border:1px solid rgba(64,198,204,.35);border-radius:20px;padding:1px 9px;white-space:nowrap;vertical-align:2px}
 
 /* Legende */
@@ -168,7 +169,7 @@ p{color:var(--muted)}
 .fig.ziel,.fig.keine{color:transparent}
 .name .t{min-width:0}
 .name b{display:block;font-size:17px;font-weight:500;color:var(--ink)}
-.name small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--dim);line-height:1.4}
+.name small{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--dim);line-height:1.4}
 .label{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;padding:3px 11px;border-radius:20px;justify-self:start}
 .label.gruen{color:var(--green);background:rgba(51,196,111,.12);border:1px solid rgba(51,196,111,.35)}
 .label.gelb{color:var(--yellow);background:rgba(227,196,84,.12);border:1px solid rgba(227,196,84,.45)}
@@ -202,6 +203,10 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
 .kern{border-color:var(--gold);background:linear-gradient(160deg,rgba(216,174,94,.10),rgba(255,255,255,.015))}
 .kern .kt{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
 .kern a{color:var(--gold)}
+.hb-karte{display:none}
+.fr-liste{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fr-liste .btn{width:100%;justify-content:space-between;padding:10px 14px;font-size:14px}
+.breit .rtab{margin-top:20px}
 .durch{padding:70px 0 20px;border-top:1px solid var(--line)}
 .durch h2{font-size:clamp(28px,4vw,40px);font-weight:300;margin-bottom:10px}
 .durch .einl{max-width:760px;color:var(--muted);font-size:15.5px}
@@ -217,6 +222,7 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
 .grund p{font-size:13.5px;color:var(--muted)}
 .grund .n{font-size:12.5px;color:var(--dim);margin-top:6px}
 .rgruppe summary{align-items:flex-start}
+.eintrag .name small.fzb{color:var(--gold);margin-top:3px}
 .rgruppe summary .gt{display:flex;flex-direction:column;gap:2px}
 .rgruppe summary .gt small{font-size:13px;color:var(--dim)}
 .rgruppe .ginnen{padding:0 18px 18px}
@@ -245,6 +251,7 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
 @media(max-width:700px){
   .gruende{grid-template-columns:1fr}
   .rtab thead{display:none}
+  .hb-karte{display:block;margin-top:6px;color:var(--hell);font-size:12.5px;font-weight:600}
   .rtab,.rtab tbody,.rtab tr,.rtab td{display:block;width:100%}
   .rtab tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:rgba(0,0,0,.18)}
   .rtab td{border:0;padding:3px 0}
@@ -296,6 +303,7 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
   var DATEN=/*DATEN*/null;
   var liste=null;
   var nf1=new Intl.NumberFormat('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
+  var nf2=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
   var nf3=new Intl.NumberFormat('de-DE',{minimumFractionDigits:3,maximumFractionDigits:3});
   var nf0=new Intl.NumberFormat('de-DE');
   var STANDARD={platz:1,pa:-1,calmar:-1,rendite:-1,rueckgang:1};
@@ -319,10 +327,12 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
     zu(0);
     return out;
   }
-  function figurText(f){
-    if(f.stand==='bestaetigt')return f.name+', bestätigt';
+  function figurText(f,breit){
+    /* Gruppe „Nur im breiten Markt“: Pflichtzusatz je Karte (Rechtsabteilung 09.12.2026) */
+    if(breit)return f.name+' (Backtest, '+(f.stand==='bestaetigt'?'Grün':'Gelb')+(f.stand==='karenz'?', mit Karenz':'')+', nur breiter Markt)';
+    if(f.stand==='bestaetigt')return f.name+' (Backtest, Grün)';
     if(f.stand==='profil')return 'Profil '+f.name+' erfüllt, nicht alle Prüfungen streng bestanden';
-    if(f.stand==='karenz')return 'Profil '+f.name+' mit Toleranz erfüllt';
+    if(f.stand==='karenz')return 'Profil '+f.name+' mit Karenz erfüllt';
     if(f.stand==='ziel')return 'Zielprofil '+f.name+', nicht bestätigt';
     return 'keine Figur, kein Profil erfüllt';
   }
@@ -331,18 +341,18 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
   function baue(e,i){
     var a=document.createElement('article');
     a.className='eintrag';a.dataset.idx=i;
-    var id='d'+e.platz, f=e.figur||{};
-    var mitFigur=(f.stand==='bestaetigt'||f.stand==='profil'||f.stand==='karenz');
+    var id='d'+(e.gruppe==='breit'?'b':'')+e.platz, f=e.figur||{};
+    var mitFigur=(f.stand==='bestaetigt'||f.stand==='profil'||f.stand==='karenz'), breit=e.gruppe==='breit';
     var zeichen=mitFigur?f.zeichen+'︎':'';
     var bl=Object.keys(e.einstellungen||{}).map(function(k){return '<div class="block"><h4>'+esc(k)+'</h4>'+md(e.einstellungen[k])+'</div>';}).join('');
     var dl=sichererLink(e.zip)?'<a class="btn btn-gold" href="'+esc(e.zip)+'" download>Vorlage herunterladen <small>ZIP, '+esc(e.zipGroesse)+'</small></a>':(e.datei?'<button type="button" class="btn btn-gold" data-datei="'+esc(e.datei)+'">Vorlage herunterladen <small>ZIP, '+esc(e.zipGroesse)+'</small></button>':'<span class="bt-hinweis">Download nach Anmeldung</span>');
     a.innerHTML=
       '<button class="kopf" aria-expanded="false" aria-controls="'+id+'">'+
-        '<span class="platz">'+e.platz+'</span>'+
-        '<span class="name"><span class="fig '+esc(f.stand||'keine')+'" title="'+(mitFigur?esc(figurText(f)):'')+'" aria-hidden="true">'+zeichen+'</span>'+
-          '<span class="t"><b>'+esc(e.name)+(e.spezial?' <span class="tag-sp">Kaspareit Spezial</span>':'')+(e.invest>100?' <span class="tag-iv" title="Kein Hebel: nur Obergrenze, investiert wird höchstens das vorhandene Kapital">Obergrenze '+e.invest+' %, kein Hebel</span>':'')+'</b><small>'+esc(e.beschreibung)+'</small></span></span>'+
+        '<span class="platz">'+(breit?'':e.platz)+'</span>'+
+        '<span class="name"><span class="fig '+esc(f.stand||'keine')+'" title="'+(mitFigur?esc(figurText(f,breit)):'')+'" aria-hidden="true">'+zeichen+'</span>'+
+          '<span class="t"><b>'+esc(e.name)+(e.spezial?' <span class="tag-sp">Kaspareit Spezial</span>':'')+(f.stand==='karenz'?' <span class="tag-to">Figur mit Karenz</span>':'')+(e.invest>100?' <span class="tag-iv" title="Kein Hebel: nur Obergrenze, investiert wird höchstens das vorhandene Kapital">Obergrenze '+e.invest+' %, kein Hebel</span>':'')+'</b><small>'+esc(e.beschreibung)+'</small>'+(breit&&mitFigur?'<small class="fzb">Figur: '+esc(figurText(f,true))+'</small>':'')+'</span></span>'+
         '<span class="label '+(e.bewertung==='Grün'?'gruen':'gelb')+'">'+esc(e.bewertung)+'</span>'+
-        '<span class="zahlen-m"><span class="hb">Hypothetischer Backtest 2010 bis 16.10.2026</span>'+
+        '<span class="zahlen-m"><span class="hb">Hypothetischer Backtest '+esc(e.zeitraum)+'</span>'+
           '<span class="zahl" data-k="pa"><span class="m">Pro Jahr</span>'+nf1.format(e.pa)+' %</span>'+
           '<span class="zahl" data-k="rueckgang"><span class="m">Rückgang</span>'+nf1.format(e.rueckgang)+' %</span>'+
           '<span class="zahl" data-k="calmar"><span class="m">Calmar</span>'+nf3.format(e.calmar)+'</span>'+
@@ -351,12 +361,13 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
         '<span class="pfeil" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+
       '</button>'+
       '<div class="detail" id="'+id+'" hidden>'+
-        '<div class="statuszeile">'+(mitFigur?'<span>Figur: <b>'+esc(figurText(f))+'</b></span>':'')+'<span>Trades: <b>'+nf0.format(e.trades)+'</b></span><span>Zeitraum: <b>'+esc(e.zeitraum)+'</b>, hypothetischer Backtest</span></div>'+
+        '<div class="statuszeile">'+(mitFigur?'<span>Figur: <b>'+esc(figurText(f,breit))+'</b></span>':'')+'<span>Trades: <b>'+nf0.format(e.trades)+'</b></span>'+(e.varianten?'<span>Geprüfte Varianten: <b>'+e.varianten+'</b></span>':'')+'<span>Zeitraum: <b>'+esc(e.zeitraum)+'</b>, hypothetischer Backtest</span>'+
+          (e.mittelPa?'<span>Mittel über alle Listentage: <b>'+nf2.format(e.mittelPa)+' %</b> pro Jahr, <b>'+nf2.format(e.mittelRueckgang)+' %</b> Rückgang. Daraus folgt die Figur.</span>':'')+'</div>'+
         '<div class="bloecke">'+bl+'</div>'+
         (e.hinweis?'<p class="vhinweis"><b class="hg">Hinweis:</b> '+esc(e.hinweis)+'.</p>':'')+
         (e.zusatz?'<p class="vhinweis">'+esc(e.zusatz)+'</p>':'')+
         (e.invest>100?'<p class="vhinweis"><b class="hg">Investitionsgrad '+e.invest+' %:</b> Obergrenze, kein Hebel. Ohne „Hebel zulassen“ investiert die Plattform höchstens das vorhandene Kapital; es wurde ohne Kredit gerechnet.</p>':'')+
-        '<div class="laden"><div><h4>So lädst du die Vorlage</h4>'+md(e.laden)+'<p class="vs">'+esc(e.voraussetzung)+'</p></div><div>'+dl+'</div></div>'+
+        '<div class="laden"><div><h4>So lädst du die Vorlage</h4>'+md(e.laden)+'<p class="vs">'+esc(e.voraussetzung)+'</p><p class="vs">Die Datei sitzung.json enthält die Listen, die Trades und die am Ende offenen Titel dieses Backtests bis Ende Oktober 2026. Das ist ein Rückblick, kein Vorschlag zum Kauf.</p></div><div>'+dl+'</div></div>'+
       '</div>';
     a.querySelector('.kopf').addEventListener('click',function(){
       var d=a.querySelector('.detail'),auf=d.hidden;
@@ -386,6 +397,9 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
     if(sichererLink(p.komplett)){alle.href=p.komplett;alle.hidden=false;document.getElementById('alleGroesse').textContent='ZIP, '+p.komplettGroesse;}
     else if(p.komplettDatei){alle.removeAttribute('download');alle.href='#';alle.dataset.datei=p.komplettDatei;alle.hidden=false;document.getElementById('alleGroesse').textContent='ZIP, '+p.komplettGroesse;}
     ordne();
+    /* Dritte Gruppe „Nur im breiten Markt“ (nur wenn das Paket sie mitbringt): feste Reihenfolge, ohne Sortieren und Filter */
+    var lb=document.getElementById('eintraegeBreit');
+    if(lb&&p.breit){p.breit.forEach(function(e,i){lb.appendChild(baue(e,'b'+i));});hoehe();}
   }
 
   /* Start: Inhalt einsetzen (nur Huelle), Knoepfe verbinden, Liste aufbauen */
@@ -413,6 +427,11 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
     k.textContent='Download wird vorbereitet …';
     an({typ:'download',datei:k.dataset.datei});
     setTimeout(function(){k.innerHTML=alt;delete k.dataset.laeuft;},4000);
+  });
+
+  /* Verweis auf „Frühere Fassungen“ klappt den Abschnitt gleich auf */
+  document.addEventListener('click',function(ev){
+    if(ev.target.closest&&ev.target.closest('a[href="#fruehere"]')){var d=document.querySelector('#fruehere details');if(d)d.open=true;}
   });
 
   /* Verbindung zu Wix (Weg B), nur ohne eingebettete Daten: Eintraege und Download-Adressen liefert Wix nach Login und Rollenpruefung. */
