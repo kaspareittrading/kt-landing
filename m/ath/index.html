@@ -196,6 +196,83 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
   .nach-oben{right:14px;bottom:84px;padding:12px 14px}
   .nach-oben b{display:none}
 }
+
+/* Updates und Wünsche (Entwurf 10.12.2026) */
+.upd-teil{margin-top:64px;scroll-margin-top:72px}
+.upd-teil:first-of-type{margin-top:0}
+.upd-teil>h3{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.upd-zahl{display:inline-block;margin-left:6px;color:var(--gold);font-weight:600}
+.upd-einleitung{font-size:15.5px;max-width:720px;margin:18px 0 22px}
+.upd-punkte{list-style:none}
+.upd-punkte li{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.upd-punkte li:last-child{border-bottom:0}
+.upd-punkte b{color:var(--gold);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.upd-punkte span{color:var(--muted);font-size:15.5px}
+.upd-punkte li.gleich b{visibility:hidden}
+.upd-profi{display:inline-block;margin-left:4px;font-style:normal;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:1px 9px;white-space:nowrap}
+.ver{border-bottom:1px solid var(--line)}
+.ver>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:170px 1fr 24px;gap:18px;align-items:center;padding:20px 0}
+.ver>summary::-webkit-details-marker{display:none}
+.ver>summary:focus-visible{outline:1px solid var(--gold);outline-offset:4px;border-radius:6px}
+.ver-nr{font-size:26px;font-weight:300;color:var(--ink);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.ver-nr.spanne{font-size:17px;line-height:1.3}
+.ver-kopf{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ver-titel{font-size:16.5px;font-weight:500;color:var(--ink)}
+.ver-datum{font-size:13px;color:var(--dim);letter-spacing:.04em}
+.ver-marke{margin-left:10px;color:var(--gold);font-weight:600;letter-spacing:.04em;font-size:13px}
+.ver-pfeil{width:9px;height:9px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);transition:transform .25s;justify-self:end;margin-right:6px}
+.ver[open]>summary .ver-pfeil{transform:rotate(-135deg)}
+.ver>summary:hover .ver-titel{color:var(--gold)}
+.ver-inhalt{padding:0 0 26px 188px}
+.ver-handel{margin-top:16px;font-size:14.5px;border-left:2px solid var(--goldline);padding:2px 0 2px 16px;max-width:720px}
+.ver-handel b{display:block;color:var(--ink);font-weight:500;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.ver-handel-liste{margin-top:12px;max-width:760px}
+.ver-handel-liste>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:12px;font-size:14px;color:var(--gold);padding:6px 0}
+.ver-handel-liste>summary::-webkit-details-marker{display:none}
+.ver-handel-liste>summary .ver-pfeil,.ver-aelter>summary .ver-pfeil{width:7px;height:7px;margin:-3px 0 0}
+.ver-handel-liste[open]>summary .ver-pfeil,.ver-aelter[open]>summary .ver-pfeil{transform:rotate(-135deg);margin-top:3px}
+.ver-handel-liste ol{margin:8px 0 0 20px}
+.ver-handel-liste li{font-size:14.5px;color:var(--muted);padding:6px 0 6px 4px}
+.ver-aelter{margin-top:26px}
+.ver-aelter>summary{cursor:pointer;display:inline-flex;align-items:center;gap:12px;list-style:none;font-size:13px;letter-spacing:.04em;padding:9px 18px;border:1px solid var(--goldline);border-radius:30px;color:var(--ink)}
+.ver-aelter>summary::-webkit-details-marker{display:none}
+.ver-aelter>summary:hover{border-color:var(--gold)}
+.ver-aelter[open]>summary{margin-bottom:8px}
+.upd-arbeit{margin-top:22px;background:linear-gradient(160deg,rgba(216,174,94,.08),rgba(255,255,255,.015));border:1px solid var(--goldline);border-radius:18px;padding:28px 28px 14px}
+.upd-arbeit-kopf{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.upd-version{margin-left:auto;letter-spacing:.06em;text-transform:none;color:var(--dim);font-weight:400;font-size:13px}
+.upd-arbeit .upd-einleitung{margin:14px 0 10px}
+.wunsch-gruppen{column-count:2;column-gap:56px}
+.wunsch-gruppe{break-inside:avoid}
+.wunsch-gruppe h4{font-size:16px;font-weight:500;color:var(--ink);margin:22px 0 4px}
+.wunsch-gruppe ul{list-style:none}
+.wunsch-gruppe li{padding:13px 0;border-bottom:1px solid var(--line)}
+.wunsch-kopf{display:flex;gap:14px;justify-content:space-between;align-items:baseline}
+.wunsch-titel{font-size:15.5px;color:var(--ink);font-weight:400}
+.wunsch-status{flex:0 0 auto;font-size:12px;letter-spacing:.06em;border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.wunsch-status.teilweise{border-color:var(--goldline);color:var(--gold)}
+.wunsch-text{display:block;font-size:14px;color:var(--dim);margin-top:3px;max-width:440px}
+.wunsch-da b{color:var(--gold);font-weight:600}
+.wunsch-fertig{margin-top:44px}
+.wunsch-fertig h4{font-size:16px;font-weight:500;color:var(--ink);margin-bottom:14px}
+.wunsch-fertig ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.wunsch-fertig li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font-size:15px;color:var(--muted);padding:9px 0 9px 20px;border-bottom:1px solid var(--line);position:relative}
+.wunsch-fertig li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:4px;border-left:1.5px solid var(--green);border-bottom:1.5px solid var(--green);transform:rotate(-45deg)}
+.wunsch-fertig li span{flex:0 0 auto;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+.upd-feedback{margin-top:36px;max-width:720px;font-size:15.5px}
+@media(max-width:900px){
+  .upd-punkte li{grid-template-columns:1fr;gap:2px}
+  .upd-punkte li.gleich b{display:none}
+  .ver-nr.spanne{font-size:16px}
+  .ver>summary{grid-template-columns:1fr 24px;gap:6px 12px}
+  .ver-nr{grid-column:1;font-size:21px}
+  .ver-kopf{grid-column:1;grid-row:2}
+  .ver-pfeil{grid-column:2;grid-row:1}
+  .ver-inhalt{padding-left:0}
+  .wunsch-gruppen{column-count:1}
+  .wunsch-fertig ul{grid-template-columns:1fr}
+  .upd-arbeit{padding:22px 20px 8px}
+}
 </style>
 </head>
 <body>
@@ -215,6 +292,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
       <a href="#ib-startklar">IB startklar</a>
       <a href="#strategien">Strategien</a>
       <a href="#neu">Updates</a>
+      <a href="#upd-wuensche">Wünsche</a>
       <a href="#einblick">Einblick</a>
       <a href="#webinarBlock" data-ausser="athMenueWebinare">Webinare</a>
       <a href="#hilfe">Hilfe</a>
@@ -591,6 +669,15 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
       <div class="anl reveal">
         <div>
           <div class="nr">19</div>
+          <h4>Automatischer Start nach einem Windows-Neustart</h4>
+          <p>Auf Wunsch startet All Time High nach einem Windows-Neustart zusammen mit dem IB Gateway von selbst wieder. Das richtest du in den Einstellungen unter „Automatischer Start“ ein.</p>
+          <p>Beim Einrichten fragt ein Windows-Fenster zweimal nach deinem Windows-Passwort. Zum Einfügen dort einmal die rechte Maustaste drücken, Strg+V funktioniert in diesem Fenster nicht. Danach jeweils Enter.</p>
+        </div>
+      </div>
+
+      <div class="anl reveal">
+        <div>
+          <div class="nr">20</div>
           <h4>Die Profi-Einstellung</h4>
           <p>Unter Einstellungen, Allgemein findest du die Profi-Einstellung. Mit Haken blendet die App erweiterte Funktionen ein, ohne Haken bleibt die Oberfläche einfach.</p>
           <p>Der Haken ändert nie, was gehandelt wird, nur die Bedienelemente. Nimmst du ihn wieder heraus, laufen deine Handelspläne mit ihren Einstellungen unverändert weiter.</p>
@@ -603,7 +690,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
 
       <div class="anl reveal">
         <div>
-          <div class="nr">20</div>
+          <div class="nr">21</div>
           <h4>Wenn etwas hakt: das Support-Paket</h4>
           <p>Bei einem technischen Problem klickst du unter Einstellungen auf „Support-Paket erstellen“. Die App packt Logs und Zustand in eine ZIP-Datei.</p>
           <p>Die Datei hängst du an dein Ticket im Discord. Passwörter sind nicht enthalten.</p>
@@ -621,7 +708,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
 
       <div class="anl reveal">
         <div>
-          <div class="nr">21</div>
+          <div class="nr">22</div>
           <h4>Der Marktscreener</h4>
           <p>Unter „Tools“ öffnest du den Marktscreener für US-Aktien und wählst „Heute screenen“. Du nimmst eine Vorlage, das Universum (Standard: die 1.000 größten US-Aktien) und auf Wunsch eine Branche, dann klickst du auf „Screenen“. Zur Wahl stehen US gesamt, US Top 1000, S&amp;P 500, Nasdaq 100, Russell 1000, Russell 2000 und Fonds (ETF), bewertet nach über 80 Kennzahlen und gut 20 Chartmustern.</p>
           <p>Die Bedingungen entscheiden, wer überhaupt in die Liste kommt. Die Gewichtung macht daraus einen Punktwert von 0 bis 100 und entscheidet, wer oben steht. Eigene Einstellungen speicherst du als Vorlage.</p>
@@ -634,7 +721,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
 
       <div class="anl reveal">
         <div>
-          <div class="nr">22</div>
+          <div class="nr">23</div>
           <h4>Eine Firma genauer ansehen</h4>
           <p>Ein Klick auf eine Aktie öffnet ihr Firmenprofil mit Kursverlauf, Screener-Bewertung sowie Umsatz und Gewinn je Jahr.</p>
           <p>Unter dem Reiter Technik siehst du den Chart mit der 50-, 100-, 150- und 200-Tage-Linie, eingezeichneten Widerständen und erkannten Chartmustern.</p>
@@ -647,7 +734,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
 
       <div class="anl reveal">
         <div>
-          <div class="nr">23</div>
+          <div class="nr">24</div>
           <h4>Die Zeitreise</h4>
           <p>Mit „Zeitreise starten“ zeigt dir der Screener, welche Aktien er an Stichtagen in der Vergangenheit gefunden hätte, nur mit dem Wissen von damals. Firmen, die es heute nicht mehr gibt, sind dabei mit drin.</p>
           <p>Du wählst Zeitraum, Abstand und Korbgröße. Die Liste speicherst du als CSV oder schickst sie direkt in den Backtester.</p>
@@ -660,7 +747,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
 
       <div class="anl reveal">
         <div>
-          <div class="nr">24</div>
+          <div class="nr">25</div>
           <h4>Backtesten</h4>
           <p>Unter „Tools“ gibt es vier Backtester: Backtest Single Asset für eine einzelne Aktie, Backtest Multi Asset für einen ganzen Korb, Backtest Screening-Strategie für die Liste aus der Zeitreise und den Backtest Strategie-Verbund. Du wählst Bot, Zeitraum und Kapital und startest den Test. Jedes Ergebnis ist ein hypothetischer Backtest auf vergangenen Kursdaten.</p>
           <p>Der Backtest Strategie-Verbund testet mehrere deiner Strategien gemeinsam. Eine Strategie daraus übernimmst du mit deinem Klick auf „Live umsetzen“ in einen Handelsplan, neue Listen holst du selbst. Live-Ergebnisse können vom Backtest abweichen, etwa durch Ausführung, Kurslücken, Gebühren und Wechselkurse.</p>
@@ -726,29 +813,16 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
 
 <hr class="trenner">
 
-<!-- NEU DABEI (Stand ATH 0.9.65, 14.11.2026) -->
+<!-- UPDATES UND WÜNSCHE (live seit 12.12.2026, Auftrag Alex über den Vorstand): nur für Mitglieder.
+     Diese Hülle liegt öffentlich, deshalb steht hier KEIN Text. Ihn liefert Wix nach Rollenprüfung (backend/athUpdates.js,
+     gebaut mit scripts/ath-updates-vorschau-bauen.py --velo aus outputs\entwurf-ath-updates-2026-12-10\daten.json). Ohne Lieferung bleibt alles ausgeblendet. -->
+<div id="updBlock" class="versteckt">
 <section id="neu">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">Neu dabei</div>
-      <h2>Was die letzten Updates gebracht haben</h2>
-    </div>
-    <div class="grid-4">
-      <div class="karte reveal"><div class="nr">MÄRKTE</div><h3>USA und Xetra in einem Plan</h3><p>US-Aktien und deutsche Aktien über Xetra laufen auf Wunsch gemischt in einem Handelsplan. Ohne aktuellen Wechselkurs kauft der Plan nicht.</p></div>
-      <div class="karte reveal"><div class="nr">BACKTEST</div><h3>Strategie-Verbund</h3><p>Testet mehrere deiner Strategien gemeinsam. Mit „Live umsetzen“ übernimmst du eine davon per Klick in einen Handelsplan.</p></div>
-      <div class="karte reveal"><div class="nr">AKTIENBOT</div><h3>Preismarke „Aktiv ab“</h3><p>Je Aktie setzt du eine Preismarke. Erst wenn der Kurs darüber schließt, darf der Aktienbot nach seiner Regel kaufen.</p></div>
-      <div class="karte reveal"><div class="nr">EINSTELLUNGEN</div><h3>Profi-Einstellung</h3><p>Ein Haken in den Einstellungen blendet weitere Einstellungen ein. Ohne Haken bleibt die Oberfläche einfach.</p></div>
-      <div class="karte reveal"><div class="nr">SICHERUNG</div><h3>Handelspläne zurückholen</h3><p>Die App sichert deine Handelspläne jeden Tag. Aus einer Sicherung holst du sie bei Bedarf zurück.</p></div>
-      <div class="karte reveal"><div class="nr">WINDOWS</div><h3>Automatischer Start</h3><p>Auf Wunsch startet All Time High nach einem Windows-Neustart zusammen mit dem IB Gateway von selbst wieder. Beim Einrichten fragt ein Windows-Fenster zweimal nach deinem Windows-Passwort. Zum Einfügen dort einmal die rechte Maustaste drücken, Strg+V funktioniert in diesem Fenster nicht. Danach jeweils Enter.</p></div>
-      <div class="karte reveal"><div class="nr">UPDATES</div><h3>Nur per Klick</h3><p>Vor jedem Update zeigt dir die App, was neu ist und was sich am Handel deiner laufenden Pläne ändert. Installiert wird erst nach deinem Klick auf „Jetzt aktualisieren“.</p></div>
-      <div class="karte reveal"><div class="nr">SCHUTZ</div><h3>Fremde Positionen</h3><p>Positionen, die nicht zu einem Handelsplan gehören, meldet die App dir. Automatisch geschlossen werden sie nur, wenn du das einschaltest.</p></div>
-    </div>
-    <figure class="bild reveal" style="max-width:900px;margin:28px auto 0" data-gross="../../ath-galerie/gross/ath08_verbund_0965.jpg"><img src="../../ath-galerie/klein/ath08_verbund_0965.jpg" alt="Backtest Strategie-Verbund in All Time High" width="960" height="540" loading="lazy"><figcaption>Der Backtest Strategie-Verbund: mehrere Strategien gemeinsam testen</figcaption></figure>
-    <div class="hinweis reveal"><p>Backtests rechnen auf vergangenen Kursdaten, die Ergebnisse sind hypothetisch. Live-Ergebnisse können abweichen, etwa durch Ausführung, Kurslücken, Gebühren und Wechselkurse.</p></div>
-  </div>
+  <div class="wrap" id="updInhalt"></div>
 </section>
 
 <hr class="trenner">
+</div>
 
 <!-- GALERIE -->
 <section id="einblick">
@@ -942,6 +1016,10 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
     document.getElementById('webinarBlock').classList.toggle('versteckt',!webFrei);
     var webMenue=document.getElementById('athMenueWebinare'); if(webMenue) webMenue.classList.toggle('versteckt',!(nurAth && webFrei));
     /* Interactive Brokers startklar machen (08.12.2026): Text und Verweise nur, wenn Wix sie nach Rollenprüfung liefert */
+    /* Updates und Wünsche (12.12.2026): Inhalt nur, wenn Wix ihn nach Rollenprüfung liefert */
+    var up=d.athUpdates, upFrei=!!(up && up.html);
+    if(upFrei)document.getElementById('updInhalt').innerHTML=up.html;
+    document.getElementById('updBlock').classList.toggle('versteckt',!upFrei);
     var ib=d.ibAnleitung, ibFrei=!!(ib && ib.html);
     if(ibFrei){
       document.getElementById('ibTitel').textContent=ib.titel;
