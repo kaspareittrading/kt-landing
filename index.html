@@ -60,7 +60,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;
 padding:20px 28px;border-bottom:1px solid transparent;transition:background .35s,padding .35s,border-color .35s}
 nav.scrolled{background:rgba(10,15,16,.84);backdrop-filter:blur(14px);border-bottom-color:var(--line);padding:13px 28px}
 nav.menu-open{background:var(--bg);border-bottom-color:transparent}
-.logo{display:flex;align-items:center;gap:11px;font-family:'Anton',sans-serif;font-size:16px;letter-spacing:.22em;text-transform:uppercase}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Open Sans KT',Arial,sans-serif;font-weight:400;font-size:16px;letter-spacing:.25em;text-transform:uppercase}.logo img{position:relative;top:-1.5px}
 .logo svg{width:26px;height:26px;flex:0 0 auto}
 .navlinks{display:flex;gap:32px;align-items:center}
 .navlinks a{color:var(--muted);font-size:13.5px;letter-spacing:.04em;transition:color .25s}
@@ -199,6 +199,7 @@ letter-spacing:.16em;text-transform:uppercase;padding:5px 14px;border-radius:30p
 .price h3{font-size:22px;letter-spacing:.08em;text-transform:uppercase}
 .price .amt{font-size:50px;font-weight:200;margin:16px 0 4px}
 .price .amt small{font-size:15px;color:var(--dim);font-weight:400}
+@media(max-width:560px){.price .amt{line-height:1.1}.price .amt small{display:block;line-height:1.5;margin-top:4px}}
 .price .claim{color:var(--muted);font-size:14.5px;margin:6px 0 26px;min-height:46px}
 .dots{display:flex;gap:8px;align-items:center;margin-bottom:24px}
 .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.12)}
@@ -216,6 +217,12 @@ letter-spacing:.16em;text-transform:uppercase;padding:5px 14px;border-radius:30p
 .lock b{color:var(--teal);font-weight:500}
 /* ENTWURF 26.10.2026: drei Pakete (CFD-Trader, Premium, Aktien-Trader) plus Free quer */
 .prices.drei{grid-template-columns:repeat(3,1fr);max-width:1180px}
+/* PREMIUM-BESTAND (07.12.2026): zwei Pakete, Free darunter gleich breit, Hinweis fuer Premium-Mitglieder */
+.prices.zwei{grid-template-columns:repeat(2,1fr);max-width:980px}
+.prices.zwei ~ .price-free{max-width:980px}
+.premium-bestand{max-width:760px;margin:26px auto 0;padding:18px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--muted);font-size:15px;line-height:1.6;text-align:center}
+.premium-bestand b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.prices.zwei{grid-template-columns:1fr}}
 .price .amt-alt{color:var(--muted);font-size:14.5px;margin:0 0 4px}
 .price .knoepfe{display:grid;gap:10px;margin-top:auto}
 .price .knoepfe .btn{margin-top:0}
@@ -770,6 +777,7 @@ color:var(--gold);background:rgba(216,174,94,.13);border:1px solid rgba(216,174,
 @media(max-width:400px){.bw-box{padding:16px 12px 14px}.bw-uhr{gap:4px}.bw-uhr small{font-size:9.5px;letter-spacing:.02em}}
 .price.bw-an>.amt,.price.bw-an>.amt-alt{display:none!important}
 /* BLACK-WEEK-ENDE */
+@media (max-width:480px){.logo{font-size:12.5px;letter-spacing:.18em;white-space:nowrap;gap:9px}}
 </style>
 <script>
 /* Sofort feststellen, ob die Seite in einem Kasten auf einer anderen Seite
@@ -1161,7 +1169,7 @@ für alles, sondern <b class="hg">drei getrennte Systeme</b>.</p>
 <dt>Kapital</dt><dd>2.000 bis 5.000 Euro je Strategie-Sammlung, Einzelstrategien ab 500 Euro</dd>
 </dl>
 <p class="partner-hinweis" style="font-size:12.5px;line-height:1.5;color:var(--dim);margin-top:12px">Mit einigen der genannten Anbieter haben wir eine Partnerschaft und erhalten eine Vergütung, wenn du über unseren Link ein Konto eröffnest.</p>
-<div class="sp-fuss">In <b class="ht">CFD-Trader</b> und <b class="ht">Premium</b></div>
+<div class="sp-fuss">In <b class="ht">CFD-Trader</b></div>
 </div>
 <div class="sp reveal" style="--f:var(--gold);--fr:212,168,67;--i:1">
 <div class="sp-kopf"><div class="sp-nr">Säule 02</div><h3>Aktien</h3><div class="sp-stand">Live seit Oktober 2026</div></div>
@@ -1172,7 +1180,7 @@ für alles, sondern <b class="hg">drei getrennte Systeme</b>.</p>
 <dt>Was läuft</dt><dd>Zwei Handelsansätze: Ausbruch und gestaffelter Einstieg</dd>
 <dt>Kapital</dt><dd>Kein festes Minimum, die Positionsgröße richtet sich nach deinem Konto</dd>
 </dl>
-<div class="sp-fuss">In <b class="hg">Aktien-Trader</b> und <b class="hg">Premium</b></div>
+<div class="sp-fuss">In <b class="hg">Aktien-Trader</b></div>
 </div>
 <div class="sp sp-bald reveal r" style="--f:var(--green);--fr:51,196,111;--i:2">
 <div class="sp-kopf"><div class="sp-nr">Säule 03</div><h3>Futures</h3><div class="sp-stand">In Entwicklung</div></div>
@@ -1188,7 +1196,7 @@ für alles, sondern <b class="hg">drei getrennte Systeme</b>.</p>
 </section>
 <div class="preis-sprung">
 <div class="wrap reveal">
-<p><b class="hg">All Time High für Aktien</b> bekommst du mit <b class="hg">Aktien-Trader</b>. Zusammen mit den CFD-Strategie-Sammlungen steckt es in <b class="hg">Premium</b>.</p>
+<p><b class="hg">All Time High für Aktien</b> bekommst du mit <b class="hg">Aktien-Trader</b>, die CFD-Strategie-Sammlungen mit <b class="ht">CFD-Trader</b>.</p>
 <a href="#preise" class="btn btn-primary">Paket wählen</a>
 </div>
 </div>
@@ -1311,7 +1319,6 @@ wahrscheinlich eine Challenge zu bestehen ist, bevor du einen Euro riskierst.</p
 <div class="stars" aria-label="5 von 5 Sternen">★★★★★</div>
 <p>„[…] Der Support von Kaspareit, seinem Team und der Community im Discord ist wirklich Gold wert. […]“</p>
 <div class="who">Niklas J.</div>
-<div class="role">Premium-Mitglied</div>
 </div>
 <div class="voice reveal sc">
 <div class="vtag">Privatkonto</div>
@@ -1326,7 +1333,6 @@ wahrscheinlich eine Challenge zu bestehen ist, bevor du einen Euro riskierst.</p
 <p>„[…] Es macht richtig Freude die vielen Möglichkeiten mit allen drei Bots zu entdecken, ob konservativ langfristig oder schnelles Daytrading, für jede Situation oder Zeit welche man für die Börse zur Verfügung hat, gibt es Möglichkeiten […].</p>
 <p>[…] Ich bin sehr froh an Dich geraten zu sein ;)!“</p>
 <div class="who">Martin T.</div>
-<div class="role">Premium-Mitglied</div>
 </div>
 </div>
 
@@ -1435,16 +1441,16 @@ wahrscheinlich eine Challenge zu bestehen ist, bevor du einen Euro riskierst.</p
 <div class="wrap">
 <div class="sec-head mid reveal">
 <div class="kicker" style="color:var(--teal)">Preise</div>
-<h2>Drei Pakete, klar getrennt</h2>
-<p>CFDs, Aktien oder beides. Die Punkte zeigen dir auf einen Blick, welche Säule in welchem Paket steckt.</p>
+<h2>Zwei Pakete, klar getrennt</h2>
+<p>CFDs oder Aktien. Die Punkte zeigen dir auf einen Blick, welche Säule in welchem Paket steckt. Du willst beides? Dann buchst du beide Pakete.</p>
 </div>
 <!-- ABO-SCHALTER: Jaehrlich/Monatlich, Skript abo-schalter-einbauen.py -->
 <div class="abo-schalter-zeile"><div class="abo-schalter" role="tablist" aria-label="Zahlweise"><button type="button" class="an" data-abo="jahr" role="tab" aria-selected="true">Jährlich <em>bis zu 218 € sparen</em></button><button type="button" data-abo="monat" role="tab" aria-selected="false">Monatlich</button></div></div>
-<div class="prices drei">
+<div class="prices zwei">
 <div class="price reveal l">
 <h3>CFD-Trader</h3>
-<div class="amt" data-abo="jahr">490,- €<small> / 12 Monate</small></div>
-<div class="amt abo-aus" data-abo="monat">59,- €<small> / Monat</small></div>
+<div class="amt" data-abo="jahr">490,- €<small> / 12 Monate, inkl. USt.</small></div>
+<div class="amt abo-aus" data-abo="monat">59,- €<small> / Monat, inkl. USt.</small></div>
 <div class="amt-alt" data-abo="jahr">Entspricht rund 41 € im Monat. Du sparst 218 € im Jahr.</div>
 <div class="amt-alt abo-aus" data-abo="monat">Flexibel Monat für Monat. Jährlich sparst du 218 €.</div>
 <div class="claim">Alle CFD-Strategie-Sammlungen und Strategien für MetaTrader 5.</div>
@@ -1463,33 +1469,10 @@ wahrscheinlich eine Challenge zu bestehen ist, bevor du einen Euro riskierst.</p
 <a href="https://www.copecart.com/products/4f2d86d0/checkout" target="_blank" rel="noopener" class="btn btn-primary abo-aus" data-abo="monat">Monatlich wählen</a>
 </div>
 </div>
-<div class="price feat reveal">
-<div class="badge">Beliebteste Wahl</div>
-<h3>Premium</h3>
-<div class="amt" data-abo="jahr">799,- €<small> / 12 Monate</small></div>
-<div class="amt abo-aus" data-abo="monat">79,- €<small> / Monat</small></div>
-<div class="amt-alt" data-abo="jahr">Entspricht rund 67 € im Monat. Du sparst 149 € im Jahr.</div>
-<div class="amt-alt abo-aus" data-abo="monat">Flexibel Monat für Monat. Jährlich sparst du 149 €.</div>
-<div class="claim">CFD-Trader und Aktien-Trader zusammen. Alle Strategien, voller Zugang.</div>
-<div class="dots"><span class="dot t"></span><span class="dot g"></span><span class="dot"></span><span class="lbl">CFDs · Aktien</span></div>
-<ul>
-<li>Alles aus CFD-Trader: alle Strategie-Sammlungen, Kernstrategien und Community-Strategien</li>
-<li>Alles aus Aktien-Trader: die Software All Time High</li>
-<li>Discord-Community mit allen Kanälen</li>
-<li>Neue Strategien und Strategie-Sammlungen automatisch inklusive</li>
-<li>Persönlicher Support per Ticket</li>
-<li>Aktien-Webinare und CFD-Webinare</li>
-<li>Im Jahr 181 € günstiger als beide Pakete einzeln</li>
-</ul>
-<div class="knoepfe">
-<a href="https://www.copecart.com/products/2f416c32/checkout" target="_blank" rel="noopener" class="btn btn-primary" data-abo="jahr">Jährlich wählen</a>
-<a href="https://www.copecart.com/products/2f416c32/checkout" target="_blank" rel="noopener" class="btn btn-primary abo-aus" data-abo="monat">Monatlich wählen</a>
-</div>
-</div>
 <div class="price gold reveal r">
 <h3>Aktien-Trader</h3>
-<div class="amt" data-abo="jahr">490,- €<small> / 12 Monate</small></div>
-<div class="amt abo-aus" data-abo="monat">59,- €<small> / Monat</small></div>
+<div class="amt" data-abo="jahr">490,- €<small> / 12 Monate, inkl. USt.</small></div>
+<div class="amt abo-aus" data-abo="monat">59,- €<small> / Monat, inkl. USt.</small></div>
 <div class="amt-alt" data-abo="jahr">Entspricht rund 41 € im Monat. Du sparst 218 € im Jahr.</div>
 <div class="amt-alt abo-aus" data-abo="monat">Flexibel Monat für Monat. Jährlich sparst du 218 €.</div>
 <!-- BLACK-WEEK-START (2026): Block schaltet sich per Datum selbst ein und aus, Skript BLACK-WEEK unten -->
@@ -1525,6 +1508,7 @@ wahrscheinlich eine Challenge zu bestehen ist, bevor du einen Euro riskierst.</p
 </div>
 </div>
 </div>
+<p class="premium-bestand"><b>Du hast schon Premium?</b> Dann nutzt du es ganz normal weiter. Dein Abo läuft wie bisher, solange du es nicht kündigst. Hast du Premium als Einmalkauf, läuft es bis zu deinem Ablaufdatum. Verlängern kannst du es ab 14 Tage vor dem Ablauf über deinen Mitgliederstatus, auch noch danach. Preis und Frist siehst du dort. Hast du von uns einen persönlichen Code für Premium, kannst du ihn einlösen, solange er gilt. Nur für neue Mitgliedschaften bieten wir Premium nicht mehr an.</p>
 <!-- WEBINAR-PAUSE (Rechtsabteilung 03.12.2026, blendet sich ab 07.01.2027 selbst aus) --><p class="webinar-pause" style="font-size:12.5px;line-height:1.5;color:var(--dim);max-width:640px;margin:14px auto 0;text-align:center">Weihnachtspause der Live-Termine vom 18.12. bis 06.01.</p><script>(function(){var p=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse("2027-01-07T00:00:00+01:00"))p.parentNode.removeChild(p);})();</script>
 <p class="nb-hinweis" style="font-size:12.5px;line-height:1.5;color:var(--dim);max-width:640px;margin:14px auto 0;text-align:center">Für die Nutzung der Software gelten zusätzlich unsere <a href="https://start.kaspareit-trading.com/nutzungsbedingungen/" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:underline">Nutzungsbedingungen</a>, auf die wir dich im Customer Terminal auch beim ersten Login hinweisen. Für Kauf, Zahlung, Kündigung und Widerruf gelten die Bedingungen von CopeCart.</p>
 <div class="price price-free reveal">
@@ -1542,7 +1526,7 @@ wahrscheinlich eine Challenge zu bestehen ist, bevor du einen Euro riskierst.</p
 </ul>
 <a href="https://www.kaspareit-trading.com/member" class="btn btn-ghost">Kostenlos starten</a>
 </div>
-<p class="lock reveal">Monatlich oder jährlich, jederzeit zum Ende der Laufzeit kündbar. Eine Lizenz gilt für
+<p class="lock reveal">Preise inkl. USt. Monatlich oder jährlich, jederzeit zum Ende der Laufzeit kündbar. Eine Lizenz gilt für
 bis zu 10 eigene und 10 Prop-Konten. Einrichtungsservice optional für 99 Euro.</p>
 </div>
 </section>
@@ -1611,8 +1595,8 @@ Andere Personen brauchen eine eigene Mitgliedschaft.</div>
 <div class="ans">CFD-Trader ist für den automatisierten CFD-Handel auf MetaTrader 5: alle
 Strategie-Sammlungen, das Customer Terminal, Discord und die CFD-Webinare.
 Aktien-Trader ist für echte Aktien bei Interactive Brokers: du bekommst die Software
-All Time High und die Aktien-Webinare. Premium enthält beides zusammen, also auch beide Webinar-Reihen, und kostet im Jahr weniger als beide
-Pakete einzeln. Alle drei gibt es monatlich oder jährlich.</div>
+All Time High und die Aktien-Webinare. Du willst beides? Dann buchst du beide Pakete.
+Beide gibt es monatlich oder jährlich. Wer schon Premium hat, nutzt es weiter. Für neue Mitgliedschaften bieten wir es nicht mehr an.</div>
 </details>
 <details>
 <summary>Verlängert sich die Mitgliedschaft automatisch?</summary>
@@ -1631,7 +1615,7 @@ Wir haben keinen Zugriff auf Konto, Zugangsdaten oder Kapital.</div>
 <div class="ans">Dafür läuft der Qualitätsprozess weiter, auch nach dem Start. Wir
 vergleichen das Live-Verhalten fortlaufend mit der Simulation und gewichten neu,
 wenn die Werte abweichen. Neue Strategien und Strategie-Sammlungen kommen regelmäßig dazu
-und sind in CFD-Trader und Premium ohne Aufpreis enthalten.</div>
+und sind in CFD-Trader ohne Aufpreis enthalten.</div>
 </details>
 </div>
 </div>
@@ -1685,8 +1669,7 @@ Broker, wir haben keinen Zugriff darauf.</div>
 <h2>Such dir deine Säule</h2>
 <p>Starte mit den CFD-Strategie-Sammlungen, mit dem Aktienhandel, oder mit beidem.</p>
 <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap">
-<a href="https://www.copecart.com/products/4f2d86d0/checkout" target="_blank" rel="noopener" class="btn btn-ghost">CFD-Trader wählen</a>
-<a href="https://www.copecart.com/products/2f416c32/checkout" target="_blank" rel="noopener" class="btn btn-primary">Premium sichern</a>
+<a href="https://www.copecart.com/products/4f2d86d0/checkout" target="_blank" rel="noopener" class="btn btn-primary">CFD-Trader wählen</a>
 <a href="https://alltime-high.com" target="_blank" rel="noopener" class="btn btn-ghost">Aktien-Trader ansehen</a>
 <a href="https://www.kaspareit-trading.com/member" class="btn btn-ghost">Kostenlos starten</a>
 </div>
