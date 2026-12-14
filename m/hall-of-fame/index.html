@@ -167,6 +167,7 @@ p{color:var(--muted)}
 .fig.bestaetigt{color:var(--gold);border-color:var(--goldline);background:rgba(216,174,94,.08)}
 .fig.profil,.fig.karenz{color:var(--muted);border-style:dashed}
 .fig.ziel,.fig.keine{color:transparent}
+.fig.beimischung{color:var(--gold);border-color:var(--goldline)}
 .name .t{min-width:0}
 .name b{display:block;font-size:17px;font-weight:500;color:var(--ink)}
 .name small{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--dim);line-height:1.4}
@@ -328,6 +329,8 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
     return out;
   }
   function figurText(f,breit){
+    /* Schatzkammer: Kernsatz Vorstand 12.12.2026 */
+    if(f.stand==='beimischung')return '◆ Beimischung, ohne eigene Figur, trägt allein kein Konto';
     /* Gruppe „Nur im breiten Markt“: Pflichtzusatz je Karte (Rechtsabteilung 09.12.2026) */
     if(breit)return f.name+' (Backtest, '+(f.stand==='bestaetigt'?'Grün':'Gelb')+(f.stand==='karenz'?', mit Karenz':'')+', nur breiter Markt)';
     if(f.stand==='bestaetigt')return f.name+' (Backtest, Grün)';
@@ -341,16 +344,16 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
   function baue(e,i){
     var a=document.createElement('article');
     a.className='eintrag';a.dataset.idx=i;
-    var id='d'+(e.gruppe==='breit'?'b':'')+e.platz, f=e.figur||{};
+    var id='d'+(e.gruppe==='breit'?'b':e.gruppe==='schatz'?'s':'')+e.platz, f=e.figur||{}, schatz=e.gruppe==='schatz';
     var mitFigur=(f.stand==='bestaetigt'||f.stand==='profil'||f.stand==='karenz'), breit=e.gruppe==='breit';
-    var zeichen=mitFigur?f.zeichen+'︎':'';
+    var zeichen=(mitFigur||schatz)?f.zeichen+'︎':'';
     var bl=Object.keys(e.einstellungen||{}).map(function(k){return '<div class="block"><h4>'+esc(k)+'</h4>'+md(e.einstellungen[k])+'</div>';}).join('');
     var dl=sichererLink(e.zip)?'<a class="btn btn-gold" href="'+esc(e.zip)+'" download>Vorlage herunterladen <small>ZIP, '+esc(e.zipGroesse)+'</small></a>':(e.datei?'<button type="button" class="btn btn-gold" data-datei="'+esc(e.datei)+'">Vorlage herunterladen <small>ZIP, '+esc(e.zipGroesse)+'</small></button>':'<span class="bt-hinweis">Download nach Anmeldung</span>');
     a.innerHTML=
       '<button class="kopf" aria-expanded="false" aria-controls="'+id+'">'+
-        '<span class="platz">'+(breit?'':e.platz)+'</span>'+
-        '<span class="name"><span class="fig '+esc(f.stand||'keine')+'" title="'+(mitFigur?esc(figurText(f,breit)):'')+'" aria-hidden="true">'+zeichen+'</span>'+
-          '<span class="t"><b>'+esc(e.name)+(e.spezial?' <span class="tag-sp">Kaspareit Spezial</span>':'')+(f.stand==='karenz'?' <span class="tag-to">Figur mit Karenz</span>':'')+(e.invest>100?' <span class="tag-iv" title="Kein Hebel: nur Obergrenze, investiert wird höchstens das vorhandene Kapital">Obergrenze '+e.invest+' %, kein Hebel</span>':'')+'</b><small>'+esc(e.beschreibung)+'</small>'+(breit&&mitFigur?'<small class="fzb">Figur: '+esc(figurText(f,true))+'</small>':'')+'</span></span>'+
+        '<span class="platz">'+(breit||schatz?'':e.platz)+'</span>'+
+        '<span class="name"><span class="fig '+esc(f.stand||'keine')+'" title="'+(mitFigur||schatz?esc(figurText(f,breit)):'')+'" aria-hidden="true">'+zeichen+'</span>'+
+          '<span class="t"><b>'+esc(e.name)+(e.spezial?' <span class="tag-sp">Kaspareit Spezial</span>':'')+(f.stand==='karenz'?' <span class="tag-to">Figur mit Karenz</span>':'')+(e.invest>100?' <span class="tag-iv" title="Kein Hebel: nur Obergrenze, investiert wird höchstens das vorhandene Kapital">Obergrenze '+e.invest+' %, kein Hebel</span>':'')+'</b><small>'+esc(e.beschreibung)+'</small>'+(breit&&mitFigur?'<small class="fzb">Figur: '+esc(figurText(f,true))+'</small>':'')+(schatz?'<small class="fzb">'+esc(figurText(f))+'</small>':'')+'</span></span>'+
         '<span class="label '+(e.bewertung==='Grün'?'gruen':'gelb')+'">'+esc(e.bewertung)+'</span>'+
         '<span class="zahlen-m"><span class="hb">Hypothetischer Backtest '+esc(e.zeitraum)+'</span>'+
           '<span class="zahl" data-k="pa"><span class="m">Pro Jahr</span>'+nf1.format(e.pa)+' %</span>'+
@@ -361,13 +364,13 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
         '<span class="pfeil" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+
       '</button>'+
       '<div class="detail" id="'+id+'" hidden>'+
-        '<div class="statuszeile">'+(mitFigur?'<span>Figur: <b>'+esc(figurText(f,breit))+'</b></span>':'')+'<span>Trades: <b>'+nf0.format(e.trades)+'</b></span>'+(e.varianten?'<span>Geprüfte Varianten: <b>'+e.varianten+'</b></span>':'')+'<span>Zeitraum: <b>'+esc(e.zeitraum)+'</b>, hypothetischer Backtest</span>'+
-          (e.mittelPa?'<span>Mittel über alle Listentage: <b>'+nf2.format(e.mittelPa)+' %</b> pro Jahr, <b>'+nf2.format(e.mittelRueckgang)+' %</b> Rückgang. Daraus folgt die Figur.</span>':'')+'</div>'+
+        '<div class="statuszeile">'+(mitFigur?'<span>Figur: <b>'+esc(figurText(f,breit))+'</b></span>':'')+(schatz?'<span>Art: <b>'+esc(figurText(f))+'</b></span>':'')+'<span>Trades: <b>'+nf0.format(e.trades)+'</b></span>'+(e.varianten?'<span>Geprüfte Varianten: <b>'+e.varianten+'</b></span>':'')+'<span>Zeitraum: <b>'+esc(e.zeitraum)+'</b>, hypothetischer Backtest</span>'+
+          (e.mittelPa?'<span>Mittel über alle Listentage: <b>'+nf2.format(e.mittelPa)+' %</b> pro Jahr, <b>'+nf2.format(e.mittelRueckgang)+' %</b> Rückgang.'+(schatz?'':' Daraus folgt die Figur.')+'</span>':'')+'</div>'+
         '<div class="bloecke">'+bl+'</div>'+
         (e.hinweis?'<p class="vhinweis"><b class="hg">Hinweis:</b> '+esc(e.hinweis)+'.</p>':'')+
         (e.zusatz?'<p class="vhinweis">'+esc(e.zusatz)+'</p>':'')+
         (e.invest>100?'<p class="vhinweis"><b class="hg">Investitionsgrad '+e.invest+' %:</b> Obergrenze, kein Hebel. Ohne „Hebel zulassen“ investiert die Plattform höchstens das vorhandene Kapital; es wurde ohne Kredit gerechnet.</p>':'')+
-        '<div class="laden"><div><h4>So lädst du die Vorlage</h4>'+md(e.laden)+'<p class="vs">'+esc(e.voraussetzung)+'</p><p class="vs">Die Datei sitzung.json enthält die Listen, die Trades und die am Ende offenen Titel dieses Backtests bis Ende Oktober 2026. Das ist ein Rückblick, kein Vorschlag zum Kauf.</p></div><div>'+dl+'</div></div>'+
+        '<div class="laden"><div><h4>So lädst du die Vorlage</h4>'+md(e.laden)+'<p class="vs">'+esc(e.voraussetzung)+'</p>'+(e.ohneSitzung?'':'<p class="vs">Die Datei sitzung.json enthält die Listen, die Trades und die am Ende offenen Titel dieses Backtests bis Ende Oktober 2026. Das ist ein Rückblick, kein Vorschlag zum Kauf.</p>')+'</div><div>'+dl+'</div></div>'+
       '</div>';
     a.querySelector('.kopf').addEventListener('click',function(){
       var d=a.querySelector('.detail'),auf=d.hidden;
@@ -400,6 +403,9 @@ code{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:12.5p
     /* Dritte Gruppe „Nur im breiten Markt“ (nur wenn das Paket sie mitbringt): feste Reihenfolge, ohne Sortieren und Filter */
     var lb=document.getElementById('eintraegeBreit');
     if(lb&&p.breit){p.breit.forEach(function(e,i){lb.appendChild(baue(e,'b'+i));});hoehe();}
+    /* Vierte Gruppe „Schatzkammer“ (nur wenn das Paket sie mitbringt): Reihenfolge wie im Programm-Menü */
+    var ls=document.getElementById('eintraegeSchatz');
+    if(ls&&p.schatz){p.schatz.forEach(function(e,i){ls.appendChild(baue(e,'s'+i));});hoehe();}
   }
 
   /* Start: Inhalt einsetzen (nur Huelle), Knoepfe verbinden, Liste aufbauen */
