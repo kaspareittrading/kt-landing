@@ -5,8 +5,11 @@
  * Werkzeug eingetragen ist (z. B. Meta-Pixel). Solange die Liste leer ist, passiert nichts:
  * kein Banner, kein Speichern, keine Anfrage an Dritte. So bleibt die Seite ohne Tracking banner-frei.
  *
- * Abnahme/Test: ?einwilligung=test an die Adresse haengen. Dann erscheint das Banner mit einem
- * Beispiel-Werkzeug, das nichts laedt; gespeichert wird getrennt unter "kt-einwilligung-test".
+ * Abnahme/Test: ?einwilligung=test an die Adresse haengen. Dann erscheint das Banner mit der
+ * Besucherstatistik, die im Test nichts sendet (nur Konsole); gespeichert wird getrennt unter "kt-einwilligung-test".
+ *
+ * Besucherstatistik (live seit 22.12.2026): laeuft nur, wenn STAT_AN = true ist. Bei false bleibt die
+ * Seite wie bisher ohne Banner. Umschalten nur nach Alex' Ja und nachdem der Zaehler auf dem KT-Chat-Server laeuft.
  *
  * Werkzeug freischalten (spaeter, z. B. Meta-Pixel): Eintrag in WERKZEUGE mit id, Name, Zweck
  * (DE/EN) und laden()-Funktion. laden() laeuft erst nach Zustimmung, bei jedem Seitenaufruf.
@@ -14,7 +17,7 @@
  *
  * Gespeichert wird nur die Entscheidung selbst (localStorage "kt-einwilligung"), das ist fuer
  * den gewuenschten Dienst unbedingt erforderlich (Paragraf 25 Abs. 2 Nr. 2 TDDDG).
- * Eingebunden wird die Datei von scripts\veroeffentlichen.ps1 (Marker EINWILLIGUNG-START/-ENDE).
+ * Eingebunden wird die Datei von scripts\veroeffentlichen.ps1 (Marker EINWILLIGUNG-START/-ENDE) (nur start).
  */
 (function () {
   'use strict';
@@ -28,27 +31,85 @@
   ];
 
   var test = /[?&]einwilligung=test\b/.test(location.search);
-  if (test) {
-    WERKZEUGE = [{ id: 'beispiel', name: 'Beispiel-Werkzeug (Test)',
-      zweck: { de: 'Nur zur Abnahme. Lädt nichts und sendet nichts.', en: 'For review only. Loads and sends nothing.' },
-      laden: function () { if (window.console) console.log('[Einwilligung] Beispiel-Werkzeug geladen (Test)'); } }];
+
+  // BESUCHERSTATISTIK (Alex 22.12.2026 ueber den Vorstand: „Mit Banner“). Zaehlt nur nach Zustimmung und nur auf den
+  // Seiten in STAT_SEITEN: Aufruf, Herkunftsgruppe, Preisbereich gesehen, Preis-Klick, Kasse. Kein Cookie, keine Kennung,
+  // im Browser wird nur die Entscheidung gespeichert. Meldet der Browser Global Privacy Control oder Do Not Track,
+  // wird gar nicht gefragt und nicht gezaehlt. Server: KT-Chat /api/besuch (Entwurf outputs\entwurf-besucherzaehler-2026-12-17).
+  // Im Test (?einwilligung=test) erscheint das Banner auf jeder Seite, gesendet wird dann nichts (nur Konsole).
+  var STAT_AN = true; // LIVE-SCHALTER: an seit 22.12.2026 (Ja Alex ueber den Vorstand). Rueckweg: false, dann veroeffentlichen.ps1
+  var STAT_ZIEL = 'https://chat.kaspareit-trading.com:8443/api/besuch';
+  var STAT_SEITEN = { 'start.kaspareit-trading.com/': 'kt-start', 'start.kaspareit-trading.com/angebot/': 'kt-angebot' }; // alltime-high.com bewusst nicht (Alex 22.12.2026: „Erst zwei Seiten“), Entscheidung ab 05.01.2027
+  var statSeite = STAT_SEITEN[location.host + location.pathname];
+  var gpc = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  if ((STAT_AN && statSeite && !gpc) || test) {
+    WERKZEUGE.push({ id: 'statistik', name: 'Besucherstatistik', name_en: 'Visitor statistics',
+      zweck: { de: 'Zählt auf unserem eigenen Server, wie oft diese Seite aufgerufen wird, aus welcher Art von Quelle Besuche kommen (zum Beispiel Suchmaschine oder YouTube) und ob Preisbereich und Kaufknöpfe gesehen oder angeklickt werden. Dauerhaft gespeichert werden nur Summen je Tag, ohne Cookies, ohne Kennung.',
+               en: 'Counts on our own server how often this page is opened, what kind of source visits come from (for example a search engine or YouTube) and whether the price section and buy buttons are seen or clicked. Only daily totals are stored permanently, no cookies, no identifier.' },
+      laden: function () { statStarten(test ? null : statSeite); },
+      entfernen: function () { statAktiv = false; } });
   }
   if (!WERKZEUGE.length) return;
 
+  var statAktiv = false;
+  function statStarten(seite) {
+    if (statAktiv || !window.fetch) return;
+    statAktiv = true;
+    var schon = {};
+    function senden(e, h) {
+      if (!statAktiv) return;
+      if (!seite) { if (window.console) console.log('[Einwilligung] Statistik (Test, nichts gesendet):', e, h || ''); return; }
+      try { fetch(STAT_ZIEL + '?s=' + seite + '&e=' + e + (h ? '&h=' + h : ''), { method: 'POST', mode: 'no-cors', credentials: 'omit', cache: 'no-store', keepalive: true, referrerPolicy: 'strict-origin' }).catch(function () {}); } catch (x) {}
+    }
+    function einmal(e) { if (!schon[e]) { schon[e] = 1; senden(e); } }
+    // Herkunft nur als Gruppe. Die Adresse der vorigen Seite verlaesst den Browser nicht.
+    function herkunft() {
+      var q = new URLSearchParams(location.search), u = (q.get('utm_source') || '').toLowerCase(), r = '';
+      if (u) return /youtube|^yt$/.test(u) ? 'youtube' : /meta|facebook|^fb$|instagram|^ig$/.test(u) ? 'meta' : /newsletter|mail/.test(u) ? 'newsletter' : 'kampagne';
+      if (q.has('fbclid')) return 'meta';
+      try { r = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (x) {}
+      if (!r) return 'direkt';
+      if (r === location.hostname) return 'intern';
+      var hat = function (re) { return re.test(r); };
+      if (hat(/(^|\.)(kaspareit-trading\.(com|de)|alltime-high\.com)$/)) return 'eigene';
+      if (hat(/(^|\.)(youtube\.com|youtu\.be)$/)) return 'youtube';
+      if (hat(/(^|\.)(facebook\.com|instagram\.com|fb\.com|fb\.me)$/)) return 'meta';
+      if (hat(/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai)$/)) return 'ki';
+      if (hat(/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org|yahoo\.com|startpage\.com|qwant\.com|search\.brave\.com)$/)) return 'suche';
+      if (hat(/(^|\.)(t\.co|x\.com|twitter\.com|linkedin\.com|lnkd\.in|tiktok\.com|reddit\.com|discord\.com|t\.me|whatsapp\.com)$/)) return 'social';
+      return 'andere';
+    }
+    // Neu laden und Zurueck (z. B. von der Kasse) zaehlen nicht als neuer Aufruf.
+    var nav = ((performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {}).type;
+    if (nav !== 'reload' && nav !== 'back_forward') senden('aufruf', herkunft());
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest ? ev.target : null; if (!t) return;
+      var a = t.closest('a[href]'), h = a ? a.getAttribute('href') : '';
+      if (h === '#preise' || h === '#preis' || t.closest('.abo-schalter')) einmal('preis_klick');
+      else if (a && /copecart\.com\/products\//.test(a.href)) einmal('kasse');
+    }, true);
+    var p = document.getElementById('preise') || document.getElementById('preis');
+    if (p && window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (es) { for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { einmal('preis_gesehen'); io.disconnect(); return; } }, { rootMargin: '0px 0px -40% 0px' });
+      io.observe(p);
+    }
+  }
+
   var SCHLUESSEL = test ? 'kt-einwilligung-test' : 'kt-einwilligung';
   var en = /^en/i.test(document.documentElement.lang || '');
+  var einzeln = WERKZEUGE.length === 1;
   var T = en ? {
     titel: 'Your privacy',
-    text: 'We would like to use the following tools to measure how well our ads work. They only load if you agree. You can change your choice at any time via “Cookie settings” at the bottom of the page.',
-    alle: 'Accept all', keine: 'Necessary only', einstellungen: 'Settings', speichern: 'Save selection',
+    text: 'With your consent we count on this page how often it is opened, what kind of source visits come from (for example a search engine or YouTube) and whether the price section and buy buttons are seen or clicked. For this, a small script reports these events one by one to our own server; as with every page request, your IP address and browser details are sent along. Only daily totals are stored permanently, without cookies and without an identifier. Declining has no disadvantages. You can change your choice at any time via “Privacy settings” at the bottom of the page.',
+    alle: einzeln ? 'Agree' : 'Accept all', keine: einzeln ? 'Decline' : 'Necessary only', einstellungen: 'Settings', speichern: 'Save selection',
     notwendig: 'Necessary', notwendigText: 'Stores only your choice in this banner. Always active.',
-    datenschutz: 'Privacy policy', datenschutzUrl: '/datenschutz/', link: 'Cookie settings'
+    datenschutz: 'Privacy policy', datenschutzUrl: '/datenschutz/', link: 'Privacy settings'
   } : {
     titel: 'Deine Privatsphäre',
-    text: 'Wir möchten die folgenden Werkzeuge nutzen, um zu messen, wie gut unsere Werbung funktioniert. Sie laden nur, wenn du zustimmst. Deine Wahl kannst du jederzeit unten auf der Seite über „Cookie-Einstellungen“ ändern.',
-    alle: 'Alle akzeptieren', keine: 'Nur notwendige', einstellungen: 'Einstellungen', speichern: 'Auswahl speichern',
+    text: 'Mit deiner Zustimmung zählen wir auf dieser Seite, wie oft sie aufgerufen wird, aus welcher Art von Quelle die Besuche kommen (zum Beispiel Suchmaschine oder YouTube) und ob Preisbereich und Kaufknöpfe gesehen oder angeklickt werden. Dafür meldet ein kleines Skript diese Ereignisse einzeln an unseren eigenen Server; wie bei jedem Seitenaufruf gehen deine IP-Adresse und die Angabe deines Browsers mit. Dauerhaft gespeichert werden nur Tagessummen, ohne Cookies und ohne Kennung. Ablehnen hat keine Nachteile. Deine Wahl kannst du jederzeit unten auf der Seite über „Datenschutz-Einstellungen“ ändern.',
+    alle: einzeln ? 'Zustimmen' : 'Alle akzeptieren', keine: einzeln ? 'Ablehnen' : 'Nur notwendige', einstellungen: 'Einstellungen', speichern: 'Auswahl speichern',
     notwendig: 'Notwendig', notwendigText: 'Speichert nur deine Auswahl in diesem Banner. Immer aktiv.',
-    datenschutz: 'Datenschutzerklärung', datenschutzUrl: '/datenschutz/', link: 'Cookie-Einstellungen'
+    datenschutz: 'Datenschutzerklärung', datenschutzUrl: '/datenschutz/', link: 'Datenschutz-Einstellungen'
   };
 
   var MAX_ALTER = 365 * 24 * 3600 * 1000; // nach 12 Monaten neu fragen
@@ -86,7 +147,7 @@
   }
 
   var css = '' +
-    '#kt-ew{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;' +
+    '#kt-ew{position:fixed;max-height:calc(100vh - 16px);overflow-y:auto;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;' +
     'background:#0f1617;color:#e7eced;border:1px solid rgba(64,198,204,.35);border-radius:14px;' +
     'box-shadow:0 18px 50px rgba(0,0,0,.55);padding:20px 20px 16px;font:15px/1.55 Manrope,-apple-system,"Helvetica Neue",Arial,sans-serif}' +
     '#kt-ew h2{outline:none;margin:0 0 6px;font-size:17px;font-weight:700;color:#e7eced;letter-spacing:0}' +
@@ -120,7 +181,7 @@
     var liste = '<label><input type="checkbox" checked disabled><span><b>' + esc(T.notwendig) + '</b>' + esc(T.notwendigText) + '</span></label>';
     WERKZEUGE.forEach(function (w) {
       var an = s ? !!s.werkzeuge[w.id] : false;
-      liste += '<label><input type="checkbox" data-id="' + esc(w.id) + '"' + (an ? ' checked' : '') + '><span><b>' + esc(w.name) + '</b>' + esc(en ? w.zweck.en : w.zweck.de) + '</span></label>';
+      liste += '<label><input type="checkbox" data-id="' + esc(w.id) + '"' + (an ? ' checked' : '') + '><span><b>' + esc(en && w.name_en ? w.name_en : w.name) + '</b>' + esc(en ? w.zweck.en : w.zweck.de) + '</span></label>';
     });
     box.innerHTML = '<h2 id="kt-ew-titel" tabindex="-1">' + esc(T.titel) + '</h2>' +
       '<p>' + esc(T.text) + ' <a href="' + T.datenschutzUrl + '" target="_top">' + esc(T.datenschutz) + '</a></p>' +
@@ -159,6 +220,7 @@
 
   function fusszeilenLink() {
     var ziel = document.querySelector('p.cpy');
+    if (!ziel) { var ds = document.querySelector('footer a[href*="datenschutz"]'); ziel = ds && ds.parentNode; }
     if (!ziel || document.getElementById('kt-ew-link')) return;
     var a = document.createElement('a');
     a.id = 'kt-ew-link'; a.href = '#'; a.textContent = T.link;
