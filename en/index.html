@@ -816,7 +816,7 @@ color:var(--gold);background:rgba(216,174,94,.13);border:1px solid rgba(216,174,
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://start.kaspareit-trading.com/#org","name":"Kaspareit-Trading LLC","alternateName":["Kaspareit Trading","Kaspareit-Trading"],"url":"https://start.kaspareit-trading.com/","logo":"https://start.kaspareit-trading.com/apple-touch-icon.png","email":"info@kaspareit-trading.de","address":{"@type":"PostalAddress","streetAddress":"7901 4th St N, Ste 300","addressLocality":"St. Petersburg","addressRegion":"FL","postalCode":"33702","addressCountry":"US"},"sameAs":["https://www.kaspareit-trading.com/","https://www.youtube.com/@AlexKaspareit","https://www.instagram.com/kaspareit_trading/"]},{"@type":"WebSite","@id":"https://start.kaspareit-trading.com/#web","url":"https://start.kaspareit-trading.com/","name":"Kaspareit Trading","inLanguage":"en","publisher":{"@id":"https://start.kaspareit-trading.com/#org"}}]}</script>
 <!-- SEO-ENDE -->
 <!-- EINWILLIGUNG-START -->
-<script src="/einwilligung.js?v=56d91cdd" defer></script>
+<script src="/einwilligung.js?v=fa4f09f7" defer></script>
 <!-- EINWILLIGUNG-ENDE -->
 </head>
 <body>
@@ -2075,16 +2075,22 @@ var proBlatt=BLATT_SPALTEN*BLATT_ZEILEN;
 var blaetter=name?Math.ceil(count/proBlatt):0;
 var liste=SHEETS[name]||[];
 var imgs=new Array(blaetter), failed=0, ready=false;
+var target=0,current=0,last=-1;
+/* Sammelbilder erst laden, wenn der Abschnitt hoechstens zwei Bildschirme entfernt ist (22.12.2026, spart am Handy 5,6 MB beim Oeffnen) */
+function laden(){
 for(var i=0;i<blaetter;i++){
 (function(i){
 var im=new Image();
-im.onload=function(){ if(!ready){ready=true;draw(0);} };
+im.onload=function(){ ready=true; last=-1; };
 im.onerror=function(){ failed++; };
 im.src=liste[i]||('../sheets/'+name+'_'+String(i+1).padStart(2,'0')+'.jpg');
 imgs[i]=im;
 })(i);
 }
-var target=0,current=0,last=-1;
+}
+if('IntersectionObserver' in window){
+new IntersectionObserver(function(es,o){ if(es.some(function(e){return e.isIntersecting;})){o.disconnect();laden();} },{rootMargin:'200% 0px'}).observe(scene);
+} else laden();
 function resize(){
 var d=Math.min(devicePixelRatio||1,2);
 canvas.width=canvas.clientWidth*d;

@@ -164,7 +164,9 @@
     '#kt-ew label b{display:block;color:#e7eced}' +
     '#kt-ew label span{color:#8f999b;font-size:14px}' +
     '#kt-ew input{margin-top:4px;width:18px;height:18px;accent-color:#40C6CC;flex:0 0 auto}' +
-    '@media (max-width:480px){#kt-ew{left:8px;right:8px;bottom:8px;padding:16px 14px 12px;font-size:14px}}';
+    '@media (max-width:480px){#kt-ew{left:8px;right:8px;bottom:8px;padding:16px 14px 12px;font-size:14px}}' +
+    // Chat-Knopf (KT-Chat) liegt sonst auf schmalen Bildschirmen ueber dem Knopf "Einstellungen". Er kommt nach der Wahl wieder.
+    '@media (max-width:720px){html.kt-ew-da #ktc-knopf{visibility:hidden}}';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -194,10 +196,11 @@
     if (offen) box.className = 'kt-ew-offen';
     // an den Anfang von body, damit Tastatur und Screenreader das Banner zuerst erreichen
     document.body.insertBefore(box, document.body.firstChild);
+    document.documentElement.classList.add('kt-ew-da');
     try { box.querySelector('#kt-ew-titel').focus({ preventScroll: true }); } catch (e) {}
 
     function fertig(auswahl) {
-      var neu = schreiben(auswahl); weg(box); box = null; anwenden(neu);
+      var neu = schreiben(auswahl); weg(box); box = null; document.documentElement.classList.remove('kt-ew-da'); anwenden(neu);
       var l = document.getElementById('kt-ew-link');
       if (l && offen) { try { l.focus({ preventScroll: true }); } catch (e) {} }
     }
