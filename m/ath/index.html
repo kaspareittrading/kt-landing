@@ -197,6 +197,24 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
   .nach-oben b{display:none}
 }
 
+/* Bekannte Fehler und Kasten zum Update (24.12.2026) */
+.fehler-gruppe{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:40px 0 6px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.fehler-liste{margin:0 0 0 24px;max-width:820px}
+.fehler-liste li{font-size:15.5px;color:var(--muted);padding:10px 0 10px 6px}
+.fehler-liste li::marker{color:var(--gold);font-weight:600}
+.fehler-liste b{color:var(--ink);font-weight:500}
+.zahnrad-liste{margin:0 0 10px 20px}
+.zahnrad-liste li{font-size:15.5px;color:var(--muted);padding:4px 0 4px 4px}
+.upd-kasten{margin-top:18px;max-width:760px;border:1px solid var(--goldline);border-radius:14px;padding:14px 20px}
+.upd-kasten summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15.5px;font-weight:500;color:var(--gold);padding:6px 0}
+.upd-kasten summary::-webkit-details-marker{display:none}
+.upd-kasten summary .ver-pfeil{flex:0 0 auto;width:8px;height:8px}
+.upd-kasten details[open]>summary .ver-pfeil{transform:rotate(-135deg)}
+.upd-kasten p{font-size:14.5px;margin:10px 0}
+.upd-kasten ul{margin:8px 0 8px 18px}
+.upd-kasten li{font-size:14.5px;color:var(--muted);padding:5px 0 5px 2px}
+.upd-notaus{margin-top:16px;max-width:760px;border-left:2px solid var(--gold);padding:4px 0 4px 18px;font-size:15px}
+
 /* Updates und Wünsche (Entwurf 10.12.2026) */
 .upd-teil{margin-top:64px;scroll-margin-top:72px}
 .upd-teil:first-of-type{margin-top:0}
@@ -291,6 +309,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
       <a href="#anleitung">Anleitung</a>
       <a href="#ib-startklar">IB startklar</a>
       <a href="#strategien">Strategien</a>
+      <a href="#bekannte-fehler">Bekannte Fehler</a>
       <a href="#neu">Updates</a>
       <a href="#upd-wuensche">Wünsche</a>
       <a href="#einblick">Einblick</a>
@@ -478,7 +497,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
         <div>
           <div class="nr">5</div>
           <h4>Startseite und Verbindung prüfen</h4>
-          <p>Nach dem Neustart siehst du die Startseite mit der Versionsnummer und den Kacheln Dashboard, Automatik, Tools und Einstellungen. Oben links zeigt ein grüner Punkt mit Kontonummer und Kontoart, zum Beispiel PAPER, dass die Verbindung steht.</p>
+          <p>Nach dem Neustart siehst du die Startseite mit der Versionsnummer und den Kacheln Dashboard, Automatik, Tools und Einstellungen. Oben links zeigt ein grüner Punkt mit Kontonummer und Kontoart, zum Beispiel PAPER, dass die Verbindung steht. Ausnahme: Nach einer Unterbrechung kann der Punkt grün sein, obwohl die Verbindung noch fehlt. Sieh dann im Gateway nach, siehe <a href="#bekannte-fehler">„Bekannte Fehler“</a> auf dieser Seite.</p>
           <p>Unter Einstellungen, IB-Verbindung siehst du, ob die App mit dem Paper-Konto (Port 4002) oder mit Echtgeld (Port 4001) arbeitet. Eine Änderung wirkt erst nach einem Neustart der App. Beim ersten Verbinden merkt sich die App dein IB-Konto unter „Konto-Bindung“. Verbindet sich später ein anderes Konto, bricht der Start zu deinem Schutz ab. Lass nie zwei All Time High gleichzeitig auf demselben IB-Konto laufen.</p>
           <div class="platz video-platz" data-video="ath01-verbindung"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D8AE5E" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="#D8AE5E" stroke="none"/></svg><span><b>Video folgt.</b> Erklärvideo Teil 1: Einrichtung</span></div>
         </div>
@@ -551,7 +570,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
           <h4>Aktien eintragen</h4>
           <p>Du fügst eine Liste ein, lädst eine Datei hoch oder tippst einzelne Ticker. Eine Liste kann zum Beispiel aus dem Marktscreener kommen.</p>
           <p>US-Aktien und deutsche Aktien über Xetra können gemischt in einem Plan stehen. Mit „Neue Titel aus: USA / Deutschland“ legst du fest, an welcher Börse neu eingetippte Kürzel gesucht werden. Gibt es ein Kürzel an beiden Börsen, weist dich die App darauf hin, ein Klick aufs Fähnchen wechselt die Börse.</p>
-          <p>Dieselbe Aktie darf auch in mehreren Handelsplänen liegen. Jeder Plan hat dann seinen eigenen Stop bei Interactive Brokers. Der Schalter dafür ist an, auf der Plan-Seite kannst du ihn ausschalten.</p>
+          <p>Dieselbe Aktie darf auch in mehreren Handelsplänen liegen. Jeder Plan hat dann seinen eigenen Stop bei Interactive Brokers. In der App lässt sich das nicht ausschalten. Am besten handelst du jede Aktie nur in einem Handelsplan, damit vermeidest du einen bekannten Fehler, siehe <a href="#bekannte-fehler">„Bekannte Fehler“</a> auf dieser Seite.</p>
           <div class="platz video-platz" data-video="ath02-aktien"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D8AE5E" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="#D8AE5E" stroke="none"/></svg><span><b>Video folgt.</b> Erklärvideo Teil 2: Dashboard und erster Handelsplan</span></div>
         </div>
         <div class="bilder">
@@ -621,7 +640,9 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
           <div class="nr">15</div>
           <h4>Einstiegs-Ampel und Positionen</h4>
           <p>Ob ein Bot gerade kaufen darf, zeigt dir die Einstiegs-Ampel. Sie sagt dir auch, woran es hakt, zum Beispiel weil die Börse geschlossen ist.</p>
-          <p>Jede gekaufte Position hat eine echte Stop-Order bei Interactive Brokers, die auch gilt, wenn dein Rechner aus ist. Liegt dieselbe Aktie in mehreren Handelsplänen, hat jeder Plan seinen eigenen Stop. Über das Zahnrad an der Position wählst du: nur Nachkauf stoppen, nur schließen oder schließen und Bot stoppen. Einen ganzen Plan kannst du pausieren, Positionen und Stops bleiben dabei liegen.</p>
+          <p>Jede gekaufte Position hat eine echte Stop-Order bei Interactive Brokers, die auch gilt, wenn dein Rechner aus ist. Liegt dieselbe Aktie in mehreren Handelsplänen, hat jeder Plan seinen eigenen Stop. Über das Zahnrad an der Position wählst du:</p>
+          <ul class="zahnrad-liste"><li>„Nur Nachkauf-Stopp“: keine weiteren Käufe, die Position bleibt offen. Liegt die Aktie in mehreren Plänen, wirkt das nur auf einen Bot.</li><li>„Nur Position schließen, Bot läuft weiter“: verkauft die Stücke eines Handelsplans. Der Bot kauft erst wieder, wenn das Kaufsignal einmal weg war und neu kommt.</li><li>„Eine Teilposition schließen“ (wenn mehrere Pläne die Aktie halten): Du wählst den Plan, nur seine Stücke werden verkauft.</li><li>„Position schließen + Bot stoppen“: verkauft alle Stücke dieser Aktie, auch aus anderen Plänen und von Hand gekaufte, und stoppt ihre Bots in allen Plänen.</li></ul>
+          <p>Klicke während der Handelszeit und nur einmal, und sieh danach nach, ob verkauft wurde. Einen ganzen Plan kannst du pausieren, Positionen und Stops bleiben dabei liegen.</p>
           <p>Positionen in deinem Konto, die zu keinem Handelsplan gehören, meldet dir die App ab Werk nur. Automatisch verkauft werden sie nur, wenn du das selbst einschaltest.</p>
           <div class="platz video-platz" data-video="ath03-ampel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D8AE5E" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="#D8AE5E" stroke="none"/></svg><span><b>Video folgt.</b> Erklärvideo Teil 3: So spielt alles zusammen</span></div>
         </div>
@@ -662,7 +683,7 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
           <div class="nr">18</div>
           <h4>Updates per Klick</h4>
           <p>Gibt es ein Update, bietet die App es dir beim Start an. Installiert wird erst nach deinem Klick auf „Jetzt aktualisieren“.</p>
-          <p>Vorher zeigt sie dir, was sich am Handel deiner laufenden Pläne ändert. Lies das bitte durch und prüf danach deine Handelspläne.</p>
+          <p>Vorher zeigt sie dir, was sich am Handel deiner laufenden Pläne ändert. Lies das bitte durch und prüf danach deine Handelspläne. Klicke erst, wenn kein Verkauf mehr läuft, denn All Time High beendet sich danach sofort. Hast du es auf diesem PC mehr als einmal offen, starte danach alle wieder.</p>
         </div>
       </div>
 
@@ -804,10 +825,54 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
     </div>
     <div class="grid-4">
       <div class="karte reveal"><h3>Echte Stops</h3><p>Jede Position bekommt eine Stop-Order direkt bei Interactive Brokers. Sie gilt auch, wenn dein Rechner aus ist.</p></div>
-      <div class="karte reveal"><h3>Equity-Schutz</h3><p>Wacht in drei Stufen über deinen Kontowert. Fällt er unter den Schutz-Stop, warnt dich die App, auf Wunsch auch per E-Mail. Alles schließen lässt sie nur, wenn du das einschaltest.</p></div>
-      <div class="karte reveal"><h3>Bestandsabgleich</h3><p>Alle 90 Sekunden prüft die App, ob Stops und Bestand zusammenpassen. Positionen, die nicht zu einem Handelsplan gehören, meldet sie dir. Schließen lässt sie sie nur, wenn du das einschaltest.</p></div>
-      <div class="karte reveal"><h3>Not-Aus</h3><p>„Not-Aus“ und „Alle schließen“ stehen jederzeit bereit.</p></div>
+      <div class="karte reveal"><h3>Equity-Schutz</h3><p>Wacht in drei Stufen über deinen Kontowert. Fällt er unter den Schutz-Stop, warnt dich die App, auf Wunsch auch per E-Mail. Alles schließen lässt sie nur, wenn du das einschaltest. Aktien, für die du selbst eine Order beim Broker offen hast, verkauft sie dann erst, wenn du diese Order löschst.</p></div>
+      <div class="karte reveal"><h3>Bestandsabgleich</h3><p>Alle 90 Sekunden prüft die App, ob Stops und Bestand zusammenpassen. Positionen, die nicht zu einem Handelsplan gehören, meldet sie dir. Schließen lässt sie sie nur, wenn du das einschaltest. Meldet sie „Abweichungen gefunden“, vergleiche Stückzahl und Stops bei Interactive Brokers und schreib uns.</p></div>
+      <div class="karte reveal"><h3>Not-Aus</h3><p>„Not-Aus“ und „Alle Positionen schließen“ verkaufen alles im Konto und stoppen alle Bots. Klicke nur einmal und danach auf keinen anderen Verkaufsknopf, sonst kann doppelt verkauft werden. Bei geschlossener Börse können die Verkäufe bis zur Eröffnung warten, deine Stops sind dann schon storniert. Sieh danach bei Interactive Brokers nach.</p></div>
     </div>
+  </div>
+</section>
+
+<hr class="trenner">
+
+<!-- BEKANNTE FEHLER (24.12.2026, scripts/ath-0973-einbauen.py). Wortlaut Rechtsabteilung, Ja Alex. Öffentlich lesbar, so freigegeben. -->
+<section id="bekannte-fehler">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Sicherheit</div>
+      <h2>Bekannte Fehler in All Time High, Stand Version 0.9.73 (24.12.2026)</h2>
+      <p>Diese Fehler sind noch nicht behoben. Nutzt du eine ältere Version, können weitere dazukommen, sie stehen im Text zum Update 0.9.73. Steht bei Interactive Brokers bei einer Aktie eine negative Stückzahl oder fehlt ein Stop, schreib uns sofort: <a href="mailto:info@kaspareit-trading.de">info@kaspareit-trading.de</a>. Bei einer negativen Stückzahl wächst dein Verlust, wenn der Kurs steigt.</p>
+    </div>
+    <h3 class="fehler-gruppe">Verkaufen</h3>
+    <ol class="fehler-liste" start="1">
+      <li><b>Not-Aus:</b> Klicke nur einmal und danach auf keinen anderen Verkaufsknopf. Sonst kann doppelt verkauft werden, ebenso wenn du ihn drückst, während gerade ein Verkauf läuft. Orders, die du selbst bei Interactive Brokers gesetzt hast, bleiben liegen. Bei geschlossener Börse können die Verkäufe bis zur Eröffnung warten, so lange ohne Stop. Sieh danach immer bei Interactive Brokers nach.</li>
+      <li><b>Zu großer Verkauf:</b> Meldet Interactive Brokers den Bestand länger als zwei Minuten falsch, kann ein zweiter Klick mehr verkaufen, als da ist. Klicke erst wieder, wenn dort die Stückzahl stimmt und für diese Aktie außer Stops und Kurszielen keine Verkaufsorder mehr offen ist.</li>
+      <li><b>Rest ohne Stop:</b> Führt Interactive Brokers einen eigenen Ausstieg des Bots oder ein vorgemerktes „Nur Position schließen“ nur teilweise aus, kann der Rest ohne Stop im Depot liegen.</li>
+      <li><b>Verkaufen bei geschlossener Börse:</b> „Nur Position schließen“, „Glattstellen &amp; übernehmen“ und „Glattstellen &amp; neu“ merken den Verkauf nur vor. Er kann Tage später kommen oder ausbleiben, vor allem bei Tages- und Wochenkerzen. Bei einem einzeln pausierten Bot kommt er erst, wenn du ihn fortsetzt. Klicke deshalb während der Handelszeit.</li>
+      <li><b>Von Hand gekaufte Stücke:</b> Ein Bot kann sie übernehmen und später mitverkaufen, auch „Nur Position schließen“ kann das.</li>
+    </ol>
+    <h3 class="fehler-gruppe">Aktie in mehreren Handelsplänen</h3>
+    <ol class="fehler-liste" start="6">
+      <li><b>Zu großer Stop:</b> Verkauft ein Bot, kann ein anderer laufender Plan, der diese Aktie führt und gerade nicht hält, die verkauften Stücke für seine halten und einen Stop darüberlegen. Löst er aus, kann zu viel verkauft werden. All Time High berichtigt das nicht von selbst, es meldet „Bestands-Abgleich: Abweichungen gefunden“ oder „Eigentumsbuch: Bestand nicht eindeutig zuzuordnen“. Vergleiche dann Stückzahl und Stops bei Interactive Brokers und schreib uns. Vermeiden kannst du das, wenn du jede Aktie nur in einem Handelsplan handelst.</li>
+      <li>„Nur Nachkauf-Stopp“ wirkt nur auf einen Bot. Die anderen können weiter nachkaufen, obwohl der Stopp angezeigt wird.</li>
+      <li>Gibt es dasselbe Kürzel auch in einer anderen Währung, kann „Position schließen + Bot stoppen“ einen Bot ohne Handelsplan verfehlen.</li>
+    </ol>
+    <h3 class="fehler-gruppe">Verbindung und Equity-Schutz</h3>
+    <ol class="fehler-liste" start="9">
+      <li><b>Verbindung zu Interactive Brokers:</b> Fällt sie aus, kann All Time High nach etwa fünf Minuten die Kaufsperre aufheben, obwohl die Verbindung noch fehlt. Ein Bot kann dann eine Kauforder senden, verkaufen kann er nicht. Es meldet „Verbindung zu IBKR weiter unklar“, zeigt dabei aber ein grünes Häkchen und einen grünen Punkt. Sieh nach jeder Unterbrechung selbst nach: im Gateway, ob die Verbindung steht, und bei Interactive Brokers, ob eine Kauforder offen ist oder ein Stop fehlt.</li>
+      <li><b>Equity-Schutz mit automatischem Glattstellen (ab Werk aus):</b> Hast du für eine Aktie selbst eine Order bei Interactive Brokers offen, verkauft er sie nicht, storniert aber den Stop von All Time High. Setze dann für Aktien in All Time High keine eigenen Orders. Löst er genau dann aus, wenn ein Bot verkauft, kann doppelt verkauft werden.</li>
+    </ol>
+    <h3 class="fehler-gruppe">Prüfungen der Bots</h3>
+    <ol class="fehler-liste" start="11">
+      <li><b>Prüfung außerhalb der Handelszeit:</b> Der Aktienbot prüft bei Tageskerzen nur alle 12 Stunden, beide Bots bei Wochenkerzen nur alle 24 Stunden. Liegt das außerhalb der Handelszeit, kauft der Bot nicht und führt Ausstiege, die nur er rechnet, nicht aus. Das kann dauerhaft so bleiben. Stops und Kursziele bei Interactive Brokers wirken weiter.</li>
+      <li><b>Alte Kurse beim Stop:</b> Der Aktienbot vergleicht seinen Stop auch mit Kursen, die er schon geprüft hat. Nach dem Nachziehen eines Stops, bei Tages- und Wochenkerzen auch direkt nach dem Kauf, kann er deshalb zu früh verkaufen, und ein altes Hoch kann das Kursziel auslösen. Beim Grid-Bot gilt das mit Wochenkerzen.</li>
+      <li><b>Ausstieg beim Grid-Bot:</b> Direkt nach dem Verbinden oder solange das Storno des Stops nicht bestätigt ist, kann ein Ausstiegssignal entfallen, auch das Schließen zur festen Uhrzeit für diesen Tag.</li>
+      <li><b>Tages-EMA ohne Tageskerzen:</b> Liefert Interactive Brokers keine Tageskerzen oder ist die Aktie kürzer an der Börse, als deine EMA lang ist, rechnet ein Bot auf kürzeren Kerzen ersatzweise mit diesen. Er kann dann kaufen, obwohl dein Filter das nicht erlaubt, und zu früh verkaufen, wenn die Tages-EMA als Stop dient.</li>
+    </ol>
+    <h3 class="fehler-gruppe">Backtests (kein Einfluss auf den Handel)</h3>
+    <ol class="fehler-liste" start="15">
+      <li><b>Calmar im Backtest:</b> Er zählt nur vom ersten bis zum letzten Trade. Bei spätem ersten oder frühem letzten Trade ist er bei Strategien mit Gewinn zu hoch. Den richtigen Wert rechnest du so: Rendite pro Jahr geteilt durch den größten Rückgang.</li>
+      <li><b>Robustes Prüfverfahren:</b> Kauft eine Strategie erst nach März 2010 zum ersten Mal, werden Rendite pro Jahr und Calmar zu hoch angezeigt. Eine Strategie kann dann fälschlich als bestanden gelten. Die Rechnung aus Punkt 15 hilft hier nicht.</li>
+    </ol>
   </div>
 </section>
 
@@ -982,6 +1047,12 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
   var ERLAUBT=/^https:\/\/(www\.)?kaspareit-trading\.com$|^https:\/\/[a-z0-9-]+\.(filesusr|wixsite|wix)\.com$|^https:\/\/[a-z0-9-]+\.wixstudio\.com$|^https:\/\/[a-z0-9-]+\.editor\.wix\.com$/;
   /* 22.10.2026: Update-Server dazu (ATH-Download seit 19.10. von download.kaspareit-trading.de/ath/, sonst fehlte der Knopf) */
   var LINK_OK=/^https:\/\/(www\.kaspareit-trading\.com\/_files\/|download\.kaspareit-trading\.de\/ath\/|([a-z]+\.)?tradingview\.com\/script\/)/;
+  /* Notbremse (23.12.2026): steht hier ein Text, erscheint er statt des Downloadknopfs. Leer = Knopf wie immer. */
+  var DOWNLOAD_PAUSE='';
+  function downloadKnopf(l){
+    if(DOWNLOAD_PAUSE){klein.textContent=DOWNLOAD_PAUSE;return;}
+    if(l.download && LINK_OK.test(l.download)){knopf.appendChild(link(l.download,'All Time High herunterladen','btn-gold',false));klein.textContent='Updates installierst du danach selbst per Klick in der App.';}
+  }
   var lampe=document.getElementById('lampe'), text=document.getElementById('zugangText'), knopf=document.getElementById('zugangKnopf'), klein=document.getElementById('zugangKlein'), tv=document.getElementById('tvKnoepfe');
   var fertig=false;
   function an(n){try{window.parent.postMessage(n,'*');}catch(e){}}
@@ -997,11 +1068,11 @@ section,#zugang,.anl-teil{scroll-margin-top:72px}
     if(nurAth){
       lampe.className='lampe an';
       text.innerHTML='Dein All-Time-High-Abo ist <span class="hg">aktiv</span>.';
-      if(l.download && LINK_OK.test(l.download)){knopf.appendChild(link(l.download,'All Time High herunterladen','btn-gold',false));klein.textContent='Updates installierst du danach selbst per Klick in der App.';}
+      downloadKnopf(l);
     }else if(d.stufe==='premium'){
       lampe.className='lampe an';
       text.innerHTML='Dein Zugang ist <span class="hg">aktiv</span>. All Time High ist in Premium ohne Aufpreis enthalten.';
-      if(l.download && LINK_OK.test(l.download)){knopf.appendChild(link(l.download,'All Time High herunterladen','btn-gold',false));klein.textContent='Updates installierst du danach selbst per Klick in der App.';}
+      downloadKnopf(l);
       if(l.tradingview && LINK_OK.test(l.tradingview)) tv.appendChild(link(l.tradingview,'Skript in TradingView öffnen','btn-gold',true));
       if(l.parameter && LINK_OK.test(l.parameter)) tv.appendChild(link(l.parameter,'Parameter-Erklärung (PDF)','btn-ghost',true));
     }
