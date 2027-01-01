@@ -164,13 +164,31 @@
     '#kt-ew label b{display:block;color:#e7eced}' +
     '#kt-ew label span{color:#8f999b;font-size:14px}' +
     '#kt-ew input{margin-top:4px;width:18px;height:18px;accent-color:#40C6CC;flex:0 0 auto}' +
-    '@media (max-width:480px){#kt-ew{left:8px;right:8px;bottom:8px;padding:16px 14px 12px;font-size:14px}}' +
+    // Handy (01.01.2027): kompakter, Wortlaut und Auswahl unveraendert. Die Hauptknoepfe der Startseite ruecken ueber das Banner
+    // (Abstand --kt-ew-platz aus platz()), der Rest des ersten Bildschirms, den das Banner sonst verdecken wuerde, erscheint nach der Wahl.
+    '@media (max-width:760px){#kt-ew{left:8px;right:8px;bottom:8px;padding:11px 12px 10px;font-size:13px;line-height:1.36}' +
+    '#kt-ew h2{font-size:15px;margin:0 0 3px}#kt-ew p{margin:0 0 8px}#kt-ew .kt-ew-knoepfe{flex-wrap:nowrap;gap:6px;margin-top:0}' +
+    '#kt-ew button{flex:1 1 0;min-width:0;padding:8px 2px}' +
+    'html.kt-ew-da .hero-sticky .hero-content{padding-bottom:var(--kt-ew-platz,84px)}' +
+    'html.kt-ew-da .hero-content .sub,html.kt-ew-da .hero-content .saeulen-liste,html.kt-ew-da .hero-content .vertrauen{display:none}' +
+    'html.kt-ew-da .hero-content h1{font-size:clamp(25px,8.6vw,40px);margin:8px 0 16px}' +
+    'html.kt-ew-da .hero-content .hero-cta{flex-wrap:nowrap;gap:10px}html.kt-ew-da .hero-content .hero-cta .btn{flex:1 1 auto;padding-left:12px;padding-right:12px;text-align:center;white-space:nowrap}}' +
+    '@media (max-width:359px){#kt-ew button{font-size:12px}}' +
+    '@media (max-width:760px) and (max-height:700px){html.kt-ew-da .hero-content .kicker{display:none}html.kt-ew-da .hero-content h1{font-size:clamp(17px,6.9vw,30px);margin:0 0 12px}}' +
+    '@media (max-width:760px) and (max-height:600px){html.kt-ew-da .hero-content h1{font-size:17px;margin:0 0 8px}}' +
     // Chat-Knopf (KT-Chat) liegt sonst auf schmalen Bildschirmen ueber dem Knopf "Einstellungen". Er kommt nach der Wahl wieder.
     '@media (max-width:720px){html.kt-ew-da #ktc-knopf{visibility:hidden}}';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var box = null;
+  // Platz unter den Hauptknoepfen, solange das Banner offen ist: von der Oberkante des Banners bis zum Ende des ersten Bildschirms.
+  function platz() {
+    var h = document.querySelector('.hero-sticky');
+    if (!box || !h || box.classList.contains('kt-ew-offen')) return;
+    document.documentElement.style.setProperty('--kt-ew-platz', Math.max(84, Math.round(h.offsetHeight - box.getBoundingClientRect().top + 14)) + 'px');
+  }
+  window.addEventListener('resize', platz);
   function zeigen(offen) {
     weg(box);
     var s = lesen();
@@ -197,6 +215,8 @@
     // an den Anfang von body, damit Tastatur und Screenreader das Banner zuerst erreichen
     document.body.insertBefore(box, document.body.firstChild);
     document.documentElement.classList.add('kt-ew-da');
+    platz();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(platz);
     try { box.querySelector('#kt-ew-titel').focus({ preventScroll: true }); } catch (e) {}
 
     function fertig(auswahl) {
